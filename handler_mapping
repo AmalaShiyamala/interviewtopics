@@ -1,0 +1,18 @@
+Programmatic handlermapping(1,2):
+---------------------------------
+1.SimpleUrlHandlerMapping
+
+2.BeanNameUrlHandlerMapping
+
+deprecate/removed(3,4,5) :
+------------------------
+3.ControllerClassNameHandlerMapping
+
+4.ControllerBeanNameHandlerMapping 
+
+5.DefaultAnnotationHandlerMapping(deprecate /removed)
+6.RequestMappingHandlerMapping
+
+
+
+So, currently 3 implementation handler mapping available like SimpleUrlHandlerMapping, BeanNameUrlHandlerMapping, RequestMappingHandlerMapping

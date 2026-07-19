@@ -1,0 +1,79 @@
+What is a Cron Job?
+===================
+A Cron Job is a scheduled task that runs automatically at a specific time or interval.
+
+It is mainly used in:
+---------------------
+Linux/Unix systems
+Spring Boot applications
+Server automation
+Batch processing
+
+Real-Time Examples:
+--------------------
+Use CaseScheduleSend daily reportsEvery day at 9 AM Database backupEvery midnightClear logsEvery SundayPayment retryEvery 10 minutesEmail notificationsEvery hour
+
+Cron Expression Format:
+----------------------
+* * * * *| | | | || | | | └── Day of Week| | | └──── Month| | └────── Day of Month| └──────── Hour└────────── Minute
+
+Common Cron Examples:
+---------------------
+Cron ExpressionMeaning0 9 * * *Every day at 9 AM*/5 * * * *Every 5 minutes0 0 * * *Every midnight0 0 * * 0Every Sunday30 14 * * 1-52:30 PM Monday-Friday
+
+Cron in Spring Boot
+Spring Boot provides:
+---------------------
+@Scheduled
+annotation for cron jobs.
+
+Enable Scheduling
+@SpringBootApplication@EnableSchedulingpublic class Application {}
+
+Example Cron Job in Spring Boot
+@Componentpublic class ReportScheduler {    @Scheduled(cron = "0 0 9 * * ?")    public void generateReport() {        System.out.println("Generating daily report...");    }}
+
+Cron Format in Spring Boot
+Spring uses:
+------------
+second minute hour day month day-of-week
+Example:
+0 0 9 * * ?
+Meaning:
+-------
+At 9:00 AM every day
+
+More Spring Boot Cron Examples
+Every 10 Seconds
+@Scheduled(cron = "*/10 * * * * ?")
+
+Every Midnight
+@Scheduled(cron = "0 0 0 * * ?")
+
+Every Monday at 8 AM
+@Scheduled(cron = "0 0 8 ? * MON")
+
+Fixed Delay vs Fixed Rate
+Fixed Delay
+Runs after previous execution completes.
+@Scheduled(fixedDelay = 5000)
+
+Fixed Rate
+Runs every fixed interval.
+@Scheduled(fixedRate = 5000)
+
+Real Banking Project Usage:
+----------------------------
+As a Java developer, cron jobs are used for:
+--------------------------------------------
+
+Daily transaction reconciliation
+Auto-payment processing
+Interest calculation
+Failed transaction retry
+Log cleanup
+Report generation
+
+Interview Answer:
+-----------------
+“A cron job is a scheduled task that runs automatically at a configured time or interval. In Spring Boot, we use the @Scheduled annotation with cron expressions to automate tasks such as report generation, database cleanup, payment retries, and notification services.”

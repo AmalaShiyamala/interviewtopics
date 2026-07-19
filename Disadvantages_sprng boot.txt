@@ -1,0 +1,35 @@
+1. More Memory consumption:
+===========================
+ because of the more libraries,dependencies,auto configuration and embedded server. so generally takes more memory when comparing to simple java applications.
+ 
+2.longer start up Time:
+=======================
+
+Spring boot scans all components,create beans,performs auto configuration and initialize the application context during start up.this can make startup slower especially in large applications.
+
+3. Less Control Due to Auto-Configuration:
+==========================================
+
+
+4.Large JAR Size:
+================
+
+A Spring Boot executable JAR contains:
+
+Application code
+Dependencies
+Embedded server
+
+As a result, deployment artifacts are larger than traditional Java applications.
+
+5. Debugging Can Be More Difficult:
+=====================================
+when something auto configuration is incorrectly , it may take time to identify to which bean was created , which configuration was applied, whys this particular dependencies was applied
+
+6.learning curve:
+=================
+need knowledge about spring core,dependencies,spring MVC,bean life cycle, and autoconfiguration for truble shooting.
+
+7. Not Ideal for Very Small Applications:
+=========================================
+For a tiny utility program, Spring Boot may be excessive because it introduces additional dependencies and startup overhead.

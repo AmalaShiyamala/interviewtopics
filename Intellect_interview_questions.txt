@@ -1,0 +1,352 @@
+Core Java and OOPs
+Expect in-depth questions on the fundamentals and advanced topics:
+
+    OOPs concepts: Encapsulation, inheritance, polymorphism, and abstraction.
+    Interfaces vs. Abstract Classes: Key differences and use cases.
+    Collections: Internal working of HashMap and Hashtable, HashSet vs Hashtable, and Collection vs Collections utility class.
+    Exception Handling: Mechanisms and best practices.
+Multithreading/Concurrency:
+==========================
+How to implement it in a project, thread safety, difference between volatile and synchronized.?
+-----------------------------------------------------------------------------------------------
+
+1️⃣ How to Implement Thread Safety in a Project
+
+Thread safety means:
+
+Multiple threads can access shared data without causing incorrect results.
+
+Common ways used in real projects
+✅ 1. Using synchronized
+------------------------
+Only one thread can access the method/block at a time.
+
+public synchronized void increment() {
+    count++;
+}
+
+Or block level:
+
+public void increment() {
+    synchronized(this) {
+        count++;
+    }
+}
+
+Used when shared variables are modified.
+
+✅ 2. Using volatile
+---------------------
+Used when multiple threads read and write a variable and we only need visibility.
+
+private volatile boolean running = true;
+
+Example use case:
+
+Stop threads
+
+Status flags
+
+✅ 3. Using Atomic Classes
+==========================
+From java.util.concurrent.atomic.
+
+Example:
+
+AtomicInteger count = new AtomicInteger(0);
+count.incrementAndGet();
+
+Used when high performance thread-safe counters are needed.
+
+✅ 4. Using Concurrent Collections:
+----------------------------------
+Example:
+
+ConcurrentHashMap<String, String> map = new ConcurrentHashMap<>();
+
+Better than HashMap in multithreading.
+
+2️.Difference Between volatile and synchronized;
+------------------------------------------------
+| Feature       | volatile     | synchronized           |
+| ------------- | ------------ | ---------------------- |
+| Purpose       | Visibility   | Visibility + Atomicity |
+| Locking       | No lock      | Uses lock              |
+| Performance   | Faster       | Slower                 |
+| Thread Safety | Partial      | Full                   |
+| Use Case      | Status flags | Critical sections      |
+
+
+3️.Example to Understand
+------------------------
+Without synchronization
+int count = 0;
+
+public void increment() {
+    count++;
+}
+
+Two threads may update at the same time → wrong result.
+
+With synchronized:
+------------------
+public synchronized void increment() {
+    count++;
+}
+
+Only one thread executes at a time → correct result.
+
+4️.Example for volatile:
+-----------------------
+class Worker extends Thread {
+
+    private volatile boolean running = true;
+
+    public void run() {
+        while (running) {
+            System.out.println("Running...");
+        }
+    }
+
+    public void stopThread() {
+        running = false;
+    }
+}
+
+volatile ensures updated value is visible to all threads.
+
+🎯 Interview Short Answer
+=========================
+volatile ensures visibility of a variable across threads, while synchronized provides both visibility and atomicity by allowing only one thread to access the critical section at a time.
+
+
+
+    String manipulation: Difference between StringBuilder and StringBuffer.
+    Java 8+ Features: Lambda expressions, Streams API, and the new Date-Time API. 
+
+Enterprise Java & Modern Technologies
+For experienced roles, proficiency in the standard enterprise stack is crucial:
+
+Spring Boot:
+============
+	Dependency Injection (DI) and how it promotes loose coupling, annotations (e.g., @RestController vs @Controller), and end-to-end application flow.
+Answer:
+-------
+
+1️⃣ Dependency Injection (DI)
+
+Dependency Injection means:
+
+Instead of creating objects manually, Spring automatically provides the required objects (dependencies).
+
+Without DI
+class StudentService {
+    StudentRepository repo = new StudentRepository();
+}
+
+Problems:
+
+Tight coupling
+
+Hard to test
+
+Hard to change implementation
+
+With DI (Spring)
+@Service
+public class StudentService {
+
+    @Autowired
+    StudentRepository repo;
+
+}
+
+Spring automatically injects the object.
+
+🔹 Types of Dependency Injection
+1️⃣ Constructor Injection (Best Practice)
+@Service
+public class StudentService {
+
+    private final StudentRepository repo;
+
+    public StudentService(StudentRepository repo) {
+        this.repo = repo;
+    }
+}
+
+Benefits:
+
+Immutable
+
+Easier testing
+
+Recommended in Spring Boot
+
+2️⃣ Field Injection
+@Autowired
+StudentRepository repo;
+
+Simple but not recommended for large projects.
+
+3️⃣ Setter Injection
+@Autowired
+public void setRepository(StudentRepository repo) {
+    this.repo = repo;
+}
+
+Used when dependency is optional.
+
+2️⃣ How DI Promotes Loose Coupling
+
+Loose coupling means:
+
+Classes depend on interfaces, not implementations.
+
+Example:
+
+interface PaymentService {
+    void pay();
+}
+
+Implementation:
+
+@Service
+class UpiPaymentService implements PaymentService {
+    public void pay() {
+        System.out.println("UPI payment");
+    }
+}
+
+Spring injects implementation automatically.
+
+So changing implementation does not affect other classes.
+
+3️⃣ Difference Between @RestController and @Controller
+Feature	@Controller	@RestController
+Used For	MVC web apps	REST APIs
+Return Type	View (HTML/JSP)	JSON / XML
+Need @ResponseBody	Yes	No
+Combination	Only controller	@Controller + @ResponseBody
+Example @Controller
+@Controller
+public class HomeController {
+
+    @GetMapping("/home")
+    public String home() {
+        return "home";
+    }
+}
+
+Returns view page.
+
+Example @RestController
+@RestController
+public class StudentController {
+
+    @GetMapping("/students")
+    public List<Student> getStudents() {
+        return service.getStudents();
+    }
+}
+
+Returns JSON data.
+
+4️⃣ End-to-End Spring Boot Application Flow
+
+Example API:
+
+GET /students
+Step 1 – Client Request
+
+Browser / Postman sends request.
+
+GET /students
+Step 2 – Controller
+@RestController
+@RequestMapping("/students")
+public class StudentController {
+
+    @Autowired
+    StudentService service;
+
+    @GetMapping
+    public List<Student> getStudents() {
+        return service.getStudents();
+    }
+}
+
+Controller receives request.
+
+Step 3 – Service Layer
+@Service
+public class StudentService {
+
+    @Autowired
+    StudentRepository repo;
+
+    public List<Student> getStudents() {
+        return repo.findAll();
+    }
+}
+
+Handles business logic.
+
+Step 4 – Repository Layer
+@Repository
+public interface StudentRepository extends JpaRepository<Student, Long> {
+}
+
+Spring Data JPA interacts with database.
+
+Step 5 – Database
+
+Database returns data.
+
+Step 6 – Response
+
+Controller returns JSON response.
+
+Example:
+
+[
+  {
+    "id":1,
+    "name":"Amala",
+    "marks":90
+  }
+]
+📊 Application Architecture
+Client
+   ↓
+Controller
+   ↓
+Service
+   ↓
+Repository
+   ↓
+Database
+🎯 Interview Short Answer
+
+Dependency Injection allows Spring to automatically provide dependencies, reducing tight coupling and improving maintainability.
+@Controller is used for MVC applications returning views, while @RestController is used for REST APIs returning JSON responses.	
+	
+	
+    Microservices and REST APIs: Designing scalable architecture, PUT vs POST methods, and web services.
+    Message Queues: Questions related to Kafka may be asked.
+    Java Versions: Differences between LTS versions like Java 11 and 17. 
+
+Databases & SQL
+Solid database knowledge is a common requirement: 
+
+    SQL Queries: Writing complex queries, such as finding the third largest salary or handling joins.
+    JDBC: Understanding the connection flow.
+    Stored Procedures and Cursors: Questions on their use and performance implications.
+    ACID Properties: Knowledge of database transaction management. 
+
+Problem-Solving & Scenario-Based Questions
+Be prepared to write code and discuss real-world scenarios:
+
+    Coding Challenges: Common problems include finding duplicate elements in an array, sorting an array of zeroes/non-zeroes, or reversing a string/linked list.
+    Project Discussion: Be ready for in-depth discussions on your past project architecture, the challenges faced, how you overcame them, and your specific contributions.
+    System Design: Questions might involve designing a banking application or a thread-safe LRU cache. 

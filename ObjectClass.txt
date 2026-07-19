@@ -1,0 +1,51 @@
+In Java, the Object class is the superclass of all classes — meaning every class in Java implicitly extends java.lang.Object, either directly or indirectly.
+
+🧱 Object Class in Java
+
+It's located in the java.lang package, and it provides a set of basic methods that every Java object inherits.
+
+🔑 Common Methods of Object Class
+Method	Description
+public String toString()	Returns a string representation of the object.
+public boolean equals(Object obj)	Compares two objects for equality.
+public int hashCode()	Returns the hash code of the object.
+protected Object clone()	Creates and returns a copy of the object (must implement Cloneable).
+public final Class<?> getClass()	Returns the runtime class of the object.
+protected void finalize()	Called by GC before object is collected (deprecated).
+public final void wait()	Causes the current thread to wait until another thread invokes notify() or notifyAll().
+public final void wait(long timeout)	Waits for the specified time.
+public final void wait(long timeout, int nanos)	Waits for the given time and nanoseconds.
+public final void notify()	Wakes up one thread waiting on this object's monitor.
+public final void notifyAll()	Wakes up all threads waiting on this object's monitor.
+✅ Example Usage of Common Methods
+1. toString()
+class Student {}
+
+public class Main {
+    public static void main(String[] args) {
+        Student s = new Student();
+        System.out.println(s.toString());  // Outputs: Student@hashcode
+    }
+}
+
+2. equals(Object obj)
+String a = new String("Java");
+String b = new String("Java");
+System.out.println(a.equals(b));  // true (content comparison)
+System.out.println(a == b);       // false (reference comparison)
+
+3. hashCode()
+String str = "Hello";
+System.out.println(str.hashCode());  // Hash code based on content
+
+4. getClass()
+String str = "Hello";
+System.out.println(str.getClass().getName());  // java.lang.String
+
+📝 Notes
+
+You can override equals(), toString(), and hashCode() in your own classes.
+
+You should not override getClass(), notify(), wait(), or finalize() (note: finalize() is deprecated in Java 9+).
+
+clone() requires the class to implement the Cloneable interface or else it throws CloneNotSupportedException.

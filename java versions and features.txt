@@ -1,0 +1,188 @@
+java versions and features:
+===========================
+
+| Version | Important Features                           |
+| ------- | -------------------------------------------- |
+| Java 8  | Lambda, Stream API, Optional, Date API       |
+| Java 9  | List.of(), JShell, Private Interface Methods |
+| Java 10 | var keyword                                  |
+| Java 11 | HttpClient, String APIs                      |
+| Java 12 | Switch Expressions                           |
+| Java 13 | Text Blocks                                  |
+| Java 14 | Records Preview, Better NPE                  |
+| Java 15 | Text Blocks Final                            |
+| Java 16 | Records Final                                |
+| Java 17 | Sealed Classes, Pattern Matching             | 
+| Java 19 | Virtual Threads Preview                      |
+| Java 21 | Virtual Threads Final, Record Patterns       |
+ 
+ 
+ Sealed Classes(java 17): prevents unwanted inherritance.
+ 
+ This is one of the most common interview questions. Here's a concise comparison.
+
+| Feature                             | Java 8 (2014)   | Java 17 (2021 - LTS) | Java 21 (2023 - LTS)               |
+| ----------------------------------- | --------------- | -------------------- | ---------------------------------- |
+| Release Type                        | LTS             | LTS                  | LTS                                |
+| Lambda Expressions                  | ✅               | ✅                    | ✅                                  |
+| Stream API                          | ✅ Introduced    | ✅ Improved           | ✅ Improved                         |
+| Optional                            | ✅ Introduced    | ✅                    | ✅                                  |
+| Date & Time API                     | ✅ Introduced    | ✅                    | ✅                                  |
+| var (Local Variable Type Inference) | ❌               | ✅                    | ✅                                  |
+| Records                             | ❌               | ✅                    | ✅                                  |
+| Sealed Classes                      | ❌               | ✅                    | ✅                                  |
+| Pattern Matching                    | ❌               | Limited              | ✅ Enhanced                         |
+| Virtual Threads                     | ❌               | ❌                    | ✅                                  |
+| String Templates                    | ❌               | ❌                    | Preview                            |
+| Performance                         | Good            | Better               | Best                               |
+| Garbage Collector                   | Parallel/CMS/G1 | G1, ZGC, Shenandoah  | Improved G1, ZGC, Generational ZGC |
+
+
+Java 8 introduced many modern language features.
+
+1. Lambda Expressions
+
+Before Java 8
+
+Runnable r = new Runnable() {
+    @Override
+    public void run() {
+        System.out.println("Hello");
+    }
+};
+
+Java 8
+
+Runnable r = () -> System.out.println("Hello");
+2. Stream API
+List<String> names = Arrays.asList("Java", "Spring", "React");
+
+names.stream()
+     .filter(s -> s.startsWith("J"))
+     .forEach(System.out::println);
+3. Functional Interfaces
+Predicate<Integer> even = n -> n % 2 == 0;
+4. Optional
+
+Avoids NullPointerException.
+
+Optional<String> name = Optional.ofNullable("Amala");
+5. New Date & Time API
+LocalDate.now();
+LocalTime.now();
+LocalDateTime.now();
+Java 17 (Enterprise Standard)
+
+Many companies migrated from Java 8 to Java 17 because it is an LTS release.
+
+1. var
+var name = "Amala";
+
+Compiler infers the type as String.
+
+2. Records
+
+Instead of writing:
+
+public class Employee {
+
+    private int id;
+    private String name;
+
+    // constructor
+    // getters
+    // setters
+    // equals()
+    // hashCode()
+    // toString()
+}
+
+Use:
+
+record Employee(int id, String name) {}
+
+Much less boilerplate.
+
+3. Sealed Classes
+
+Restrict inheritance.
+
+public sealed class Vehicle
+    permits Car, Bike {
+}
+
+Only Car and Bike can extend Vehicle.
+
+4. Switch Expression
+
+Old
+
+switch(day){
+case 1:
+    return "Mon";
+}
+
+New
+
+String day = switch(num){
+    case 1 -> "Monday";
+    case 2 -> "Tuesday";
+    default -> "Holiday";
+};
+Java 21 (Latest LTS)
+
+Java 21 focuses on performance, scalability, and modern concurrency.
+
+1. Virtual Threads ⭐
+
+Traditional threads are expensive.
+
+Thread.startVirtualThread(() -> {
+    System.out.println("Hello");
+});
+
+You can create thousands or even millions of virtual threads efficiently.
+
+This is especially useful for:
+
+Microservices
+REST APIs
+Database calls
+Web servers
+2. Pattern Matching for switch
+Object obj = "Java";
+
+switch (obj) {
+    case String s -> System.out.println(s.toUpperCase());
+    case Integer i -> System.out.println(i * 2);
+    default -> System.out.println("Unknown");
+}
+
+No manual casting required.
+
+3. Record Patterns
+record Employee(String name, int age){}
+
+Employee e = new Employee("Amala",25);
+
+if(e instanceof Employee(String n, int a)){
+    System.out.println(n);
+}
+4. Sequenced Collections
+
+Provides consistent methods for ordered collections.
+
+list.getFirst();
+list.getLast();
+5. Better Performance
+Faster startup
+Lower memory usage
+Better JIT compiler optimizations
+Improved garbage collectors
+Which Java version should you learn?
+Java 8: Essential because many enterprise applications still use it.
+Java 17: Very common in new enterprise projects and a popular migration target.
+Java 21: Recommended for new projects that can take advantage of virtual threads and other modern features.
+Interview Answer (1 minute)
+
+"Java 8 introduced major features like Lambda Expressions, Stream API, Functional Interfaces, Optional, and the new Date-Time API, making code more functional and concise. Java 17, an LTS release, added Records, Sealed Classes, var, enhanced switch expressions, and improved performance and security. Java 21, the latest LTS, introduced Virtual Threads for lightweight concurrency, enhanced pattern matching, record patterns, sequenced collections, and further JVM and garbage collection improvements. Most legacy enterprise applications still use Java 8, many organizations are adopting Java 17, and new applications increasingly target Java 21 for its scalability and performance benefits."

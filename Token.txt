@@ -1,0 +1,475 @@
+TOKEN:
+=====
+
+Spring Security token-based authentication is mainly used in modern apps (REST APIs, microservices). Instead of using session (like old apps), it uses a token (usually JWT) to authenticate users.
+
+What is a Token in Spring Security?
+----------------------------------
+👉 A token is a small piece of data sent by the server after login
+👉 The client (frontend/mobile) uses this token for every request
+
+💡 Most common token: JWT (JSON Web Token):
+==========================================
+🔁 Flow of Token-Based Authentication:
+======================================
+
+Step 1: User Login:
+-------------------
+Client → Server (username + password)
+
+👉 This is the first step where user sends credentials to server
+
+Frontend sends request:
+-----------------------
+POST /login
+Content-Type: application/json
+
+{
+  "username": "amala",
+  "password": "12345"
+}
+
+
+Backend Flow (Spring Security):
+------------------------------
+1️. Controller receives request:
+-------------------------------
+@PostMapping("/login")
+public String login(@RequestBody AuthRequest request) {
+    return authService.authenticate(request);
+}
+
+
+2️. AuthenticationManager validates user:
+---------------------------------------
+authenticationManager.authenticate(
+    new UsernamePasswordAuthenticationToken(
+        request.getUsername(),
+        request.getPassword()
+    )
+);
+
+👉 What happens internally:
+---------------------------
+	Calls UserDetailsService
+	Loads user from DB
+	Compares password (using PasswordEncoder)
+	
+3️. UserDetailsService (DB check):
+---------------------------------
+@Override
+public UserDetails loadUserByUsername(String username) {
+    return userRepository.findByUsername(username);
+}
+
+✔ Fetch user from database
+✔ Get stored password & roles
+
+4️⃣ Password Verification:
+------------------------
+passwordEncoder.matches(rawPassword, encodedPassword);
+
+✔ If match → success
+❌ If not → throws exception
+
+✅ If Login is Successful: 
+--------------------------
+👉 Authentication object is created
+
+Authentication auth = authenticationManager.authenticate(...);
+
+✔ Now user is verified
+
+❌ If Login Fails:
+------------------
+	Wrong username/password
+	User not found
+
+👉 Exception:
+-------------
+	BadCredentialsException
+	
+🎯 Output of Step 1
+
+👉 At the end of Step 1:
+------------------------
+✔ User is authenticated (verified)
+❌ No token yet
+
+🔥 What happens next?
+
+👉 After this step:
+=>=>=>=>=>=>=>=>=>=>=>=>
+
+Step 2: Token Generation
+=========================
+	✔ Server validates credentials
+	✔ Generates JWT token	
+
+Server → Client (JWT Token)
+
+After successful login (Step 1)
+👉 Server creates a JWT token and sends it to client
+
+What happens in this step?
+--------------------------
+	✔ User is already authenticated
+	✔ Now we generate a token that represents the user
+	
+A JWT contains 3 parts:
+-----------------------
+	Header.Payload.Signature
+	
+Payload (Most Important):
+------------------------
+This is where user data is stored:
+
+{
+  "sub": "amala",        // username
+  "role": "USER",       // roles/authorities
+  "iat": 1710000000,    // issued time
+  "exp": 1710003600     // expiry time
+}
+
+How Token is Generated in Spring Boot:
+--------------------------------------
+1️. JWT Utility Class:
+---------------------
+
+@Component
+public class JwtUtil {
+
+    private String secret = "mySecretKey";
+
+    public String generateToken(String username) {
+        return Jwts.builder()
+                .setSubject(username)                     // user
+                .setIssuedAt(new Date())                  // current time
+                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60)) // 1 hour
+                .signWith(SignatureAlgorithm.HS256, secret) // signature
+                .compact();
+    }
+}
+
+2️. Call Token Generation after Login:
+-------------------------------------
+
+public String authenticate(AuthRequest request) {
+
+    authenticationManager.authenticate(
+        new UsernamePasswordAuthenticationToken(
+            request.getUsername(),
+            request.getPassword()
+        )
+    );
+
+    // 👉 Generate token
+    return jwtUtil.generateToken(request.getUsername());
+}
+
+3️. Send Token to Client:
+------------------------
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+}
+
+Step 3: Client Stores Token:
+----------------------------
+Now the client (frontend / mobile app) must store this token
+so it can use it for future requests.
+
+Stored in:
+----------
+LocalStorage / SessionStorage / Cookie
+
+1️. LocalStorage (Most common):
+-----------------------------
+localStorage.setItem("token", token);
+
+✔ Easy to use
+✔ Persists even after browser refresh
+
+❌ Less secure (vulnerable to XSS attacks)
+
+
+2️. SessionStorage:
+------------------
+sessionStorage.setItem("token", token);
+
+✔ Cleared when tab/browser is closed
+✔ Slightly safer than localStorage
+
+3️. Cookies (Best for security):
+-------------------------------
+document.cookie = "token=abc123";
+
+✔ Can be HttpOnly + Secure
+✔ Protected from JavaScript attacks
+
+🔁 What happens after storing?
+------------------------------
+👉 For every API request:
+
+Client sends token like:
+
+GET /profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+✔ This is how server पहचान (identifies) user
+
+⚠ Security Considerations (Important):
+=======================================
+👉 Never store token in:
+-------------------------
+Plain JS variables (lost on refresh)
+
+👉 Risks:
+---------
+	LocalStorage → XSS(Cross-Site Scripting) attacks
+	Cookies → CSRF (Cross-Site Request Forgery) attacks (if not configured)  
+
+Step 4: Client Sends Token in Every Request:
+--------------------------------------------
+   this is a very important step because this is how the server identifies the user for every API call.
+   
+   👉 After storing the token, the client must attach it to every API request
+
+	✔ This replaces session-based authentication
+	✔ Server does NOT remember user → token is proof
+	
+ How token is sent?
+-------------------
+👉 Using HTTP Header	:
+     Authorization: Bearer <token>
+
+
+What happens on every request?
+-----------------------------
+👉 Flow:
+
+Client → Sends Request + Token → Server Validates → Response
+
+Without Token ❌
+----------------
+GET /api/balance
+
+👉 Server → ❌ 401 Unauthorized
+
+Step 5: Server Validates Token:
+-------------------------------
+✔ Checks:
+----------
+Signature
+Expiry
+User details
+Is token valid?
+Is it expired?
+Is it tampered?
+
+✔ If valid → request allowed
+❌ If invalid → access denied
+
+🔁 Easy Flow (Step by Step):
+---------------------------
+1️.Request comes to server:
+-------------------------
+Client → GET /profile + token
+
+2. Filter intercepts request
+----------------------------
+👉 Before controller, a JWT Filter runs
+
+✔ This is automatic in Spring Security
+
+3️.Extract token:
+----------------
+Authorization: Bearer abc123
+
+👉 Remove "Bearer " → get token
+
+4️.Read data from token:
+-----------------------
+👉 Extract:
+---------
+Username
+Expiry
+
+5️.Validate token:
+-----------------
+
+✔ Check:
+
+Signature (not hacked)
+Expiry (not expired)
+Username exists
+
+6️.Set user as authenticated:
+---------------------------
+👉 Very important step:
+
+SecurityContextHolder.getContext().setAuthentication(...)
+
+✔ Now Spring understands:
+👉 "This user is logged in"
+
+7️.Allow request:
+----------------
+Request → Controller → Response
+
+❌ If token is wrong
+---------------------
+👉 Server will return: -> 401 Unauthorized
+
+🧠 What is inside JWT?
+======================
+A JWT has 3 parts:
+
+Header.Payload.Signature
+Example:
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+1️. Header:
+----------
+{
+  "alg": "HS256",
+  "typ": "JWT"
+}
+
+2️.Payload (Data):
+----------------
+{
+  "username": "amala",
+  "role": "USER",
+  "exp": 1710000000
+}
+
+3️.Signature
+-----------
+✔ Used to verify token integrity
+
+🔧 Spring Security Components (JWT):
+----------------------------------
+1. Authentication Manager:
+-------------------------
+✔ Validates username/password
+
+2. JWT Utility Class
+--------------------
+✔ Generate token
+✔ Validate token
+
+3. Filter (Important):
+----------------------
+public class JwtFilter extends OncePerRequestFilter {
+    protected void doFilterInternal(...) {
+        // extract token
+        // validate token
+        // set authentication
+    }
+}
+
+✔ Runs for every request
+✔ Extracts token from header
+
+4. Security Configuration:
+--------------------------
+http
+    .csrf().disable()
+    .authorizeRequests()
+    .requestMatchers("/login").permitAll()
+    .anyRequest().authenticated();
+	
+🔥 Types of Tokens:
+-------------------
+1️.Access Token
+--------------
+✔ Short-lived (e.g., 15 mins)
+
+2️.Refresh Token
+---------------
+✔ Long-lived
+✔ Used to generate new access token
+
+🔥 Real-Time Example
+Banking API
+Login → get token
+Send money:
+POST /transfer
+Authorization: Bearer eyJhbGciOi...
+
+✔ Server validates token before processing
+
+❗ Advantages:
+-------------
+✔ Stateless (no session stored in server)
+✔ Scalable (good for microservices)
+✔ Secure (signed tokens)
+
+⚠️ Common Interview Questions:
+------------------------------
+❓ What is stateless authentication?
+
+👉 Server does NOT store session
+👉 Everything is inside token
+
+❓ Where is JWT stored?
+
+👉 LocalStorage / Cookies
+
+❓ What happens if token expires?
+
+👉 Client must login again or use refresh token
+
+❓ Why use filter in Spring Security?
+
+👉 To intercept every request and validate token
+
+❗ Important Point (Interview)
+------------------------------
+👉 Spring Security does NOT provide JWT by default
+👉 We integrate JWT manually using filters
+
+🎯 Simple Flow Summary
+Login → Get Token → Store Token → Send Token → Validate Token → Access API
+
+If you want next, I can explain:
+👉 Full Spring Boot JWT implementation (step-by-step code)
+👉 OR
+👉 Difference between Session vs JWT (very important interview question)
+
+
+DEPENDENCIES
+=============
+
+<dependencies>
+
+    <!-- Spring Security (required) -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-security</artifactId>
+    </dependency>
+
+    <!-- JWT API -->
+    <dependency>
+        <groupId>io.jsonwebtoken</groupId>
+        <artifactId>jjwt-api</artifactId>
+        <version>0.11.5</version>
+    </dependency>
+
+    <!-- JWT Implementation -->
+    <dependency>
+        <groupId>io.jsonwebtoken</groupId>
+        <artifactId>jjwt-impl</artifactId>
+        <version>0.11.5</version>
+        <scope>runtime</scope>
+    </dependency>
+
+    <!-- JWT Jackson (for JSON parsing) -->
+    <dependency>
+        <groupId>io.jsonwebtoken</groupId>
+        <artifactId>jjwt-jackson</artifactId>
+        <version>0.11.5</version>
+        <scope>runtime</scope>
+    </dependency>
+
+</dependencies>

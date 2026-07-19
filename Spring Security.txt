@@ -1,0 +1,539 @@
+What is Spring Security?
+============================
+Spring Security is a framework used to secure applications by handling:
+
+✅ Authentication (Who are you?)
+
+✅ Authorization (What can you access?)
+
+🔐 Key Concepts:
+================
+1️.Authentication:
+=================
+👉 Verifies user identity
+
+Example:
+
+Username + Password → Validate → Login success
+
+2️.Authorization:
+================
+👉 Checks permissions
+
+Example:
+
+User = ADMIN → Access allowed  
+User = USER → Access denied
+
+Spring Security Architecture (Simple Flow):
+===========================================
+Client Request
+      ↓
+Security Filter Chain
+      ↓
+Authentication Manager
+      ↓
+UserDetailsService
+      ↓
+Database
+🔑 Important Components
+
+1️.Security Filter Chain:
+=======================
+👉 Intercepts every request
+
+First layer of security
+
+Applies authentication & authorization rules
+
+2️.AuthenticationManager:
+========================
+
+👉 Responsible for authentication process
+
+3️.UserDetailsService
+====================
+👉 Loads user from DB
+
+loadUserByUsername(String username)
+
+4️.PasswordEncoder
+=================
+👉 Encrypts password
+
+Example:
+
+BCryptPasswordEncoder
+
+5️.SecurityContext
+===================
+👉 Stores logged-in user details
+
+🔄 Authentication Flow
+User → Login Request
+   ↓
+Spring Security Filter
+   ↓
+AuthenticationManager
+   ↓
+UserDetailsService (fetch user)
+   ↓
+Password check
+   ↓
+SUCCESS / FAILURE
+
+🔒 Authorization Flow
+
+User → Request API
+   ↓
+Check Role (ADMIN/USER)
+   ↓
+Allow / Deny
+🧱 Common Features
+
+✔ Login / Logout
+✔ Role-based access
+✔ CSRF protection
+✔ Session management
+✔ JWT support
+
+🔑 Types of Authentication:
+==========================
+🔹 Form-Based:
+--------------
+Login page (username/password)
+🔹 Basic Auth
+Authorization: Basic base64
+🔹 Token-Based (JWT)
+
+👉 Modern approach
+
+🔐 JWT Authentication (Important)
+
+👉 Instead of session:
+
+Login → Generate Token → Client stores token → Send token in every request
+💻 Simple Example
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/admin/**").hasRole("ADMIN")
+                .requestMatchers("/user/**").hasRole("USER")
+                .anyRequest().authenticated()
+            )
+            .formLogin();
+
+        return http.build();
+    }
+}
+⚡ Real-Time Example
+
+👉 Banking App:
+
+Role	Access
+USER	View balance
+ADMIN	Approve transactions
+🧠 Interview Answer (Perfect)
+
+Spring Security is a powerful framework used for authentication and authorization. It works using a filter chain that intercepts requests, validates user credentials through AuthenticationManager, and checks permissions using roles. It supports various authentication methods like form login, basic auth, and JWT.
+
+🔥 Common Interview Questions
+
+Difference between Authentication & Authorization
+
+What is UserDetailsService?
+===========================
+UserDetailsService is a very important Spring Security interface.
+
+It is used by Spring Security to load user details from a database, LDAP, or any other source during authentication.
+UserDetailsService fetches the user information and roles.
+
+
+What happens during login?
+=========================
+User sends:
+
+{
+  "username":"amala",
+  "password":"pwd123"
+}
+
+Spring Security:
+--------------------
+Calls loadUserByUsername("amala")
+Gets user details from DB
+Compares entered password with stored password
+If valid → Authentication successful
+Generates JWT token (if JWT is used)
+
+What is JWT?
+
+How does Spring Security work internally?
+
+What is CSRF?
+
+🚀 If you want next
+
+I can explain:
+✅ JWT with Spring Security (step-by-step)
+✅ Real Spring Boot login project
+✅ OAuth2 / SSO
+✅ Custom authentication
+
+
+
+What is a Filter in Spring Security?
+===================================
+👉 A Filter is a component that intercepts every HTTP request and response before it reaches your controller.
+
+Think of it like a security checkpoint 🚧:
+
+Request comes in
+Filter checks it (authentication, authorization, etc.)
+Then allows or blocks it
+
+Simple Flow:
+===========
+Client Request → Filters → DispatcherServlet → Controller
+
+👉 Spring Security works mainly using a chain of filters.
+
+Security Filter Chain:
+   ↓
+1. Authentication Filter
+2. Authorization Filter
+3. CSRF Filter
+4. Session Filter
+5. Exception Filter
+   ↓
+Controller
+
+Each filter has a specific job.
+
+
+
+🔹 Important Filters (Interview Focus):
+=======================================
+1. UsernamePasswordAuthenticationFilter:
+---------------------------------------
+	Handles login request
+	Validates username & password
+	
+2. BasicAuthenticationFilter:
+-------------------------------
+	Used for Basic Auth (Authorization header)
+	
+3. BearerTokenAuthenticationFilter:
+-----------------------------------
+	Used in JWT authentication
+	Extracts token from header
+	
+4. SecurityContextPersistenceFilter:
+------------------------------------
+   Stores user authentication in SecurityContext
+   
+5. CsrfFilter:
+--------------
+   Protects against CSRF attacks
+   
+6. ExceptionTranslationFilter:
+------------------------------
+
+Handles security exceptions (401, 403)
+
+7. FilterSecurityInterceptor:
+-----------------------------
+Final filter → checks authorization (roles/permissions)
+
+🔹 How Filter Works (Step-by-Step)
+=================================
+Example: Login Request
+
+Request hits UsernamePasswordAuthenticationFilter
+It extracts username/password
+Calls AuthenticationManager
+If valid → user authenticated
+Stored in SecurityContext
+Request proceeds
+
+Real-Time Example
+===================
+Request:
+GET /api/data
+Authorization: Bearer eyJhbGciOiJIUzI1Ni...
+
+Flow:
+======
+Filter reads token
+Validates token
+Sets authentication
+Checks role
+Allows access ✅
+
+Custom Filter (Very Important):
+==============================
+You can create your own filter:
+
+public class MyFilter extends OncePerRequestFilter {
+
+    @Override
+    protected void doFilterInternal(HttpServletRequest request,
+                                    HttpServletResponse response,
+                                    FilterChain filterChain)
+                                    throws ServletException, IOException {
+
+        System.out.println("Custom Filter Executed");
+
+        filterChain.doFilter(request, response); // continue flow
+    }
+}
+
+Register filter:
+================
+http.addFilterBefore(new MyFilter(), UsernamePasswordAuthenticationFilter.class);
+
+Key Points (Must Remember)
+==========================
+✔ Filter runs before controller
+✔ Multiple filters form filter chain
+✔ Each filter has a specific responsibility
+✔ Order of filters is very important
+✔ Used for:
+
+Authentication
+Authorization
+Security checks
+🔥 Interview One-Liner:
+=======================
+
+👉 “Spring Security works using a chain of servlet filters that intercept each request to perform authentication and authorization before reaching the controller.”
+
+If you want, I can next explain:
+✅ 
+JWT flow with filters (very important)
+✅ 
+Difference between Filter vs Interceptor:
+========================================
+
+👉 Filter = Works at Servlet level (before Spring)
+👉 Interceptor = Works at Spring MVC level (inside Spring)
+✅ 
+Full Spring Security architecture
+---------------------------------
+Request Flow (Very Important):
+------------------------------
+Client Request
+   ↓
+Filters  (Spring Security here)
+   ↓
+DispatcherServlet
+   ↓
+Interceptors
+   ↓
+Controller
+   ↓
+Interceptors (after)
+   ↓
+Filters (response)
+   ↓
+Client Response
+
+What is SecurityContext?
+========================
+👉 SecurityContext is an object that stores the details of the currently authenticated user.
+
+In simple terms:
+👉 “Who is the current user and what are their permissions?”
+
+
+Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+
+String username = auth.getName();
+Collection<? extends GrantedAuthority> roles = auth.getAuthorities();
+
+Where is SecurityContext Stored?
+=================================
+👉 Managed by:
+
+SecurityContextHolder
+
+Flow (Very Important):
+======================
+1. Request comes
+2. Filter authenticates user
+3. Authentication object created
+4. Stored in SecurityContext
+5. Saved in SecurityContextHolder
+6. Controller can access it
+
+
+
+
+In Spring Security, a Security Filter intercepts every incoming HTTP request before it reaches your controller.
+
+Think of it like a security checkpoint at an airport:
+
+Client Request
+      |
+      v
+Security Filters
+      |
+      v
+Controller
+      |
+      v
+Response
+What does a Security Filter do?
+1. Authentication
+
+Checks who the user is.
+
+Example:
+
+Authorization: Bearer eyJhbGciOiJIUzI1Ni...
+
+The filter validates the JWT token and identifies the user.
+
+public class JwtAuthenticationFilter extends OncePerRequestFilter {
+    
+    @Override
+    protected void doFilterInternal(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            FilterChain filterChain) throws ServletException, IOException {
+
+        String token = request.getHeader("Authorization");
+
+        // Validate JWT Token
+
+        filterChain.doFilter(request, response);
+    }
+}
+2. Authorization
+
+Checks whether the authenticated user has permission.
+
+Example:
+
+@PreAuthorize("hasRole('ADMIN')")
+public void deleteEmployee() {
+}
+
+Request Flow:
+
+User ---> Security Filter ---> Check Role
+                               |
+                     ADMIN ? Yes : No
+                               |
+                      Controller
+
+If the user is not ADMIN:
+
+403 Forbidden
+3. Prevent Unauthorized Access
+
+Without Security Filter:
+
+Request ---> Controller
+
+Anyone can access APIs.
+
+With Security Filter:
+
+Request ---> Security Filter ---> Controller
+
+Only authenticated users can access.
+
+4. Session Management
+
+The filter manages:
+
+User login session
+Session timeout
+Session creation
+Session invalidation
+
+Example:
+
+http
+    .sessionManagement()
+    .sessionCreationPolicy(SessionCreationPolicy.STATELESS);
+
+Used in JWT authentication.
+
+5. CSRF Protection
+
+Protects against Cross-Site Request Forgery attacks.
+
+http.csrf().disable();
+
+Usually disabled in REST APIs.
+
+6. Logging and Auditing
+
+Custom filters can log requests.
+
+System.out.println("Request URI: " +
+                   request.getRequestURI());
+Important Spring Security Filters
+UsernamePasswordAuthenticationFilter
+
+Handles login requests.
+
+POST /login
+
+Validates username and password.
+
+BasicAuthenticationFilter
+
+Handles Basic Authentication.
+
+Authorization: Basic dXNlcjpwYXNz
+JwtAuthenticationFilter (Custom)
+
+Validates JWT token.
+
+Authorization: Bearer <token>
+ExceptionTranslationFilter
+
+Handles security exceptions.
+
+Returns:
+
+401 Unauthorized
+
+or
+
+403 Forbidden
+Interview Answer (5+ Years Experience)
+
+Question: What is the role of Security Filter in Spring Security?
+
+Answer:
+
+Security Filters intercept every HTTP request before it reaches the controller. They perform authentication, authorization, session management, CSRF protection, and exception handling. In JWT-based applications, a custom security filter validates the token, extracts user details, and sets the authentication object in the SecurityContext. If authentication or authorization fails, the request is blocked and an appropriate response such as 401 or 403 is returned.
+
+Real-Time Flow
+Client Request
+      |
+      v
+JWT Filter
+      |
+Validate Token
+      |
+Set Authentication
+      |
+Spring Security
+      |
+Check Roles
+      |
+Controller
+      |
+Response
+
+This flow is one of the most commonly asked Spring Security interview topics for 5+ years experienced Java/Spring Boot developers.

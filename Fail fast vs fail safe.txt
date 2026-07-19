@@ -1,0 +1,137 @@
+🔴 Fail-Fast:
+=============
+Definition: Immediately stops execution when an error occurs.
+Goal: Detect problems early and prevent further damage or incorrect behavior.
+Behavior: Throws exceptions or crashes quickly.
+Used when: Errors indicate serious issues that shouldn’t be ignored.
+
+Example:
+--------
+Java’s ConcurrentModificationException when modifying a collection during iteration.
+Input validation that stops processing if data is invalid.
+
+Pros:
+-----
+Easier debugging (error happens close to the source)
+Prevents propagation of bad state
+
+Cons:
+-----
+Can interrupt user experience if not handled properly
+
+🟢 Fail-Safe:
+=============
+Definition: Continues operation even if an error occurs, usually in a degraded or safe mode.
+Goal: Maintain system stability and availability.
+Behavior: Handles errors silently or switches to fallback logic.
+Used when: System must keep running despite failures.
+
+Example:
+--------
+CopyOnWriteArrayList in Java (avoids exceptions during iteration)
+Returning cached data if a service call fails
+
+Pros:
+-----
+Better user experience (system keeps working)
+Higher availability
+
+Cons:
+-----
+Errors may go unnoticed
+Can hide bugs and lead to inconsistent state
+
+
+| Aspect            | Fail-Fast             | Fail-Safe               |
+| ----------------- | --------------------- | ----------------------- |
+| Reaction to error | Stops immediately     | Continues with fallback |
+| Focus             | Early error detection | System stability        |
+| Debugging         | Easier                | Harder                  |
+| Risk              | Interrupts execution  | May hide issues         |
+
+
+
+Fail-Fast Iterator
+
+A fail-fast iterator throws a ConcurrentModificationException if the collection is modified while iterating.
+
+Example: ArrayList (Fail-Fast)
+import java.util.*;
+
+public class FailFastExample {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>();
+
+        list.add("A");
+        list.add("B");
+        list.add("C");
+
+        for (String s : list) {
+            if (s.equals("B")) {
+                list.add("D"); // modifying during iteration
+            }
+            System.out.println(s);
+        }
+    }
+}
+
+Output:
+
+A
+B
+Exception in thread "main" java.util.ConcurrentModificationException
+
+Reason:
+ArrayList iterator checks an internal modCount. If collection changes during iteration, iterator detects it and throws an exception.
+
+Collections using fail-fast:
+
+ArrayList
+HashMap
+HashSet
+Vector
+Fail-Safe Iterator
+
+A fail-safe iterator works on a copy/snapshot of the collection instead of the original collection. Modifying the original collection does not throw exceptions.
+
+Example: CopyOnWriteArrayList (Fail-Safe)
+import java.util.concurrent.CopyOnWriteArrayList;
+
+public class FailSafeExample {
+    public static void main(String[] args) {
+
+        CopyOnWriteArrayList<String> list =
+                new CopyOnWriteArrayList<>();
+
+        list.add("A");
+        list.add("B");
+        list.add("C");
+
+        for (String s : list) {
+            if (s.equals("B")) {
+                list.add("D");
+            }
+            System.out.println(s);
+        }
+
+        System.out.println(list);
+    }
+}
+
+Output:
+
+A
+B
+C
+[A, B, C, D]
+
+No exception occurs because iteration uses a separate copy.
+
+Examples:
+---------
+CopyOnWriteArrayList
+ConcurrentHashMap
+
+Interview one-line answer:
+==========================
+Fail-fast throws ConcurrentModificationException when collection changes during iteration, while fail-safe works on a copy and avoids exceptions.

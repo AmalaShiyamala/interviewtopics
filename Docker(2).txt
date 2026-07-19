@@ -1,0 +1,218 @@
+Docker:
+======
+
+Usually in projects , developer will develop all the codes and make the functionality works, After development he is responsible to share the codes to their teammates . While sharing the codes , there is some of the problems occurs like configuration issues, OS dependencies and so on. Manual configuration will takes time . TO avoid this before DOCKER there is a concept called virtualization.
+
+Virtualization :
+----------------
+Virtualization is nothing but instead of sharing the codes and do the manual configuration set up . We will share the enitre OS as the image to the team which contains all the configuration set up , files , dependencies and everything . 
+
+The reciever will use the Virtual machine and deploy the Guest OS and use our application. Here it will reduce the configuration set up.
+
+There is a problem in virtualization. Sender has to share the entire OS to the team which occupies lot of memory. For virutal machine they need to pay subscription money .
+
+To avoid these problem we have a solutions called Containerization.
+
+
+Containerization:
+-----------------
+
+
+Docker Engine ->>> Its like a command prompt where we will speak with docker with commands.
+
+If Someone shared the docker image ,We have to load the image and we can run the container 
+
+
+Docker Commands :
+=====================
+
+Run the Docker File ->>>> docker run image-name  --->> docker run hello-world ----->>> First hello-world image will be checked in the local , if available it will run the docker image , If not available it will pull the image from the docker hub . If version is not mentioned it will take the latest version. To mention the version we should use docker run image-name:version 
+
+
+To check the running containers ->> docker ps  
+
+To check the containers ran before ->> docker ps -a
+
+To check the images in the docker ->> docker images
+
+To remove the container from the docker ->> docker rm container-id
+
+To remove the image from the docker ->> docker rmi image-id 
+
+In Docker first we need to remove container and then remove the image.****************************** Its for both running and stopped containers
+
+
+
+First step is to search the image from the docker hub --->> docker search image-name 
+
+To pull the image from the docker hub -->> docker pull image-name
+
+To create a container we should use --->>>> docker create image-name
+
+To start the container we should use --->>>> docker start container-id
+
+To stop the container -->> docker stop container-id
+
+To Create a image ---->>>> 
+
+--------------------------------------------------------------------------
+Docker client will speak to docker.
+
+Docker registry can be private, Some of the comapanies won't share there images.
+
+Docker demeon will speak with the conatiner for API request also
+
+-------------------------------------------------------------------------
+For using JDK inside the container we can pull the image from the docker hub using commands docker pull openjdk:22-jdk
+
+
+If you want to run the container(Image) continously we should use docker run -it image-name ====>>> docker run -it openjdk:22-jdk
+
+It will go to the Jshell -->> we can write our codes over there , To exit from the jshell we should use /exit 
+
+
+If you want to run the container contiously we should use docker run -dit openjdk:22-jdk
+
+
+----------------------------------------------------------------------------------
+To run the jar file in the docker container :
+=--------------------------------------------
+
+
+In pom.xml file under bulid tag we should mention final name to get the jar file --->>> <final-name> restProject </final-name>
+
+For packaging the jar file , we can use maven commands ->>> mvn package ---->>> it will give the jar file in the target folder
+
+To run  the jar in the terminal of the IDE , use java -jar jarfile-name with path .
+
+
+In JDK image of the docker contains lot of folders , To see the folder we should use the command ->> docker exec image-name ls -a
+
+
+To copy the jar file into the jdk we should use this command ->>>>  docker cp target/SampleRestJar.jar epic_cohen:/tmp
+
+here tmp will be the folder inside the JDK image.
+
+To see inside the image we should use ->>>>>>  docker exec epic_cohen ls /tmp
+
+---------
+To create a image of the container ->>> docker commit container-name image-name  ->>> here container is a JDK which contains the jar file inside the tmp folder.->>>  docker commit epic_cohen RestAPIImage-Demo:v1 
+
+For the above codes it will create the image , but when we are run the image. It will open the jShell. Because default command for the image is Jshell , we can see in the container details.
+-------
+
+To run the spring app we should create a image by using below code --->>>
+
+docker commit --change='CMD ["java","-jar","tmp/jar-filename"]' epic_cohen RestAPIImage-Demo:v1
+
+Based on the above code we can run the spring application using docker run image-name command 
+
+-------------------
+
+** Important  ->>>>> image name must be in small letters , In terminal single Quote issues will come , so Use double quotes
+
+docker commit --change='CMD ["java","-jar","tmp/SampleRestJar.jar"]' 406a2583615a RestAPIImage-Demo:v1
+ 
+docker commit --change="CMD [\"java\",\"-jar\",\"/tmp/SampleRestAPI.jar\"]" epic_cohen restimage:v1
+
+docker commit --change="CMD [\"java\",\"-jar\",\"/tmp/SampleRestJar.jar\"]" epic_cohen rest/restimage:v1
+
+-----------------------
+
+After image created we can run the container -->> To run the container with the specified port --->>> docker run -p 8080:8080 restimage:v1
+
+
+---------------------------------------------------------------------------
+1️⃣ Create JAR File from Spring Boot Project
+✅ In pom.xml
+
+Inside <build> tag, set final jar name:
+
+<build>
+    <finalName>restProject</finalName>
+</build>
+✅ Package the JAR
+mvn package
+
+➡ JAR file will be created inside:
+
+target/
+✅ Run JAR in Terminal
+java -jar target/jar-file-name.jar
+🔹 2️⃣ Working with Docker JDK Image
+✅ Check files inside container
+docker exec container-name ls -a
+✅ Copy JAR into running container
+docker cp target/SampleRestJar.jar epic_cohen:/tmp
+
+➡ /tmp is a folder inside the container.
+
+✅ Verify JAR inside container
+docker exec epic_cohen ls /tmp
+🔹 3️⃣ Create Image from Container
+
+After copying jar into container:
+
+docker commit epic_cohen RestAPIImage-Demo:v1
+
+⚠ Problem:
+When running this image, it opens JShell (default command of JDK image).
+
+🔹 4️⃣ Fix Default Command (Set CMD)
+
+To run Spring Boot automatically:
+
+Linux / Git Bash:
+docker commit --change='CMD ["java","-jar","/tmp/jar-file-name.jar"]' epic_cohen RestAPIImage-Demo:v1
+Windows CMD:
+docker commit --change="CMD [\"java\",\"-jar\",\"/tmp/SampleRestJar.jar\"]" epic_cohen restimage:v1
+
+⚠ Important:
+
+Use double quotes in Windows
+
+Image name must be lowercase
+
+Use full path /tmp/jar-name.jar
+
+🔹 5️⃣ Run the Docker Image
+Run normally:
+docker run restimage:v1
+Run with port mapping (Spring Boot runs on 8080):
+docker run -p 8080:8080 restimage:v1
+
+Now access:
+
+http://localhost:8080
+🔹 Key Learning Points
+
+✔ mvn package → creates jar
+✔ docker cp → copy jar into container
+✔ docker commit → create image from container
+✔ --change CMD → override default JShell
+✔ docker run -p → expose Spring Boot port
+
+-------------------------------------------------------------------------------------------------------
+Spring Boot app with DataBase : -> Docker-Compose.yml
+-------------------------------
+
+To run the multiple containers like application and database in the docker . We should use the oncept of docker compose.
+In the application we should create a DockerFile and Docker compose file. In the docker compose file we will add our application and databse properties.
+
+In the docker compose file database configuration must match with application.properties file .
+
+Application and database image must be in the same network , for that in docker compose file we should add the network details
+
+Docker compose command ->>>> docker-compose up --build
+
+
+----------------------------
+To store the data permenantly we should use docker volumes.
+
+
+
+
+
+
+
+

@@ -1,0 +1,152 @@
+Observability in microservices is the ability to understand the internal state of your application by analyzing its external outputs, such as logs, metrics, and traces. It helps you quickly identify, diagnose, and fix issues in a distributed system.
+
+Interview Definition
+
+Observability is the capability of monitoring and understanding the health and behavior of microservices using Logs, Metrics, and Distributed Tracing.
+
+Since a microservices application may have hundreds of services, it is difficult to know where a request failed. Observability helps track the entire request flow.
+
+Three Pillars of Observability:
+-------------------------------
+1. Logs
+-------
+Logs are text records of events that occur in an application.
+
+Example:
+
+2026-07-07 10:15:20 INFO OrderService - Order created successfully. OrderId=101
+
+Purpose
+--------
+Debug errors
+Audit application activities
+Identify exceptions
+
+Popular Tools
+--------------
+ELK Stack (Elasticsearch, Logstash, Kibana)
+Splunk
+Grafana Loki
+
+2. Metrics
+-----------
+Metrics are numerical values collected over time.
+
+Examples
+
+CPU Usage
+Memory Usage
+Response Time
+Request Count
+Error Rate
+
+Example:
+
+API Response Time = 150 ms
+Requests/sec = 500
+CPU Usage = 65%
+
+Purpose
+
+Monitor application health
+Detect performance issues
+Create dashboards and alerts
+
+Popular Tools
+--------------
+Prometheus
+Grafana
+Micrometer (Spring Boot)
+
+3. Distributed Tracing
+========================
+Tracing follows a request as it travels through multiple microservices.
+
+Example flow:
+
+Client
+   |
+   v
+API Gateway
+   |
+   +--> Order Service
+            |
+            +--> Payment Service
+            |
+            +--> Inventory Service
+            |
+            +--> Notification Service
+
+If the Payment Service takes 8 seconds, tracing immediately shows where the delay occurred.
+
+Popular Tools
+==============
+OpenTelemetry
+Jaeger
+Zipkin
+
+Spring Boot Observability Example
+=================================
+Suppose a customer places an order.
+
+Client
+   |
+Order Service
+   |
+Payment Service
+   |
+Inventory Service
+   |
+Notification Service
+
+If the request fails:
+
+Logs:
+=====
+Payment failed due to insufficient balance.
+
+Metrics:
+=======
+Payment API Response Time = 6 seconds
+Error Rate = 20%
+
+Trace:
+======
+Trace ID: a1b2c3
+
+Order Service -> 50 ms
+Payment Service -> 6000 ms  <-- Problem
+Inventory Service -> Not Called
+
+From this, you immediately know the issue is in the Payment Service.
+
+Observability in Spring Boot
+
+Spring Boot provides support through:
+====================================
+Spring Boot Actuator – Exposes health and metrics endpoints.
+Micrometer – Collects application metrics.
+OpenTelemetry – Generates distributed traces.
+Prometheus – Stores metrics.
+Grafana – Visualizes dashboards.
+Jaeger/Zipkin – Displays request traces.
+
+Why Observability is Important:
+================================
+Detect failures quickly.
+Identify which microservice is slow.
+Reduce debugging time.
+Monitor system performance.
+Improve application reliability.
+Set up alerts before customers are affected.
+Monitoring vs Observability:
+============================
+| Monitoring              | Observability                           |
+| ----------------------- | --------------------------------------- |
+| Tells **what** happened | Explains **why** it happened            |
+| Uses predefined metrics | Uses logs, metrics, and traces together |
+| Detects issues          | Helps diagnose root causes              |
+| Reactive                | More proactive and investigative        |
+
+
+"Observability is the ability to understand the internal behavior of a microservices application using logs, metrics, and distributed tracing. In a distributed architecture, a single request passes through multiple services, making debugging difficult. Logs help identify errors, metrics provide performance data like CPU usage and response time, and distributed tracing follows a request across services to locate bottlenecks. In Spring Boot, we typically use Actuator and Micrometer for metrics, Prometheus and Grafana for monitoring dashboards, and OpenTelemetry with Jaeger or Zipkin for distributed tracing. Observability helps us quickly detect, diagnose, and resolve production issues."

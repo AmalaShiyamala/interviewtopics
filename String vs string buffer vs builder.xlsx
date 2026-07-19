@@ -1,0 +1,1 @@
+Class	        | Mutability	Thread Safety	     Performance	Best Use CaseString	        |Immutable	    Thread-safe	         Moderate	    When immutability is desiredStringBuilder	|Mutable	    Not thread-safe	      High	        Single-threaded string construction (most cases)StringBuffer	|Mutable	    Thread-safe	         Lower	        Multi-threaded scenarios requiring safety

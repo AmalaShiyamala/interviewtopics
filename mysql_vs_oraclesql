@@ -1,0 +1,56 @@
+what is the difference between mysql and oracle sql?
+====================================================
+MySQL,Oracle Database -> Both are Relational Database Management Systems (RDBMS), but they differ in features, cost, and usage.
+
+1.Basic Difference:
+| Feature      | MySQL                                | Oracle                   |
+| ------------ | ------------------------------------ | ------------------------ |
+| Developed by | Oracle Corporation                   | Oracle Corporation       |
+| License      | Open-source (community edition free) | Commercial (paid)        |
+| Cost         | Free / Low cost                      | Very expensive           |
+| Used in      | Small–Medium apps                    | Large enterprise systems |
+
+
+Performance & Scalability:
+=========================
+MySQL
+------
+Good for web applications
+Lightweight
+Easier to manage
+
+Oracle
+------
+High performance for huge enterprise systems
+Handles massive data
+Advanced clustering & replication
+
+Features Comparison
+-------------------
+| Feature            | MySQL   | Oracle                             |
+| ------------------ | ------- | ---------------------------------- |
+| Stored Procedures  | Yes     | Yes (More advanced)                |
+| Triggers           | Yes     | Yes                                |
+| Partitioning       | Limited | Advanced                           |
+| Materialized Views | Limited | Fully supported                    |
+| PL/SQL             | No      | Yes (Powerful procedural language) |
+
+SQL Syntax Differences
+
+Auto Increment MySQL:
+-----------------------
+id INT AUTO_INCREMENT
+
+Oracle:Uses sequence:
+----------------------
+CREATE SEQUENCE emp_seq;
+
+Real World Usage
+----------------
+MySQL → Used in startups, web apps, smaller systems
+
+Oracle → Used in banking, telecom, government, large enterprises
+
+🎯 Interview Short Answer
+---------------------------
+MySQL is open-source and lightweight, mainly used for web applications, while Oracle is a commercial enterprise database with advanced features and better scalability for large systems.

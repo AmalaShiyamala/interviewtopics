@@ -1,0 +1,189 @@
+Problem: Build a Production-Ready Order Management System Using Java Microservices
+ 
+You are tasked with designing and implementing a scalable, fault-tolerant Order Management System for an e-commerce platform using:
+ 
+Java 
+
+Spring Boot
+
+Microservices architecture
+
+REST APIs
+
+Event-driven communication
+
+Relational database
+
+Docker and containerization
+
+Scenario
+ 
+The platform must process customer orders through the following stages:
+ 
+Order Creation
+
+Payment Processing
+
+Inventory Reservation
+
+Shipping
+
+Customer Notification
+ 
+Each stage:
+ 
+Runs in its own microservice
+
+May succeed or fail
+
+Must support retries and compensation
+
+Should be independently deployable and scalable
+
+Requirements
+
+1. Microservices to Implement
+ 
+Create the following services:
+ 
+Order Service
+
+Payment Service
+
+Inventory Service
+
+Shipping Service
+
+Notification Service
+ 
+Each service must:
+ 
+Be built using Java and Spring Boot
+
+Expose REST endpoints
+
+Persist its own data
+
+Follow database-per-service pattern
+
+2. REST API Design
+ 
+Implement APIs such as:
+ 
+POST /orders
+
+GET /orders/{orderId}
+
+POST /payments
+
+POST /inventory/reserve
+
+POST /shipping
+ 
+Example request:
+ 
+{
+
+  "customerId": "C123",
+
+  "items": [
+
+    {
+
+      "productId": "P101",
+
+      "quantity": 2
+
+    }
+
+  ]
+
+}
+
+3. Inter-Service Communication
+ 
+Design communication using:
+ 
+Synchronous REST where appropriate
+
+Asynchronous events for workflow progression
+ 
+Ensure:
+ 
+Idempotency
+
+Correlation IDs
+
+Timeout and retry handling
+
+4. Distributed Transaction Management
+ 
+Implement the Saga Pattern:
+ 
+Payment failure → cancel order
+
+Inventory failure → refund payment
+
+Shipping failure → release inventory and refund payment
+ 
+Explain orchestration vs choreography and justify your choice.
+ 
+5. Resilience & Fault Tolerance
+ 
+Implement:
+ 
+Retry logic
+
+Circuit breaker
+
+Dead-letter queue
+
+Graceful degradation
+
+6. Data Design
+ 
+Define entity models and schemas for:
+ 
+Orders
+
+Payments
+
+Inventory reservations
+
+Shipments
+ 
+Ensure proper indexing and consistency.
+ 
+7. Testing
+ 
+Write:
+ 
+Unit tests
+
+Integration tests
+
+Contract tests
+
+8. Deployment
+ 
+Provide:
+ 
+Dockerfiles
+
+Docker Compose or Kubernetes manifests
+
+Environment configuration strategy
+
+9. Observability
+ 
+Add:
+ 
+Structured logging
+
+Metrics
+
+Health checks
+
+Distributed tracing
+
+ 

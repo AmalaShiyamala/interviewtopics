@@ -1,0 +1,1861 @@
+Absolutely — I can explain typical LTI Mindtree assessment (and early interview) questions for Java developers and give you sample answers + explanations. These are based on real candidate experiences shared online from recent hiring cycles.
+
+📌 1. What the Online Assessment Usually Covers
+
+In many placements (especially for Graduate Engineer Trainee / Associate Trainee roles), the online assessment has multiple sections:
+
+Quantitative Aptitude (time & work, profit & loss, speed/distance)
+
+Logical Reasoning (blood relations, syllogisms, directions)
+
+Basic Programming / DSA + Java Concepts
+
+Possibly English / Comprehension
+
+Computer fundamentals (OOP, OS, networking basics)
+
+The programming portion often includes short code questions to test logic + basics.
+
+🧠 2. Core Java Concepts — Common Questions & Sample Answers
+✅ Q: What are the main Object-Oriented Programming (OOP) concepts in Java?
+
+A:
+Java uses four OOP principles:
+
+Encapsulation — bundling data + methods; use of access modifiers (private, public)
+
+Abstraction — hiding internal details; done using abstract classes and interfaces
+
+Inheritance — child class inherits parent class features
+
+Polymorphism — same method name, different behavior (overloading & overriding)
+=============
+Explanation: Show small examples when possible.
+
+Polymorphism literally means “many forms.”
+In programming, it’s the idea that the same operation or method name can behave differently depending on the object that’s using it.
+
+Method overloading in a Payment context (common example)
+
+Imagine a PaymentService or PaymentMethod class that supports different ways to pay.
+
+Java example
+class PaymentService {
+
+    void pay(double amount) {
+        System.out.println("Paying cash: " + amount);
+    }
+
+    void pay(double amount, String cardNumber) {
+        System.out.println("Paying " + amount + " using card " + cardNumber);
+    }
+
+    void pay(double amount, String upiId, String bank) {
+        System.out.println("Paying " + amount + " via UPI: " + upiId);
+    }
+}
+
+Usage
+=======
+PaymentService payment = new PaymentService();
+
+payment.pay(500);                          // cash
+payment.pay(1200, "4111-1111-1111-1111");  // card
+payment.pay(750, "user@upi", "HDFC");      // UPI
+
+Same method name: pay()
+✔ Different parameters → method overloading
+What is method overriding?
+==========================
+A child class provides its own version of a method that already exists in the parent class
+
+The method has the same name and parameters
+
+The child’s version is called at runtime
+
+Payment method example (easy to visualize)
+Parent class: PaymentMethod
+===========================
+This defines a general rule for making payments.
+
+class PaymentMethod {
+    void pay(double amount) {
+        System.out.println("Processing payment of " + amount);
+    }
+}
+
+Child class 1: CreditCardPayment
+
+Overrides the pay() method.
+
+class CreditCardPayment extends PaymentMethod {
+    @Override
+    void pay(double amount) {
+        System.out.println("Paying " + amount + " using Credit Card");
+    }
+}
+Child class 2: UPIPayment
+
+Also overrides the same method.
+
+class UPIPayment extends PaymentMethod {
+    @Override
+    void pay(double amount) {
+        System.out.println("Paying " + amount + " using UPI");
+    }
+}
+payment = new CreditCardPayment();
+payment.pay(500);
+
+payment = new UPIPayment();
+payment.pay(300);
+Output:
+Paying 500 using Credit Card
+Paying 300 using UPI
+Same method call → pay()
+Different behavior → depends on the payment type
+
+That’s method overriding.
+The reference type is PaymentMethod
+
+The object type is CreditCardPayment or UPIPayment
+
+Java decides at runtime which pay() method to execute
+
+This is called dynamic method dispatch.
+
+Key rules of method overriding (exam-friendly)
+==============================================
+=>Method name must be same
+
+=>Parameters must be same
+
+=>Happens between parent and child classes
+
+=>Access level cannot be more restrictive
+
+=>Happens at runtime
+
+One-line explanation (perfect for viva/interviews)
+==================================================
+Method overriding allows a subclass to provide a specific implementation of a method that is already defined in its parent class.
+
+What’s actually happening behind the sc
+✅ Q: Why doesn’t Java support multiple inheritance (via classes)?
+
+A: Java avoids multiple inheritance of classes to prevent diamond problem ambiguity.
+Instead, Java uses interfaces for multiple inheritance of type.
+
+✅ Q: Difference between ArrayList and LinkedList?
+============================================================
+A:
+
+ArrayList — backed by dynamic array. Fast random access (get(i)), slower insert/delete except at end.
+
+LinkedList — nodes linked with pointers. Better for frequent insert/delete, slower random access.
+
+Use ArrayList for index access, LinkedList for frequent insertions/deletions.
+
+✅ Q: What is method overloading vs overriding in Java?
+
+A:
+
+Overloading: same method name, different parameters in same class
+
+Overriding: same method signature in parent & child, used for runtime polymorphism
+
+🔢 3. Sample Coding Questions You May See
+
+These are common coding tasks in assessments or quick technical rounds:
+
+📌 Q: Write a program to reverse a string.
+
+Java Example:
+
+public class ReverseString {
+    public static void main(String[] args) {
+        String input = "Mindtree";
+        String reversed = "";
+        for (int i = input.length() - 1; i >= 0; i--) {
+            reversed += input.charAt(i);
+        }
+        System.out.println("Reversed: " + reversed);
+    }
+}
+
+
+Explanation: Loop from end to start, build reversed string.
+
+📌 Q: Program to count duplicates in a string.
+
+Answer Outline:
+
+Loop through chars
+
+Use a map to count frequency
+
+Print characters with count > 1
+
+📌 Q: Find factorial of a number.
+
+Example:
+
+int factorial = 1;
+for(int i = 1; i <= n; i++) {
+    factorial *= i;
+}
+
+
+Print result.
+
+🧠 4. Technical Round Topics Beyond Code
+
+If you clear the assessment and move to a technical interview, some common areas they ask about (based on candidate experiences):
+
+🔹 Java Fundamentals
+
+JVM, JRE, JDK differences
+
+static final, finalize, exceptions
+
+Thread basics and lifecycle
+
+🔹 SQL / DBMS Basics
+
+Joins, queries (e.g., second highest salary)
+
+Normalization, triggers, views
+
+🔹 Your Projects
+
+They often ask you to:
+
+Explain your project end-to-end
+
+Mention challenges + how you solved them
+
+Tools or libraries you used
+This is often the main focus of the interview.
+
+💬 5. Behavioral / HR Questions
+
+Typical ones after technical:
+
+Tell me about yourself
+
+Why did you choose Java?
+
+Willingness to relocate or work in shifts
+
+Your strengths and weaknesses
+
+🧠 6. Tips for Answering Effectively
+
+✔ Clarify the question first (repeat it in your own words)
+✔ Speak your thought process before coding
+✔ Write clean, readable code (good variable names)
+✔ Test with examples once done
+✔ If stuck, start with brute force and optimize
+
+If you want, I can give you a practice set of 20 specific Java questions with model answers tailored to likely LTI Mindtree assessment patterns — just tell me the level (beginner / intermediate / advanced).
+
+i am having 5 years of experiences
+
+Got it — 5 years of experience puts you firmly in the experienced Java developer / senior associate bucket for LTI Mindtree. 👍
+Their assessment + interview style is very different from freshers. Let me break it down exactly at your level, with realistic questions and strong sample answers.
+
+🧩 1. What LTI Mindtree Expects From a 5-Year Java Dev
+
+At 5 YOE, they expect you to:
+
+Be solid in Core Java (not just definitions)
+
+Know Collections, Concurrency, Exceptions deeply
+
+Have Spring / Spring Boot hands-on
+
+Understand REST APIs, Microservices basics
+
+Write clean, efficient code
+
+Explain design decisions from your projects
+
+Have basic system design thinking
+
+Aptitude is usually minimal or skipped. Focus is technical + project discussion.
+
+☕ 2. Core Java — Advanced Questions & Answers
+✅ Q1. HashMap internal working (VERY common)
+
+Expected answer (experienced level):
+
+HashMap stores data as key-value pairs using hashing.
+Internally, it uses an array of buckets.
+The key’s hashCode() is used to calculate the index.
+If multiple keys map to the same bucket, Java uses:
+
+LinkedList (Java 7)
+
+Red-Black Tree when collisions exceed threshold (Java 8+)
+This improves performance from O(n) to O(log n).
+
+Follow-up they may ask:
+
+Why override equals() and hashCode() together?
+
+What happens if hashCode is same but equals is false?
+
+Case: Same hashCode, but equals() returns false
+What happens?
+
+Both objects go to the same bucket (because hashCode is same).
+Java then calls equals() to compare them.
+Since equals() is false, the objects are treated as different.
+Both objects are stored separately in the bucket.
+ This is called a hash collision, and Java handles it correctly.
+
+✅ Q2. Difference between Comparable and Comparator
+=======================================================
+Strong answer:
+
+Comparable is used for natural ordering and modifies the class itself.
+
+Comparator is used for custom sorting without modifying the class.
+
+Comparator supports multiple sorting strategies.
+
+Example use case:
+
+I use Comparator when sorting by multiple fields like name, salary, date.
+
+✅ Q3. Explain volatile keyword
+
+Expected depth:
+
+volatile ensures visibility, not atomicity.
+It guarantees that changes made by one thread are visible to others immediately.
+It prevents CPU caching issues but does not handle race conditions.
+
+Follow-up:
+
+For atomic operations, we use synchronized or AtomicInteger.
+
+✅ Q4. Checked vs Unchecked Exceptions (with real use)
+
+Good answer:
+
+Checked exceptions are checked at compile time (e.g., IOException)
+
+Unchecked exceptions occur at runtime (NullPointerException)
+
+In real projects:
+
+Checked → recoverable situations
+
+Unchecked → programming errors
+
+Bonus:
+
+In Spring, most exceptions are unchecked to avoid boilerplate code.
+
+📚 3. Collections & Performance Questions
+✅ Q5. Difference between ArrayList and Vector
+
+Answer:
+
+Vector is synchronized → thread-safe but slower
+
+ArrayList is not synchronized → faster
+
+In modern apps, we avoid Vector and use Collections.synchronizedList or CopyOnWriteArrayList
+
+✅ Q6. Fail-fast vs Fail-safe iterators
+
+Expected answer:
+
+Fail-fast throws ConcurrentModificationException (ArrayList, HashMap)
+
+Fail-safe works on a copy (ConcurrentHashMap)
+
+Fail-safe doesn’t reflect real-time changes
+
+🌱 4. Spring / Spring Boot (VERY IMPORTANT)
+✅ Q7. Difference between @Component, @Service, @Repository
+
+Strong answer:
+
+All are Spring beans
+
+@Repository adds exception translation
+
+@Service is for business logic
+
+@Component is generic
+
+✅ Q8. How does Spring handle dependency injection?
+
+Answer:
+
+Spring uses IoC container.
+Beans are created at startup and injected using:
+
+Constructor injection (preferred)
+
+Setter injection
+
+Field injection (least recommended)
+
+Bonus:
+
+Constructor injection helps in immutability and testing.
+
+✅ Q9. How does @Transactional work?
+
+Expected explanation:
+
+It creates a proxy around the method.
+If a runtime exception occurs, transaction is rolled back.
+Checked exceptions don’t trigger rollback by default.
+
+Follow-ups:
+
+Propagation types
+
+Isolation levels
+
+🌐 5. REST API & Microservices Questions
+✅ Q10. REST vs SOAP
+
+Good answer:
+
+REST is lightweight, JSON-based
+
+SOAP is XML-based, heavy, strict contracts
+
+REST is preferred for microservices
+
+✅ Q11. HTTP methods & idempotency
+
+Expected:
+
+GET → idempotent
+
+POST → not idempotent
+
+PUT → idempotent
+
+DELETE → idempotent
+
+✅ Q12. How do you handle exceptions in REST APIs?
+
+Answer:
+
+Using @ControllerAdvice and @ExceptionHandler
+Return meaningful HTTP status codes and error messages.
+
+🗄️ 6. SQL / Database (Practical)
+✅ Q13. Find second highest salary
+SELECT MAX(salary)
+FROM employee
+WHERE salary < (SELECT MAX(salary) FROM employee);
+
+
+They may ask:
+
+Indexes
+
+Normalization
+
+INNER vs LEFT JOIN
+
+🏗️ 7. System Design (Lightweight for 5 YOE)
+✅ Q14. How would you design a URL shortener / Order system?
+
+They don’t expect full architecture, but:
+
+REST APIs
+
+DB tables
+
+Basic scalability
+
+Caching (Redis)
+
+🧑‍💻 8. Project Discussion (MOST IMPORTANT)
+
+You will be judged heavily on:
+
+Why you chose a particular design
+
+How you handled performance issues
+
+Any production issue you solved
+
+Code quality & best practices
+
+Tip:
+Prepare 1 main project + 1 backup project with:
+
+Architecture
+
+Challenges
+
+Improvements you made
+
+🎯 9. HR / Managerial Questions (5 YOE)
+
+Common ones:
+
+Why LTI Mindtree?
+
+Reason for job change
+
+How you handle deadlines/conflicts
+
+Have you mentored juniors?
+
+🔥 Want to go next level?
+
+I can:
+
+Mock LTI Mindtree technical interview (question → you answer → feedback)
+
+Give Spring Boot + Java coding questions
+
+Help you prepare project explanation like a pro
+
+Share common mistakes 5-year devs make in interviews
+
+Tell me:
+👉 Java + Spring? Microservices? Full-stack?
+I’ll tailor it exactly to your profile.
+
+
+
+
+
+Mindtree (LTIMindtree) interviews for Spring Boot and Microservices roles typically focus on core Java concepts, hands-on experience, and system design principles related to distributed systems. Be prepared for questions covering a range of topics from basic Spring Boot annotations to complex microservice patterns. 
+
+Spring Boot Interview Questions
+Core Concepts:
+=============
+What is Spring Boot and how does it differ from the traditional Spring framework?
+Explain the purpose and internal working of the @SpringBootApplication annotation.
+What are "starter dependencies" and how do they simplify project setup (e.g., spring-boot-starter-web, spring-boot-starter-data-jpa)?
+
+How does Spring Boot manage dependency injection:
+=================================================
+
+Spring Boot manages dependency injection using the Spring IoC container, which creates and injects beans automatically through component scanning and auto-configuration.
+
+
+How does Spring Boot achieve auto-configuration? Can you disable a specific auto-configuration class?
+=====================================================================================================
+Configuration & Management:
+===========================
+Spring Boot achieves auto-configuration using:
+
+@SpringBootApplication
+@EnableAutoConfiguration
+spring.factories / AutoConfiguration.imports
+Conditional annotations (@Conditional)
+
+👉 @EnableAutoConfiguration triggers Spring Boot’s auto-config mechanism.
+
+2️⃣ How Auto-Configuration Works:
+===============================
+Step 1: Classpath Detection
+===========================
+Spring Boot checks:
+------------------
+        What dependencies are present?
+		What classes exist?
+		What properties are set?
+
+Example:
+If spring-boot-starter-data-jpa is present →
+Boot auto-configures:
+---------------------
+			DataSource
+			EntityManager
+			TransactionManager
+
+Step 2: Auto-Configuration Classes
+==================================
+Auto-config classes are listed in:
+----------------------------------
+META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports
+
+Earlier versions used:
+----------------------
+META-INF/spring.factories
+
+These files tell Spring Boot which configuration classes to load.
+
+Example:
+
+DataSourceAutoConfiguration
+
+HibernateJpaAutoConfiguration
+
+Step 3: Conditional Annotations
+=================================
+Spring Boot uses conditions like:
+
+@ConditionalOnClass
+@ConditionalOnMissingBean
+@ConditionalOnProperty
+@ConditionalOnBean
+
+Example:
+
+@ConditionalOnClass(DataSource.class)
+
+👉 Only configures DataSource if that class exists.
+
+Simple Definition:
+==================
+Spring Boot auto-configures beans based on classpath dependencies, existing beans, and application properties using conditional configuration classes.
+
+
+Can You Disable a Specific Auto-Configuration?
+==============================================
+YES ✔
+
+🔹 Method 1: Using exclude:
+---------------------------
+@SpringBootApplication(
+    exclude = {DataSourceAutoConfiguration.class}
+)
+
+ex:
+---
+import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
+
+@SpringBootApplication(
+    exclude = DataSourceAutoConfiguration.class
+)
+
+Method 2: Using application.properties:
+--------------------------------------
+spring.autoconfigure.exclude=\org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+
+Method 3: Using excludeName:
+----------------------------
+@SpringBootApplication(
+    excludeName = "org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration"
+)
+
+simple way:
+-----------
+Spring Boot achieves auto-configuration using @EnableAutoConfiguration, which loads configuration classes defined in spring.factories or AutoConfiguration.imports. These classes use conditional annotations to configure beans only when certain conditions are met. Yes, specific auto-configuration classes can be disabled using the exclude attribute or configuration properties.
+
+
+How do you manage configurations for different environments (e.g., development, QA, production) using Spring Profiles?
+
+Spring Profiles allow environment-specific configurations by using application-{profile}.properties files and @Profile annotation. The active profile can be set via properties, command line, or environment variables, enabling different configurations for dev, QA, and production environments.
+
+
+What are Spring Boot Actuators, and which endpoints have you used for monitoring (e.g., health, info, beans)?
+How do you change the default server port of a Spring Boot application?
+REST & Data Handling:
+Explain the difference between @Controller and @RestController.
+Differentiate between @RequestParam and @PathVariable.
+How do you handle exceptions globally in a Spring Boot REST API (using @ControllerAdvice or @RestControllerAdvice)?
+How is data validation implemented (using Bean Validation annotations like @NotNull, @Size)?
+
+Explain how to implement pagination and sorting using Spring Data JPA. 
+=====================================================================
+
+what is JPA:
+===========
+ =>JPA -Java persistence API
+ =>used to store ,retrive and manage the data  in ralational database using java objects.
+ =>instead of writing queries JPA lets you to work with java classes like entities and handle data base operations automatically.
+  Entity:
+ ==============
+ =>do import jakarta.persistence.*';
+ =>use @entity annotations
+ =>use @Table(name="Student")
+ =>@Id
+ =>use @GeneratedValue(strategy)=GeneratedType.IDENTITY)
+ => private int id;
+ => private String name;
+ => private int age;
+ EntityManager:
+ ==============
+ =>use @EntityManager for save update delete and select the data from database
+ => EntityManager em=emf.CreatEntityManager();
+ => em.getTransaction().begin();
+ => Student s = new Student();
+ s.setName("Amala");
+ s.setAge("29");
+ em.persist(s);   //insert into DB
+ em.getTransaction().commit();
+ 
+ select Query:
+ =============
+ JPQL(Java Persistence Query Langauage) -> query language based on the java object not  tables.
+ 
+ List<Student> list =em.CreateQuery("SELECT s from student s",Student.class).getResultList();
+ 
+ update query:
+ ============
+ 
+ EntityManager em=emf.CreateEntityManager();
+     em.getTransaction().begin();
+	 //step:1 find existing student
+	 student s= em.find(Student.class,1);
+	 
+	 //step2:modify values
+	 s.setName("Amala Shiyamala");
+	 s.setAge(22);
+	 
+	 //step:3 Commit -> update happens automatically
+	 em.getTransaction().commit();
+	 em.close();
+	 
+A functional interface:
+======================
+ is a concept from Java (introduced properly with Java 8) and it means:
+
+An i@FunctionalInterface
+interface Greeting {
+    void sayHello();
+}
+=>interface that has exactly ONE abstract method.	 
+=>Because functional interfaces are what make lambda expressions possible in Java.
+
+The @FunctionalInterface annotation:
+=====================================
+=>This annotation is optional, but very useful.
+What it does:
+=============
+=>Tells the compiler: “This must stay functional”
+=>If someone adds another abstract method → compile-time error
+ 
+1. Default methods don’t count
+----------------------------------
+You can have default or static methods and still be functional. 
+@FunctionalInterface
+interface Printer {
+    void print(String msg); // one abstract method
+
+    default void log(String msg) {
+        System.out.println("Log: " + msg);
+    }
+}
+
+2.It can extend another interface
+==================================
+As long as the total number of abstract methods is one.
+
+@FunctionalInterface
+interface RunnableTask extends Runnable {
+    // Runnable already has one abstract method: run()
+}
+
+
+Still functional.
+
+Built-in functional interfaces (you’ll see these a LOT):
+--------------------------------------------------------
+
+| Interface        | Method      | Use case                |
+| ---------------- | ----------- | ----------------------- |
+| `Runnable`       | `run()`     | No input, no output     |
+| `Supplier<T>`    | `get()`     | No input, returns value |
+| `Consumer<T>`    | `accept(T)` | Takes input, no return  |
+| `Function<T, R>` | `apply(T)`  | Input → Output          |
+| `Predicate<T>`   | `test(T)`   | Input → boolean         |
+
+
+1)Predicate<Integer> isEven = n -> n % 2 == 0;
+ System.out.println(isEven.test(4)); // true
+ 
+2)Function<Integer, String> numberType =
+        n -> (n % 2 == 0) ? "Even" : "Odd";
+		
+3)Function<Integer, Integer> square = n -> n * n;
+System.out.println(square.apply(5)); // 25
+
+
+System.out.println(numberType.apply(4)); // Even
+System.out.println(numberType.apply(7)); // Odd
+
+
+Function Chaining:
+==================
+🔹 andThen()
+============
+Runs the first function, then passes the result to the next.
+
+Function<Integer, Integer> doubleIt = n -> n * 2;
+Function<Integer, Integer> square = n -> n * n;
+
+Function<Integer, Integer> doubleThenSquare =
+        doubleIt.andThen(square);
+
+System.out.println(doubleThenSquare.apply(3));
+
+What happens?
+==============
+3 → double → 6
+
+6 → square → 36
+
+Output:
+
+36
+ 
+ What happens?
+
+3 → double → 6
+
+6 → square → 36
+
+Output:
+
+36
+
+🔹 compose()
+
+Runs the second function first, then the first one.
+
+Function<Integer, Integer> squareThenDouble =
+        doubleIt.compose(square);
+
+System.out.println(squareThenDouble.apply(3));
+
+What happens?
+
+3 → square → 9
+
+9 → double → 18
+
+Output:
+
+18
+ 
+ Think of a functional interface as:
+====================================
+A contract for “a single piece of behavior.”
+
+Instead of passing objects around, you pass behavior.
+
+If you want, I can:
+================
+Explain how functional interfaces compare to abstract classes
+
+Walk through lambdas vs anonymous classes
+
+Show real-world use cases (streams, callbacks, event handling)
+
+
+Hash Map internal working:
+==========================
+
+In internal working of hashing can explain by 3 component 
+1.is array of nodes 
+ = =================
+ in every node storing key value pair
+ 
+ ----------------------       --------- 
+ |     |   |     |    |==>    | | | | |
+ | hash|key|value|next|       | | | | |   linked list formed incase of collision
+ ----------------------       ---------
+    node(entry)
+	
+	static class Node<K,V>{
+	 final int hash;
+	 final K key; V value;
+	 Node <K,V> next;  // points to the next node in case of collision (linked list)
+	
+	}
+	
+2.is hashing  mechanism 
+  ====================
+  hash techniques-> the key value pair will be storing which index
+  
+  compute hashcode of the key.
+  applies bitwise operation to get a valid index
+  
+  int index =(hashcode &(capacity-1))
+  int hashcode = "apple".hashCode();
+  // hashcode = 93029210
+     int index =hashcode & (16-1);
+	     index =10
+3.capacity 
+==========
+  
+ total number buckets (array size in hash map)
+  total no of buckets in hashmap  default = 16
+  when resize capacity will be double incase exits 16 means resize 32 .incase 32 exits means resize 64..........
+4. Load factor 
+ ===========
+ the threshold  that's detarmine when to resize the hash map by default 0.75 thats mean 75% .
+ if (size>capacity*load factor)
+ 
+ eg:
+ 
+ initalial =16
+ threshold of resize = 16*0.75 =12
+ 
+ when it start to store element in 13 th position, the hash map will be resize to 32.
+
+exception hierchy :
+==================
+Object
+  ↓
+Throwable  -- Throwable is the root class for all errors and exceptions.
+  ├── Error --Represent serious system-level problems.Usually NOT meant to be handled.Caused by JVM.
+  │     ├── OutOfMemoryError
+  │     └── StackOverflowError
+  │
+  └── Exception
+        ├── IOException (Checked)
+        ├── SQLException (Checked)
+        └── RuntimeException (Unchecked)
+              ├── NullPointerException
+              ├── ArithmeticException
+              ├── IllegalArgumentException
+              └── IndexOutOfBoundsException
+			  
+			  
+OutOfMemoryError:
+----------------
+Occurs when the Java Virtual Machine (JVM) cannot allocate more memory because the heap memory is full.
+
+Common causes:
+--------------
+
+1.Creating too many objects without releasing them
+2.Memory leaks (objects referenced but never used)
+3.Loading very large files/data into memory
+4.Infinite object creation in loops
+
+Example:
+--------
+List<int[]> list = new ArrayList<>();
+while (true) {
+    list.add(new int[1000000]); // keeps consuming heap memory
+}
+
+
+How to fix:
+-----------
+1.Increase heap size (-Xmx JVM option)
+2.Remove unused object references
+3.Use efficient data structures
+4.Fix memory leaks
+
+StackOverflowError:
+------------------
+
+Occurs when the call stack memory is exhausted, usually due to deep or infinite recursion.
+
+Common causes:
+--------------		
+1.Recursive method without proper base condition
+2.Very deep nested method calls  
+
+Example:
+-------
+void recurse() {
+    recurse(); // no stopping condition → infinite recursion
+}
+
+How to fix:
+----------
+1.Add a base condition in recursion
+2.Convert recursion to iteration if possible
+3.Increase stack size (-Xss JVM option)	
+
+| Feature              | OutOfMemoryError               | StackOverflowError         |
+| -------------------- | ------------------------------ | -------------------------- |
+| Memory area affected | Heap                           | Stack                      |
+| Main reason          | Too many objects / memory leak | Infinite or deep recursion |
+| JVM option to adjust | `-Xmx`                         | `-Xss`                     |
+
+Difference between Stack Memory and Heap Memory (Java):
+-------------------------------------------------------
+		  
+| Feature           | **Stack Memory**                                     | **Heap Memory**                              |
+| ----------------- | ---------------------------------------------------- | -------------------------------------------- |
+| Purpose           | Stores **method calls, local variables, references** | Stores **objects and instance data**         |
+| Allocation        | Automatic when a **method is called**                | Dynamic when **objects are created (`new`)** |
+| Access speed      | **Faster**                                           | **Slower** than stack                        |
+| Size              | **Smaller**                                          | **Larger**                                   |
+| Memory management | Managed automatically; cleared when **method ends**  | Managed by **Garbage Collector**             |
+| Error if full     | **StackOverflowError**                               | **OutOfMemoryError**                         |
+| Thread sharing    | **Each thread has its own stack**                    | **Shared among all threads**                 |
+
+
+JWT:
+===
+
+What is JWT?
+
+JWT (JSON Web Token) is a compact, secure way to send information between two parties as a JSON object.
+It is commonly used for authentication and authorization in web applications and APIs.
+
+Simple idea
+
+After a user logs in:
+
+Server verifies username & password
+
+Server creates a JWT token
+
+Token is sent to the client (browser/mobile app)
+
+Client sends the token with every request
+
+Server checks the token instead of asking for login again
+
+👉 This makes apps stateless and fast.
+
+Structure of JWT
+
+A JWT has 3 parts separated by dots:
+
+Header.Payload.Signature
+
+1. Header
+
+Contains:
+
+Token type (JWT)
+
+Signing algorithm (e.g., HS256)
+
+2. Payload:
+===========
+Contains data (claims) like:
+
+userId
+username
+role
+expiration time
+Payload is encoded, not encrypted, so don’t store passwords.
+
+3. Signature:
+=============
+Created using:
+--------------
+Header
+Payload
+Secret key
+This ensures the token was not modified.
+
+Where JWT is used:
+==================
+Login authentication in web apps
+REST API security
+Microservices communication
+Single Sign-On (SSO)
+
+Advantages:
+===========
+Stateless (no session stored in server)
+Fast and scalable
+Works across different domains/services
+
+Disadvantages:
+==============
+Cannot easily revoke before expiry
+Larger than session cookies
+Must keep secret key safe
+
+1️⃣ JWT Authentication Flow (Easy Explanation):
+=============================================
+Step-by-step
+
+1.User logs in: Sends username & password to server.
+
+2.Server verifies credentials :If correct → creates a JWT token.
+
+3.Token sent to client : Stored in browser (localStorage / cookie).
+
+4.Client calls APIs : Sends token in header
+
+EG: Authorization: Bearer <token>
+
+5. Server validates token
+
+If valid → allows request
+If invalid/expired → returns 401 Unauthorized
+No session stored in server → stateless authentication.
+
+Use in Security Filter:
+======================
+Read token from Authorization header
+Validate token
+Set authentication in SecurityContext
+
+👉 Then protected APIs will work.
+
+
+Microservices Interview Questions:
+==================================
+Architecture & Design:
+======================
+Define microservices architecture and its key advantages over a monolithic architecture.
+What are the core components of a microservices ecosystem (e.g., API Gateway, Service Registry, Config Server, Message Bus)?
+Explain the Single Responsibility Principle (SRP) and how it applies to microservices design.
+Communication & Resilience:
+How do microservices communicate with each other? (Synchronous like REST/Feign, asynchronous like Kafka/RabbitMQ).
+Explain the concept of service discovery (e.g., using Eureka or Consul) and how it works.
+What is an API Gateway, and what is its role (e.g., authentication, routing, load balancing)?
+
+Describe design patterns for handling failures in microservices, such as the Circuit Breaker pattern (using libraries like Resilience4j or Hystrix) and Retry patterns.
+
+Why failure-handling patterns are needed in microservices
+=========================================================
+In microservices:
+=================
+1.Services call other remote services
+2.Network latency, timeout, or crashes are common
+3.One slow service can bring down the whole system
+
+These patterns help achieve:
+============================
+Fault tolerance
+System stability
+Graceful degradation
+
+Circuit Breaker Pattern:
+=======================
+Concept:
+=======
+A Circuit Breaker prevents continuous calls to a failing service.
+
+Instead of repeatedly trying and wasting resources, it:
+1.Detects failures
+2.Stops calls temporarily
+3.Allows recovery after some time
+
+States of Circuit Breaker:
+==========================
+1. Closed
+---------
+1.Normal operation
+2.Requests go to the service
+3.Failures are monitored
+
+2. Open
+=======
+1.Too many failures detected
+2.Calls are blocked immediately
+3.Returns fallback response
+
+3. Half-Open
+============
+1.After wait time, allows few test requests
+2.If success → Closed
+3.If failure → Open again
+
+Benefits:
+---------
+1.Prevents cascading failures
+2.Reduces latency
+3.Protects system resources
+4.Enables fallback responses
+
+Example (Java with resilience library style)
+--------------------------------------------
+@CircuitBreaker(name = "paymentService", fallbackMethod = "fallback")
+public String callPayment() {
+    return restTemplate.getForObject(url, String.class);
+}
+
+public String fallback(Exception ex) {
+    return "Payment service unavailable. Try later.";
+}
+
+Retry Pattern:
+==============
+Concept
+---------
+
+The Retry pattern automatically retries a failed request before giving up.
+
+Used for:
+
+1.Temporary network glitches
+2.Short-term service overload
+3.Transient timeouts
+
+Retry strategies:
+-----------------
+1.Fixed retry:
+--------------
+Retry N times with same delay
+
+2.Exponential backoff:
+======================
+Delay increases after each retry
+Prevents system overload
+
+Example idea:
+===============
+1st retry → 1 sec  
+2nd retry → 2 sec  
+3rd retry → 4 sec
+
+Example (retry annotation style)
+@Retry(name = "paymentService")
+public String callPayment() {
+    return restTemplate.getForObject(url, String.class);
+}
+
+Circuit Breaker vs Retry:
+------------------------
+| Feature   | Circuit Breaker               | Retry                        |
+| --------- | ----------------------------- | ---------------------------- |
+| Goal      | Stop repeated failures        | Reattempt temporary failures |
+| When used | Service is **down/unhealthy** | Failure is **temporary**     |
+| Effect    | Blocks calls + fallback       | Sends request again          |
+| Risk      | May delay recovery            | Can overload failing service |
+
+Other related failure-handling patterns (quick mention)
+=======================================================
+Timeout pattern → limit waiting time
+Bulkhead pattern → isolate resources per service
+Fallback pattern → return cached/default response
+Rate limiter → control traffic spikes
+
+How Circuit Breaker + Retry work in real microservices flow:
+===========================================================
+Request flow:
+-------------
+Client → API Gateway → Order Service → Payment Service
+
+
+Failure handling sequence:
+--------------------------
+1. Order calls Payment
+2. Retry happens for temporary failures
+3. If failures exceed threshold → Circuit Breaker opens
+4. Calls stop → Fallback response returned
+5. After wait time → Half-open test call
+6. Success → Circuit closes | Failure → stays open
+
+This prevents cascading failures in production.
+
+Spring Boot + Resilience4j dependency:
+--------------------------------------
+Maven
+<dependency>
+    <groupId>io.github.resilience4j</groupId>
+    <artifactId>resilience4j-spring-boot3</artifactId>
+</dependency>
+
+application.yml configuration (real-time production style);
+-----------------------------------------------------------
+resilience4j:
+  circuitbreaker:
+    instances:
+      paymentService:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+
+  retry:
+    instances:
+      paymentService:
+        maxAttempts: 3
+        waitDuration: 2s
+
+Meaning (interview points):
+===========================
+failureRateThreshold 50% → open circuit if half calls fail
+waitDurationInOpenState 10s → retry after 10 sec
+maxAttempts 3 → retry 3 times before failing
+
+6️⃣ Common interview architecture diagram (text version)
+                ┌──────────────┐
+Client ───────▶ │ Order Service │
+                └──────┬───────┘
+                       │
+                       ▼
+                ┌──────────────┐
+                │ Retry Logic   │
+                └──────┬───────┘
+                       │
+                       ▼
+                ┌──────────────┐
+                │ Circuit Breaker│
+                └──────┬───────┘
+          success ▲     │ failure threshold
+                  │     ▼
+            ┌──────────────┐
+            │ Payment Svc   │
+            └──────────────┘
+
+If OPEN → Fallback returned
+
+7️⃣ Very important interview Q&A
+Q: Why not only Retry?
+
+Because retrying a down service causes:
+
+thread exhaustion
+
+latency spike
+
+cascading failure
+
+So Circuit Breaker is mandatory in microservices.
+
+Q: Hystrix vs Resilience4j?
+
+Key answer:
+
+Hystrix → deprecated
+
+Resilience4j → lightweight, modern, Spring Boot preferred
+
+(Short, strong interview line.)
+
+If you'd like, I can next give:
+
+Top 20 microservices interview questions with answers
+
+Complete microservices architecture diagram
+
+Real-world payment failure case study
+
+Just tell me which one you want next.
+
+How do you manage distributed transactions in a microservices architecture (e.g., Saga pattern)?
+Security & DevOps:
+How do you secure communication between microservices?
+Explain how to implement security using JWT tokens and OAuth2 in a microservices setup.
+How do you implement distributed logging and monitoring (e.g., using Actuator, ELK stack, Prometheus, Zipkin for tracing)?
+How have you used containerization technologies like Docker and Kubernetes for deploying and managing microservices? 
+Coding & Problem-Solving Questions
+Mindtree interviews also typically include live coding or problem-solving questions related to core Java concepts, data structures, and algorithms. 
+Write a program to find the second highest number in an array using Java 8 streams.
+Implement a program to find the first non-repeating character in a string.
+Write a REST API to fetch data (e.g., top 5 salaries by department) using Spring Boot and JPA.
+Explain the difference between ArrayList and LinkedList in Java.
+Sort an employee list based on salary and name using Java comparators. 
+For more specific insights, you can review interview experiences shared on platforms like LinkedIn and [GeeksforGeeks](https://www.geeksfor Geeks.org/interview-experiences/ltimindtree-interview-experience-for-java-developer/) for LTIMindtree. 
+
+
+JUNIT:
+======
+JUnit is a unit testing framework for Java used to test individual components (methods/classes) of an application.
+
+It helps developers:
+====================
+1.Write automated tests
+2.Catch bugs early
+3.Ensure code works after changes
+4.Support CI/CD pipelines
+
+The latest widely used version is JUnit 5.
+
+1)Why Do We Need JUnit?
+=====================
+Imagine you write this method:
+
+public int add(int a, int b) {
+    return a + b;
+}
+
+Instead of manually checking in main method, we write a test case to verify it automatically.
+
+2️)Basic Example (JUnit 5):
+===========================
+Step 1: Add Dependency (Maven):
+-------------------------------
+<dependency>
+    <groupId>org.junit.jupiter</groupId>
+    <artifactId>junit-jupiter</artifactId>
+    <version>5.10.0</version>
+    <scope>test</scope>
+</dependency>
+
+Step 2: Write a Test Class:
+---------------------------
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class CalculatorTest {
+
+    @Test
+    void testAddition() {
+        int result = 2 + 3;
+        assertEquals(5, result);
+    }
+}
+
+3️)Important Annotations:
+========================
+| Annotation    | Purpose                    |
+| ------------- | -------------------------- |
+| `@Test`       | Marks a test method        |
+| `@BeforeEach` | Runs before each test      |
+| `@AfterEach`  | Runs after each test       |
+| `@BeforeAll`  | Runs once before all tests |
+| `@AfterAll`   | Runs once after all tests  |
+| `@Disabled`   | Skips a test               |
+
+4️) Common Assertion Methods:
+============================
+
+| Method               | Meaning                |
+| -------------------- | ---------------------- |
+| `assertEquals(a, b)` | Check values are equal |
+| `assertNotEquals()`  | Not equal              |
+| `assertTrue()`       | Condition is true      |
+| `assertFalse()`      | Condition is false     |
+| `assertNull()`       | Value is null          |
+| `assertThrows()`     | Expect exception       |
+
+Example with Exception Test:
+============================
+@Test
+void testException() {
+    assertThrows(ArithmeticException.class, () -> {
+        int x = 10 / 0;
+    });
+}
+
+In Spring Boot:
+===============
+Spring Boot uses JUnit with:
+============================
+@SpringBootTest
+class UserServiceTest {
+}
+
+Often combined with:
+====================
+Mockito (for mocking)
+TestRestTemplate
+MockMvc
+
+7️)Real Interview Questions:
+==========================
+1)What is unit testing?
+  JUnit is a Java testing framework used to write and run repeatable unit tests to ensure individual components work correctly.
+
+2)Difference between JUnit 4 and 5?
+| Feature             | JUnit 4   | JUnit 5           |
+| ------------------- | --------- | ----------------- |
+| Package             | org.junit | org.junit.jupiter |
+| Extensions          | Limited   | More powerful     |
+| Parameterized tests | Basic     | Advanced          |
+| Modular             | No        | Yes               |
+
+
+
+3)What is @BeforeEach?
+  @BeforeEach is an annotation in JUnit 5.
+  It is used to define a method that runs before every test method in the test class.
+  @BeforeEach is used to execute setup logic before every test case in JUnit 5.
+  
+  EG:
+  
+  import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class CalculatorTest {
+
+    int number;
+
+    @BeforeEach
+    void setUp() {
+        number = 10;   // This runs before each test
+        System.out.println("Setup executed");
+    }
+
+    @Test
+    void testAddition() {
+        assertEquals(15, number + 5);
+    }
+
+    @Test
+    void testSubtraction() {
+        assertEquals(5, number - 5);
+    }
+}
+
+What Happens Internally?
+========================
+If you have 2 test methods:
+
+setUp() runs
+testAddition() runs
+setUp() runs again
+testSubtraction() runs
+
+👉 It runs before every test method, not once.
+
+Difference Between @BeforeEach and @BeforeAll
+
+| Annotation    | Runs When?                 |
+| ------------- | -------------------------- |
+| `@BeforeEach` | Before every test          |
+| `@BeforeAll`  | Only once before all tests |
+
+
+
+How do you test exceptions?
+
+in JUnit 5, we test exceptions using:
+assertThrows()
+It verifies that a specific exception is thrown.
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class CalculatorTest {
+
+    @Test
+    void testDivideByZero() {
+        assertThrows(ArithmeticException.class, () -> {
+            int result = 10 / 0;
+        });
+    }
+}
+✅ Test passes if exception is thrown
+❌ Test fails if no exception is thrown
+
+2️.Capture the Exception Message:
+--------------------------------
+@Test
+void testExceptionMessage() {
+    Exception exception = assertThrows(ArithmeticException.class, () -> {
+        int result = 10 / 0;
+    });
+
+    assertTrue(exception.getMessage().contains("/ by zero"));
+}
+
+3️.Real-World Example (Custom Exception):
+=========================================
+Service Method
+public String getUser(String name) {
+    if (name == null) {
+        throw new IllegalArgumentException("Name cannot be null");
+    }
+    return name;
+}
+
+Test Case:
+=========
+@Test
+void testNullName() {
+    Exception exception = assertThrows(
+        IllegalArgumentException.class,
+        () -> service.getUser(null)
+    );
+
+    assertEquals("Name cannot be null", exception.getMessage());
+}
+
+What is mocking?:
+=================
+Mocking is a testing technique where we create a fake version of a real object to test a class in isolation.
+Instead of calling the real dependency (like database, API, or service), we simulate its behavior.
+In Java, mocking is commonly done using Mockito with JUnit 5.
+
+Difference between unit test and integration test?
+
+8️⃣ Simple Interview Answer
+
+JUnit is a Java testing framework used to write and run repeatable unit tests to ensure individual components work correctly.
+
+If you want, next I can explain:
+
+🔥 Mockito with JUnit
+
+🔥 Spring Boot testing (MockMvc example)
+
+🔥 Integration testing vs Unit testing
+
+🔥 Code coverage & Sonar
+
+What do you want next?
+
+
+
+
+how kafka is working :
+======================
+1.producer:
+-----------
+1. an app sends messages to kafka.they can choose the partritions or let kafka assign one.
+
+2.broker:
+---------
+1.a server can stores and saves the messages. A kafka cluster can have many brokers.one broker is the leader for each partition and others are followers.
+
+3. Topic:
+---------
+A way to catagaries the messages to read and write. it stores messages for a specific periods. A topic is split into partitions for scale.
+
+4. partitions:
+-------------
+A part of topic keeps messages in order.it enables paralism and replicates for durability.
+
+5.KRaft:
+-----
+A way to track the metadata of kafka cluster. it decides which broker  is leader for partition.
+
+6. Consumer:
+------------
+that app that reads messages fromm kafka. it uses long polling to wait foer new messages. it track its positions in a partition with an offset.
+
+7.Consumer group:
+-----------------
+A set of consumers that reads from topic. it shares the load across consumers.
+
+
+What is TLS?
+============
+TLS (Transport Layer Security) is a cryptographic protocol that provides:
+
+🔒 Encryption (data confidentiality)
+
+✅ Integrity (data not modified)
+
+🔐 Authentication (verify identity)
+
+It secures communication over a network like the internet.
+
+TLS is the successor of Secure Sockets Layer (SSL).
+
+🔹 Where TLS is Used?
+---------------------
+When you see:
+
+https://
+
+
+It means the connection uses TLS.
+
+Example:
+--------
+1.Online banking
+2.Payment gateways
+3.REST APIs
+4.Microservices communication
+5.gRPC over HTTPS
+
+🔹 What Problem Does TLS Solve?
+-------------------------------
+Without TLS ❌
+-------------
+Client  →  Hacker  →  Server
+
+
+Anyone can:
+-----------
+1.Read your password
+2.Modify data
+3.Steal session tokens
+
+With TLS ✅
+-----------
+Client  →  🔒 Encrypted Data →  Server
+
+
+Data is encrypted and safe.
+
+🔹 How TLS Works (Simple Version)
+1️.Handshake Phase:
+------------------
+Client connects to server
+
+Server sends digital certificate
+
+Client verifies certificate
+
+Secure key exchange happens
+
+2️.Secure Communication
+-----------------------
+Both generate session key
+
+All further data is encrypted
+
+🔹 Key Concepts
+🔐 Encryption
+
+Data is converted into unreadable format.
+
+🔑 Public & Private Keys
+
+Public key → shared openly
+
+Private key → kept secret
+
+📜 Digital Certificate
+
+Issued by Certificate Authority (CA).
+Proves server identity.
+
+🔹 TLS vs SSL
+SSL	TLS
+Older	Newer
+Less secure	More secure
+Deprecated	Current standard
+
+Today we say "SSL certificate" but actually it uses TLS.
+
+🔹 TLS in Spring Boot
+
+To enable HTTPS:
+
+server:
+  port: 8443
+  ssl:
+    key-store: classpath:keystore.p12
+    key-store-password: password
+    key-store-type: PKCS12
+
+🔹 Interview-Ready Answer
+
+TLS (Transport Layer Security) is a protocol that encrypts communication between client and server to ensure confidentiality, integrity, and authentication.
+
+🔥 Common Interview Questions
+
+Difference between TLS and SSL?
+
+What happens during TLS handshake?
+
+What is a digital certificate?
+
+What is HTTPS?
+
+What is mutual TLS (mTLS)?
+
+What is HSTS: -(HTTP Strict Transport Security)
+=============
+HSTS is a security mechanism that forces browsers to access a website only over HTTPS, preventing downgrade and man-in-the-middle attacks.
+
+What is a Tokenizer?
+====================
+A tokenizer (or tokeniser) is a component that breaks text into smaller pieces called tokens.
+
+A token can be:
+
+A word
+A number
+A symbol
+A keyword
+A sentence
+
+1.Input:
+
+"Hello Amala, welcome to Java!"
+
+
+After tokenization:
+
+["Hello", "Amala", ",", "welcome", "to", "Java", "!"]
+
+2.Input:
+
+int a = 10;
+
+
+After tokenizing:
+
+[int] [a] [=] [10] [;]
+
+
+Each piece is a token.
+
+🔹 Where Tokenizers Are Used
+1️.Compilers
+-----------
+Convert source code into tokens before parsing.
+
+Example in Java:
+Keywords, identifiers, operators, literals.
+
+2️.Natural Language Processing (NLP)
+----------------------------------
+Input:
+
+Hello Amala, how are you?
+
+
+Tokens:
+
+[Hello] [Amala] [,] [how] [are] [you] [?]
+
+
+Used in:
+
+Chatbots
+Search engines
+AI models
+
+3️.Java Programming
+===================
+
+In Java (programming language), we have:
+
+🔹 StringTokenizer (Old class)
+StringTokenizer st = new StringTokenizer("Java is easy");
+while (st.hasMoreTokens()) {
+    System.out.println(st.nextToken());
+}
+
+
+Output:
+
+Java
+is
+easy
+
+
+⚠️ StringTokenizer is legacy.
+Modern Java uses split() or Streams.
+
+🔹 Using split()
+String str = "Java is easy";
+String[] tokens = str.split(" ");
+
+🔹 In AI / Machine Learning
+
+Tokenizer converts text into:
+
+Words 
+Subwords  
+Characters  
+Token 
+IDs 
+
+Example:
+
+"ChatGPT"
+
+
+May become:
+
+["Chat", "G", "PT"]
+
+
+
+Spring Restful services
+------------------------
+Complex business logic that is internal to the business organization is being exposed to the external business partners in distributed and interoperable manner over HTTP/Web protocol is called "Restful Services"
+  
+Architecture style of building distributed interoperable components are called "Restful Services".
+Principles of Rest
+------------------
+1. Unique Addressable URI
+2. Uniform constrained interfaces
+3. Communication stateless
+4. Representation Oriented
+5. HATEOS

@@ -1,0 +1,1705 @@
+OOPs & Basics
+
+1. Explain OOP concepts (Encapsulation, Inheritance, Polymorphism, Abstraction).
+
+Encapsulation:
+==============
+Wrapping data (variables) and methods (functions) into a single unit (class) and restricting direct access to data.
+
+Make variables private
+Provide public getters/setters
+
+Why it matters:
+---------------
+Data security
+Control over modifications
+Improves maintainability
+
+Inheritance:
+============
+transfering the one class properties to another class
+
+Single Inheritance:
+------------------
+Definition:
+-----------
+One child class inherits from one parent class.
+
+Diagram:
+-------
+A → B
+
+2. Multilevel Inheritance:
+--------------------------
+
+A class inherits from a child class, forming a chain.
+
+Diagram:
+
+A → B → C
+
+Hierarchical Inheritance;
+-------------------------
+Definition:
+Multiple child classes inherit from one parent.
+
+Diagram:
+
+      A
+     / \
+    B   C
+	
+4. Multiple Inheritance (Not supported with classes in Java ❗):
+---------------------------------------------------------------
+
+One class inherits from multiple parent classes.
+
+Diagram:
+
+A   B
+ \ /
+  C
+
+Why not supported?
+------------------
+Causes Diamond Problem (ambiguity)  
+
+✅ How Java supports it:
+
+Using interfaces:
+----------------
+interface A {
+    void methodA();
+}
+
+interface B {
+    void methodB();
+}
+
+class C implements A, B {
+    public void methodA() { }
+    public void methodB() { }
+}
+
+2. Difference between == and .equals() in Java?
+
+ == (equal to equal method):
+ ---------------------------
+ 
+ equal methods works depends on type:
+ 
+ 1.for primitives:
+ -----------------
+   for primitives will compare the values
+   eg: int a=1;
+       int b =1;
+	   
+	   system.out.println(a==b); // true
+	   
+2. for Object:	   
+--------------
+    for references (object) will compare the references(memory addresses)
+	Checks if both variables point to the same object
+	eg: String s1 =new String ("hello"); 
+	     String s2 =new String ("hello");
+		 
+		 System.out.println(s1==s2);  //false   bcz different object in memories
+		 
+.equals() method:
+-----------------
+
+defined in object class, .equals methods also compares the references. but most classes overrides it.
+
+eg:
+String s1 = new String("Hello");
+String s2 = new String("Hello");
+
+System.out.println(s1.equals(s2));  // true 
+
+👉 Because String overrides .equals() to compare content	 and	 .equals() compares content ONLY IF it is overridden
+
+Otherwise:
+=========
+Object o1 = new Object();
+Object o2 = new Object();
+
+System.out.println(o1.equals(o2));  // false
+
+👉 Same as ==
+	
+
+3. What is the difference between String, StringBuilder, and StringBuffer?
+
+4. Why are Strings immutable in Java?
+
+5. Difference between abstract class and interface (Java 7 level)?
+
+6. Can we have multiple inheritance in Java? If not, how do we achieve it?
+
+7. Difference between method overloading and overriding?
+
+8. What is the difference between final, finally, and finalize()?
+
+9. Explain the concept of wrapper classes and autoboxing/unboxing.
+
+10. Why do we need Serialization in Java? How is it implemented?
+
+Collections & Generics
+
+11. Difference between HashMap, Hashtable, and ConcurrentHashMap.
+
+1. HashMap
+----------
+Not synchronized → Not thread-safe.
+
+Allows one null key and multiple null values.
+
+Faster than Hashtable (no sync overhead).
+
+Iterators are fail-fast (throw ConcurrentModificationException).
+
+Introduced in Java 1.2.
+
+Best for single-threaded or externally synchronized code.
+
+2. Hashtable
+------------
+Synchronized at method level → Thread-safe, but inefficient.
+
+Does NOT allow null keys or values.
+
+Iterators are fail-fast in newer versions (originally Enumerator was not).
+
+Very old — introduced in Java 1.0.
+
+Completely legacy, use discouraged.
+
+3. ConcurrentHashMap
+--------------------
+Highly optimized for concurrency.
+
+Uses segment / bucket-level locking (Java 7) or CAS + finer-grained locking (Java 8).
+
+Allows concurrent reads and partially concurrent writes.
+
+Does NOT allow null keys or values.
+
+Iterators are weakly consistent (do not throw ConcurrentModificationException).
+
+Best for multi-threaded environments.
+
+| Feature              | HashMap                 | Hashtable                   | ConcurrentHashMap          |
+| -------------------- | ----------------------- | --------------------------- | -------------------------- |
+| Thread-safe          | ❌ No                    | ✔️ Yes (fully synchronized) | ✔️ Yes (highly optimized)  |
+| Null Keys/Values     | ✔️ Yes                  | ❌ No                        | ❌ No                       |
+| Performance          | Fastest (single-thread) | Slow (full lock)            | Fast (lock striping / CAS) |
+| Iterators            | Fail-fast               | Fail-fast                   | Weakly consistent          |
+| Legacy?              | No                      | **Yes (obsolete)**          | No                         |
+| Synchronization Type | None                    | Synchronized methods        | Fine-grained locking       |
+
+
+12. How does HashMap work internally? (hashing, equals & hashCode).
+
+| Concept                | Explanation                        |
+| ---------------------- | ---------------------------------- |
+| **hashCode()**         | Determines bucket position         |
+| **equals()**           | Used to check key equality         |
+| **Bucket**             | Array index where nodes are stored |
+| **Collision**          | Multiple keys in same bucket       |
+| **Linked List → Tree** | Avoid performance degradation      |
+| **Load factor (0.75)** | Threshold for resizing             |
+
+
+13. Difference between ArrayList and LinkedList.
+
+| Feature                 | ArrayList       | LinkedList                           |
+| ----------------------- | --------------- | ------------------------------------ |
+| Structure               | Dynamic array   | Doubly linked list                   |
+| Access                  | **Fast** (O(1)) | **Slow** (O(n))                      |
+| Insert/delete at end    | Fast            | Fast                                 |
+| Insert/delete in middle | Slow (shift)    | Moderate (traverse + O(1) insertion) |
+| Memory                  | Low             | High                                 |
+| Best use case           | Frequent reads  | Frequent insert/delete in middle     |
+
+
+14. Difference between Comparable and Comparator.
+
+| Feature               | Comparable               | Comparator                           |
+| --------------------- | ------------------------ | ------------------------------------ |
+| Package               | java.lang                | java.util                            |
+| Method                | `compareTo()`            | `compare()`                          |
+| Location              | Inside the class         | Outside the class                    |
+| Sorting type          | Natural ordering         | Custom ordering                      |
+| No. of sort options   | Only one                 | Multiple                             |
+| Affects class source? | Yes (modifies class)     | No (does not modify class)           |
+| Used by               | `Collections.sort(list)` | `Collections.sort(list, comparator)` |
+| Java 8 support        | Same                     | Lambdas make it easier               |
+
+
+15. Fail-fast vs Fail-safe iterators in Java.
+
+Exception Handling
+
+16. Checked vs Unchecked exceptions in Java.
+
+17. What happens if we write return inside finally block?
+
+18. Can we catch multiple exceptions in a single catch block (Java 7 feature)?
+
+Multithreading
+
+19. Difference between process and thread.
+
+Process:
+========
+
+	A process is an independent program in execution.
+
+	Key characteristics:
+    ====================
+	Has its own memory space (isolated address space).
+
+	Has its own resources (file handles, registers, etc.).
+
+	Heavier to create, switch, and manage.
+
+	One process cannot directly access another’s memory.
+
+	If a process crashes, it does not affect others.
+	
+	Example:
+
+    Running two separate apps — e.g., Chrome and Word — each is a process.
+	
+Thread
+======
+	A thread is the smallest unit of execution inside a process.
+
+	Key characteristics:
+    ===================
+	Shares the same memory and resources with other threads in the same process.
+
+	Lightweight (fast to create and switch).
+
+	Multiple threads can run concurrently within one process.
+
+	If one thread crashes, it can cause the entire process to crash (because memory is shared).
+
+	Example:	
+	
+	Inside Chrome, each tab or rendering task runs as a thread.
+	
+| Feature       | Process                   | Thread                          |
+| ------------- | ------------------------- | ------------------------------- |
+| Memory        | Separate for each process | Shared within process           |
+| Creation      | Slow                      | Fast                            |
+| Communication | IPC (complex)             | Shared memory (easy, but risky) |
+| Crash impact  | Only the process          | Whole process may crash         |
+| Dependency    | Independent               | Dependent on process            |
+
+In one line:
+
+👉 A process is like a house; a thread is like a room inside the house.
+Houses are isolated, but rooms share the same space.
+
+20. Difference between Runnable and Callable.
+
+Runnable vs Callable (Java):
+============================
+1. Return Type:
+===============
+	Runnable:
+    ========
+		Does NOT return a result.
+
+		run() method returns void.
+
+    Callable:
+    =========
+		Returns a result of type V.
+
+		call() method returns V.
+		
+		V is a type parameter.
+		
+2. Exception Handling:
+=====================
+Runnable:Cannot throw checked exceptions directly.
+
+Callable: Can throw checked exceptions.			
+		
+3. Method Name:
+==============
+	Runnable:
+    =========
+	public void run()
+
+	Callable:
+    =========
+	public V call() throws Exception	
+
+4. Use With ExecutorService
+===========================
+	Runnable:
+
+	Submitted via submit() but returns a Future<?>` that usually holds null unless you manually set something.
+
+	Callable:
+
+	Submitted via submit() and returns a Future<V>, which holds the computed result.	
+		
+5. Purpose
+==========
+Runnable:
+
+Tasks that don’t need to return anything.
+
+Callable:
+
+Tasks that need a result or need to throw exceptions.
+
+| Feature                   | Runnable                  | Callable                       |
+| ------------------------- | ------------------------- | ------------------------------ |
+| Returns result            | ❌ No                      | ✔️ Yes                         |
+| Method                    | run()                     | call()                         |
+| Throws checked exceptions | ❌ No                      | ✔️ Yes                         |
+| Future support            | Limited (null by default) | Full (actual result)           |
+| Introduced in             | Java 1.0                  | Java 5 (concurrency framework) |
+
+Quick Example:
+==============
+Runnable:
+=========
+Runnable task = () -> {
+    System.out.println("Runnable running");
+};
+
+Callable:
+Callable<Integer> task = () -> {
+    return 10 * 2;
+};
+
+
+21. Difference between synchronized method and block.
+
+1. Scope of Synchronization:
+============================
+Synchronized Method:
+===================
+Locks the entire method.
+
+If it’s an instance method → locks the current object (this).
+
+If it’s a static method → locks the Class object.
+
+Synchronized Block:
+==================
+Locks only a specific portion of code.
+
+You can choose the lock object manually:
+
+
+synchronized(lockObject) {
+    // critical section
+}
+
+
+
+2. Performance:
+==============
+Synchronized Method
+===================
+	Less efficient because it locks the whole method even if only part needs synchronization.
+
+Synchronized Block
+==================
+	More efficient because only the critical section is locked.
+
+	Reduces contention between threads.
+
+3. Flexibility:
+===============
+Synchronized Method
+===================
+Lock object is fixed (this or class).
+
+No flexibility in choosing lock.
+
+Synchronized Block
+=====================
+Can lock on any object, e.g.:
+
+synchronized (myLock) { ... }
+
+4. Use Cases:
+=============
+	Use synchronized method when:
+
+	The whole method must be thread-safe.
+
+	Simpler code matters more than performance.
+
+Use synchronized block when:
+============================
+	Only a part of the method needs locking.
+
+	You want better performance.
+
+	You want to lock on a specific object.
+	
+	| Feature     | Synchronized Method | Synchronized Block    |
+| ----------- | ------------------- | --------------------- |
+| Lock scope  | Entire method       | Specific code block   |
+| Lock object | `this` or class     | Any object you choose |
+| Performance | Slower              | Faster (less locking) |
+| Flexibility | Low                 | High                  |
+| Syntax      | Simple              | More control          |
+
+Synchronized method:
+public synchronized void increment() {
+    count++;
+}
+
+Synchronized block:
+public void increment() {
+    synchronized (this) {
+        count++;
+    }
+}
+
+Or using a custom lock:
+
+private final Object lock = new Object();
+
+public void increment() {
+    synchronized (lock) {
+        count++;
+    }
+}
+
+22. How does volatile keyword work?
+
+volatile is a modifier used for variables to ensure visibility and ordering of reads/writes across threads.
+
+1. Visibility Guarantee (Main Purpose):
+======================================
+Normally, each thread may keep a cached copy of a variable in its CPU cache.
+So, one thread’s change might not be immediately visible to another thread.
+
+When a variable is declared volatile:
+=====================================
+Every write to that variable is immediately flushed to main memory.
+
+Every read of that variable is always read from main memory (not cache).
+👉 This ensures all threads see the most recent value.
+
+Example:
+=======
+volatile boolean flag = false;
+
+Thread 1: flag = true;   // instantly visible to other threads
+Thread 2: while(!flag) { }  // will exit when flag becomes true
+
+
+Without volatile, Thread 2 might loop forever.
+
+2. Ordering Guarantee (Memory Barrier):
+======================================
+	volatile creates happens-before relationships.
+
+	A write to a volatile variable happens-before every subsequent read of that variable.
+
+	Inserted memory fences prevent reordering of instructions around volatile access.
+
+	This means operations before a volatile write cannot be reordered after it.
+
+What volatile does NOT do
+========================
+It does NOT ensure:
+
+atomicity for compound actions
+(e.g., count++, x = x + 1 are still NOT atomic)
+
+mutual exclusion (no locking)
+
+4. When to use volatile
+========================
+Use volatile when:
+
+You need visibility, not atomicity.
+
+Threads read and write a simple flag or status variable.
+
+Example patterns:
+
+shutdown flags
+
+configuration switches
+
+double-checked locking (with a volatile reference)
+
+one-writer-many-readers scenarios
+
+5. When NOT to use volatile
+
+Do not use volatile when:
+
+There are multiple operations on the variable (read + modify + write).
+
+You need atomicity, e.g. counters, collections.
+
+Complex invariants must be preserved.
+
+| Feature             | `volatile`         |
+| ------------------- | ------------------ |
+| Ensures visibility  | ✔️                 |
+| Prevents reordering | ✔️                 |
+| Provides atomicity  | ❌                  |
+| Provides locking    | ❌                  |
+| Performance         | Light (no locking) |
+
+
+23. Explain ThreadLocal usage.
+
+ThreadLocal provides thread-specific storage.
+
+It lets each thread store its own copy of a variable, so:
+---------------------------------------------------------
+Threads do NOT share the variable
+
+Each thread sees its own value
+
+Perfect for avoiding synchronization
+
+Why do we use ThreadLocal?
+==========================
+Use ThreadLocal when you want to avoid shared mutable state, but still store data that is:
+
+per-thread
+
+independent
+
+needs to be accessed by many methods/classes without passing it around
+
+Common Use Cases:
+=================
+✔ Per-thread database connection
+✔ Per-thread user/session info (e.g., request context)
+✔ Per-thread formatter objects (SimpleDateFormat is not thread-safe)
+✔ Per-thread authentication/security context
+✔ Avoiding synchronized blocks
+
+24. Difference between wait(), sleep(), and join().
+
+Memory Management
+
+25. Explain JVM memory structure (Heap, Stack, PermGen [Java 7], etc.).
+
+26. What is Garbage Collection? Different GC algorithms in Java 7.
+
+27. Difference between strong, weak, soft, and phantom references.
+
+
+
+🔹 J2EE (Servlets, JSP, JDBC, EJB)
+
+Servlets & JSP
+
+28. Lifecycle of a Servlet.
+
+29. Difference between doGet() and doPost().
+
+30. What is a Session in Servlet? Types of session tracking.
+
+31. How does Servlet communication happen between containers?
+
+32. Difference between RequestDispatcher forward() and sendRedirect().
+
+33. JSP lifecycle & difference between JSP and Servlet.
+
+34. What are JSP implicit objects?
+
+JSP implicit objects are predefined Java objects that the JSP container makes available to every JSP page without you needing to declare or create them.
+
+They let you easily access request data, session info, application data, output writer, etc.
+
+✅ List of 9 JSP Implicit Objects
+1️⃣ request
+
+Type: HttpServletRequest
+
+Represents the client request.
+
+Used to get parameters, headers, attributes.
+
+2️⃣ response
+
+Type: HttpServletResponse
+
+Represents the server’s response.
+
+Used to set content types, headers, cookies, redirects.
+
+3️⃣ out
+
+Type: JspWriter
+
+Used to send output to the browser.
+
+4️⃣ session
+
+Type: HttpSession
+
+Represents a user session.
+
+Used to store/ retrieve user-specific data.
+
+5️⃣ application
+
+Type: ServletContext
+
+Shared application-level context.
+
+Used for global initialization data.
+
+6️⃣ config
+
+Type: ServletConfig
+
+Configuration info for this JSP.
+
+Accesses init parameters.
+
+7️⃣ pageContext
+
+Type: PageContext
+
+Provides access to all other implicit objects and page-level information.
+
+Useful for managing attributes in different scopes.
+
+8️⃣ page
+
+Type: Object (this reference)
+
+Refers to the current JSP page as a Java object (similar to this).
+
+9️⃣ exception
+
+Type: Throwable
+
+Only available in error pages (isErrorPage="true").
+
+Represents the exception thrown.
+
+| Object      | Type                | Purpose                           |
+| ----------- | ------------------- | --------------------------------- |
+| request     | HttpServletRequest  | Client request information        |
+| response    | HttpServletResponse | Server response control           |
+| out         | JspWriter           | Output to client                  |
+| session     | HttpSession         | User session data                 |
+| application | ServletContext      | Application-wide data             |
+| config      | ServletConfig       | JSP config parameters             |
+| pageContext | PageContext         | Access to all scopes & objects    |
+| page        | Object              | Current JSP instance              |
+| exception   | Throwable           | Exception info (error pages only) |
+
+
+35. Difference between <jsp:include> and <%@ include %>.
+
+JDBC
+
+36. JDBC architecture (Driver types, Connection, Statement, ResultSet).
+
+37. Difference between Statement and PreparedStatement.
+
+38. What is connection pooling and why is it needed?
+
+39. How does transaction management work in JDBC?
+
+EJB (basic, since less common now but asked)
+
+40. Types of EJB (Session, Entity, Message-driven).
+--------------------------------------------------
+
+In Enterprise JavaBeans (EJB), a server-side component architecture for modular construction of enterprise applications, there are three main types of EJBs:
+
+1. Session Beans
+
+ These are used to perform business logic tasks for a client. They are not persistent and are used only while the client session is active.
+ 
+Types of Session Beans:
+----------------------
+
+Stateless Session Bean:
+-----------------------
+
+  =>Does not maintain any conversational state between method calls.
+  =>A single bean instance can serve multiple clients.
+  =>Suitable for short, atomic operations (e.g., calculations, simple tasks).
+  
+Stateful Session Bean:
+----------------------
+
+=>Maintains state information across multiple method calls and transactions.
+=>Dedicated to a single client during its session.
+=>Suitable for tasks requiring a conversational state (e.g., shopping cart).
+
+Singleton Session Bean:
+----------------------
+=>A single shared instance for the entire application.
+=>Maintains shared state across all clients.
+=>Useful for cache, configuration, or application-wide resources.
+
+2. Entity Beans (Deprecated in EJB 3.x)
+---------------------------------------
+=>Represent persistent data stored in a database.
+=>Managed by the EJB container or manually via bean-managed persistence (BMP).
+=>Replaced by JPA (Java Persistence API) in modern Java EE (Jakarta EE) applications.
+=>If you're working with EJB 3.x or later, JPA is the preferred approach.
+
+3. Message-Driven Beans (MDB)
+-----------------------------
+=>Designed to handle asynchronous messages from a Java Message Service (JMS) queue or topic.
+=>They are similar to stateless session beans but do not expose business methods to clients directly.
+=>Used for background processing or event-driven systems.
+
+Summary Table:
+--------------------|--------------------------|---------------------|---------------------------|------------------------------------------------------|
+Type	            |    Purpose	           |   State Management  |	Client Interaction	     |      Use Case Example                                |
+--------------------|--------------------------|---------------------|---------------------------|------------------------------------------------------|
+Stateless Session	|    Business logic, 	   |   No	             |   Direct	                 |      Currency conversion                             |
+                    |    no state              |                     |                           |                                                      |
+Stateful Session	|    Business logic,	   |   Yes (per client)  | 	 Direct	                 |      Online shopping cart                            |
+                    |    maintains state       |                     |                           |                                                      |
+Singleton Session	|    Shared business 	   |   Yes (shared)	     |   Direct	                 |      Application-wide cache                          |
+                    |    logic/configuration   |                     |                           |                                                      |
+Entity (Deprecated) |    Persistent data 	   |   Yes (via DB)	     |   Direct	                 |      Customer database record (legacy)               |
+                    |    representation        |                     |                           |                                                      |
+Message-Driven	    |    Asynchronous message  |   No	             |   Indirect (via JMS)	     |      Processing incoming order messages              |
+                    |    handling              |                     |                           |                                                      |
+--------------------|--------------------------|---------------------|---------------------------|------------------------------------------------------|  
+
+
+
+Quick Summary:
+=============
+Stateful = remembers client data (stateful interaction).
+
+Stateless = forgets everything after each method call (stateless interaction).
+
+Would you like an example code snippet showing both in action?
+
+
+
+41. Difference between Stateful and Stateless beans.
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+| **Aspect**             | **Stateful Bean**                                            | **Stateless Bean**                                           |
+| ---------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| **State Maintenance**  | Maintains state across multiple method calls for one client. | Does **not** maintain any client state.                      |
+| **Client Association** | Dedicated to one client during a session.                    | Can serve multiple clients; no dedicated client association. |
+| **Use Case**           | Used when information needs to be remembered across calls.   | Used for independent operations that require no memory.      |
+| **Resource Usage**     | More memory-intensive (one per client).                      | Lightweight and scalable (shared among clients).             |
+| **Example**            | Shopping cart, online session tracking.                      | Currency conversion, login validation.                       |
+| **Lifecycle**          | Lives as long as the client session is active.               | Managed in a pool and reused for multiple clients.           |
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+🔹 RESTful Web Services (JAX-RS / Jersey, etc.)
+
+42. What is REST? How is it different from SOAP?
+
+43. Explain HTTP methods (GET, POST, PUT, DELETE) in REST.
+
+| **Method** | **Purpose**                 | **Description**                                                                  | **Idempotent?** | **Typical Use Case**                    |
+| ---------- | --------------------------- | -------------------------------------------------------------------------------- | --------------- |--------------------------------------- |
+| **GET**    | Retrieve data               | Requests data from a server (e.g., fetch a resource). Does **not** modify data.  | Yes             | Get a user profile, fetch list of items |
+| **POST**   | Create new resource         | Sends data to the server to create a new resource. Usually changes server state. | No              | Create a new blog post, add new user    |
+| **PUT**    | Update or create a resource | Replaces or creates a resource at a specified URL. Entire resource is updated.   | Yes             | Update user info, replace a document    |
+| **DELETE** | Delete a resource           | Removes a resource identified by a URL from the server.                          | Yes             | Delete a user account, remove an item   |
+
+
+44. What is idempotency in REST APIs? Which methods are idempotent?
+
+		Making the same request multiple times produces the same result on the server.
+
+		In REST, idempotent operations are those that do not change the server state after the first request — no matter how many times the request is repeated.
+
+		Why is Idempotency Important?
+
+		Helps in retries (e.g., network failures).
+
+		Ensures safe re-execution without unintended side effects.
+
+		Crucial in robust, fault-tolerant systems.
+		
+		Idempotent HTTP Methods:
+		-----------------------
+		
+		| **Method**  | **Idempotent?** | **Explanation**                                                              |
+		| ----------- | --------------- | ---------------------------------------------------------------------------- |
+		| **GET**     | ✅ Yes           | Reads data only; does not change server state.                               |
+		| **PUT**     | ✅ Yes           | Replaces the entire resource. Repeating it has the same effect.              |
+		| **DELETE**  | ✅ Yes           | Deletes the resource. Repeating it still results in the resource being gone. |
+		| **HEAD**    | ✅ Yes           | Like GET but returns headers only — no body.                                 |
+		| **OPTIONS** | ✅ Yes           | Used to get supported methods. No state change.                              |
+		
+		Non-idempotent Method:
+		---------------------
+		| **Method** | **Idempotent?** | **Explanation**                                                       |
+		| ---------- | --------------- | --------------------------------------------------------------------- |
+		| **POST**   | ❌ No            | Each request may create a new resource or trigger a different action. |
+		
+		POST /users
+		{
+		  "name": "Alice",
+		  "email": "alice@example.com"
+		}
+
+        Sending this POST 10 times may create 10 users → ❌ Not Idempotent
+
+
+
+45. Difference between @PathParam and @QueryParam.
+
+    In JAX-RS (Java API for RESTful Web Services), @PathParam and @QueryParam are used to extract values from the URI of an HTTP request — but they do so in different ways.
+	
+	@PathParam — Extracts values from the URI path
+    ---------------------------------------
+	Used to get values embedded in the URL path.
+
+	Typically used to identify a specific resource.
+
+	🔹 Example:
+      --------
+	    @GET
+		@Path("/users/{id}")
+		public Response getUserById(@PathParam("id") int id) {
+			// e.g., /users/10 → id = 10
+			return Response.ok("User ID: " + id).build();
+		}
+		
+	@QueryParam — Extracts values from the query string
+    ---------------------------------------------
+	Used to get values from the key-value pairs after ? in the URL.
+
+	Often used for filtering, sorting, searching, etc.
+
+	🔹 Example:	
+	----------
+	@GET
+	@Path("/users")
+	public Response getUsersByRole(@QueryParam("role") String role) {
+		// e.g., /users?role=admin → role = "admin"
+		return Response.ok("Role: " + role).build();
+	}
+	URL: /users?role=admin → role = "admin"
+	
+		| Aspect               | `@PathParam`              | `@QueryParam`                         |
+		| -------------        | ------------------------- | ------------------------------------- |
+		| Extracts values from | URL **path**              | URL **query string**                  |
+		| Used for             | Identifying **resource**  | Filtering, searching, optional params |
+		| Example URL          | `/users/10`               | `/users?role=admin`                   |
+		| Example usage        | `@PathParam("id") int id` | `@QueryParam("role") String role`     |
+
+
+
+46. How do you handle exception handling in REST?
+
+    Exception handling in REST APIs is crucial to provide meaningful, consistent error responses to clients. Here’s how it’s typically done, especially in Java (JAX-RS) environments:
+
+		| Step                      | Description                                      |
+		| ------------------------- | ------------------------------------------------ |
+		| Use HTTP Status Codes     | Map errors to proper HTTP codes (404, 400, etc.) |
+		| ExceptionMapper in JAX-RS | Map exceptions to custom HTTP responses          |
+		| Standard Error Model      | Send consistent error payloads                   |
+		| Global Handling in Spring | Use `@ControllerAdvice` and `@ExceptionHandler`  |
+		
+	1. Use HTTP Status Codes Appropriately
+
+     Return meaningful HTTP status codes based on the error (e.g., 404 Not Found, 400 Bad Request, 500 Internal Server Error).
+
+     Helps clients understand the type of failure.	
+	 
+	2. Use Exception Mappers (@Provider) in JAX-RS
+
+     Implement ExceptionMapper<T extends Throwable> to map exceptions to HTTP responses.
+
+     Annotate with @Provider so the JAX-RS runtime knows to use it.
+
+		Example:
+
+		@Provider
+		public class NotFoundExceptionMapper implements ExceptionMapper<NotFoundException> {
+		@Override
+		public Response toResponse(NotFoundException ex) {
+			return Response.status(Response.Status.NOT_FOUND)
+						   .entity(new ErrorMessage("Resource not found"))
+						   .build();
+		}
+		}
+Explaination :
+--------------
+is code defines a custom exception handler in a JAX-RS (Java REST API) application. It handles NotFoundExceptions and converts them into a clean, readable HTTP response — typically when a requested resource (like a user, product, etc.) is not found.
+
+@Provider
+This annotation marks the class as a JAX-RS provider, meaning it will be automatically discovered by the JAX-RS runtime.
+
+It tells the framework: "Use this class to handle certain types of exceptions."		
+
+public class NotFoundExceptionMapper implements ExceptionMapper<NotFoundException>
+This class implements the ExceptionMapper<T> interface, specifically for NotFoundException.
+
+When any NotFoundException is thrown in your REST service, this mapper will catch it and handle the response.		
+
+@Override
+public Response toResponse(NotFoundException ex) {
+This method gets called automatically when a NotFoundException is thrown.
+
+ex is the actual exception instance.
+
+Your job here is to convert this into a proper HTTP Response.
+
+return Response.status(Response.Status.NOT_FOUND)
+This sets the HTTP status code to 404 Not Found.
+
+.entity(new ErrorMessage("Resource not found"))
+This sets the response body (the content returned to the client).
+
+It creates a new ErrorMessage object (a custom class you define) with a simple message: "Resource not found".
+		
+You should have a class like this:
+
+public class ErrorMessage {
+    private String message;
+    // constructor, getter, setter
+}
+
+
+.build();
+
+Finalizes the Response object and returns it.
+
+
+✅ What Happens at Runtime?
+
+If a resource method throws a NotFoundException, instead of showing a raw stack trace or server error:
+
+The client receives:
+
+HTTP Status: 404
+
+Response Body:
+
+{
+  "message": "Resource not found"
+}
+
+Why Use Exception Mappers?
+-------------------------
+
+Keeps your code clean (no need for try-catch everywhere).
+
+Gives clients meaningful error messages.
+
+Allows for centralized and consistent error handling.
+
+    3.Create a Standard Error Response Model
+
+       Create a consistent error message format (e.g., JSON with errorCode, message, timestamp).
+
+		public class ErrorMessage {
+		private String errorCode;
+		private String message;
+		private long timestamp;
+
+		// constructors, getters, setters
+		}
+		
+    4. Catch Exceptions in Resource Methods (if needed)
+
+	You can use try-catch inside resource methods to handle specific cases and return custom responses.
+
+	But using ExceptionMapper is cleaner and reusable.	
+
+    5. Use @ApplicationException (in EJB context)
+
+       Marks exceptions that don’t cause transaction rollback but can be propagated as business exceptions.
+
+    6. Global Exception Handling (Spring Boot example)
+
+     Use @ControllerAdvice and @ExceptionHandler annotations to handle exceptions globally.
+
+		@ControllerAdvice
+		public class GlobalExceptionHandler {
+
+		@ExceptionHandler(ResourceNotFoundException.class)
+		public ResponseEntity<ErrorMessage> handleNotFound(ResourceNotFoundException ex) {
+		ErrorMessage error = new ErrorMessage("NOT_FOUND", ex.getMessage(), System.currentTimeMillis());
+		return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
+		}
+		}	
+
+
+47. How do you implement versioning in REST APIs?
+
+
+Versioning in REST APIs allows you to introduce changes without breaking existing clients. It helps in managing the evolution of your API over time.
+
+| **Strategy**               | **Example URL**                                   | **Pros**                                    | **Cons**                             |
+| -------------------------- | ------------------------------------------------- | ------------------------------------------- | ------------------------------------ |
+| **1. URI Versioning**      | `/api/v1/users`                                   | Easy to implement and understand            | Pollutes URL space                   |
+| **2. Request Parameter**   | `/api/users?version=1`                            | Simple to add                               | Less visible, less RESTful           |
+| **3. Header Versioning**   | Use a custom HTTP header: <br> `X-API-Version: 1` | Clean URLs, separates version from resource | Harder to test/debug in browser      |
+| **4. Content Negotiation** | `Accept: application/vnd.company.v1+json`         | Follows REST principles; very flexible      | Complex, harder for clients to adopt |
+
+1. URI Versioning:
+------------------
+GET /api/v1/users
+GET /api/v2/users
+
+example :
+---------
+
+
+@Path("/api/v1/users")
+public class UserResourceV1 {
+    @GET
+    public String getUsers() {
+        return "Users from V1";
+    }
+}
+
+@Path("/api/v2/users")
+public class UserResourceV2 {
+    @GET
+    public String getUsers() {
+        return "Users from V2 with more fields";
+    }
+}
+
+2. Request Parameter Versioning:
+-------------------------------
+GET /api/users?version=1
+GET /api/users?version=2
+
+You can inspect the @QueryParam("version") in your resource and route logic accordingly.
+
+3. Header Versioning:
+---------------------
+
+GET /api/users
+X-API-Version: 1
+
+You read the version from headers and serve appropriate logic.
+
+
+@GET
+public Response getUsers(@HeaderParam("X-API-Version") String version) {
+    if ("2".equals(version)) {
+        return Response.ok("Users from V2").build();
+    }
+    return Response.ok("Users from V1").build();
+}
+
+4. Content Negotiation (Advanced):
+----------------------------------
+
+Client sends:
+
+Accept: application/vnd.mycompany.v1+json
+
+Server responds based on content type.
+
+✅ Best Practices for Versioning:
+--------------------------------
+
+Keep old versions stable and documented.
+
+Encourage clients to migrate but support older versions for backward compatibility.
+
+Use semantic versioning when possible (v1.0, v2.1, etc.).
+
+Avoid putting versioning in payloads — it's hard to manage.
+
+
+
+48. Difference between JSON and XML in REST communication.
+
+Both JSON (JavaScript Object Notation) and XML (eXtensible Markup Language) are widely used data formats for REST API communication — but they differ in several ways.
+
+| Feature                  | **JSON**                                    | **XML**                                          |
+| ------------------------ | ------------------------------------------- | ------------------------------------------------ |
+| **Format Type**          | Data format (lightweight, key-value pairs)  | Markup language (tag-based, hierarchical)        |
+| **Readability**          | More readable and concise                   | Verbose and harder to read                       |
+| **Size**                 | Smaller payloads (faster transmission)      | Larger due to opening/closing tags               |
+| **Data Structure**       | Objects and arrays                          | Tree-like structure with elements and attributes |
+| **Parsing Speed**        | Faster parsing                              | Slower due to complexity                         |
+| **Support in Languages** | Natively supported in JavaScript and others | Well-supported, especially in legacy systems     |
+| **Data Types Support**   | Supports numbers, strings, booleans, arrays | Treats all data as text unless explicitly typed  |
+| **Schema Validation**    | JSON Schema (newer, less standardized)      | XML Schema (XSD – mature and strict)             |
+| **Namespaces Support**   | ❌ Not supported                            | ✅ Yes (better for complex document structures)   |
+| **Use Cases**            | Modern web APIs, mobile apps                | Legacy systems, document-based communication     |
+| **Content Type**         | `application/json`                          | `application/xml`                                |
+
+
+	JSON is preferred for modern REST APIs because it's:
+
+	Lighter,
+
+	Easier to parse,
+
+	More efficient over networks.
+	
+	example:
+	
+	{
+  "user": {
+    "id": 101,
+    "name": "Alice",
+    "active": true
+  }
+}
+
+
+	XML is still used in enterprise/legacy systems where:
+
+	Document structure,
+
+	Validation,
+
+	or SOAP integration is needed.
+exampple:
+
+<user>
+  <id>101</id>
+  <name>Alice</name>
+  <active>true</active>
+</user>
+
+
+49. How do you secure REST APIs? (Basic Auth, Token, OAuth).
+
+50. Status codes in REST (200, 201, 204, 400, 401, 404, 500).
+
+
+
+🔹 Scenario-Based / Advanced
+
+51. How do you handle concurrency issues in a web application?
+
+52. How do you design a thread-safe Singleton in Java?
+     
+	 
+	 what is singleton program?
+	 --------------------------
+	 A Singleton is a design pattern used in object-oriented programming to ensure that only one instance of a class is created during the program’s lifetime — and that this instance is easily accessible from anywhere in the code.
+	 
+	Why use a Singleton?
+	--------------------
+
+	To control access to shared resources (e.g., database connection, log file, configuration manager).
+
+	To save memory by reusing the same instance instead of creating multiple ones. 
+	
+	Example:
+	--------
+	class Singleton {
+    private static Singleton instance;
+
+    private Singleton() {
+        // private constructor
+    }
+
+    public static Singleton getInstance() {
+        if (instance == null) {
+            instance = new Singleton();
+        }
+        return instance;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Singleton obj1 = Singleton.getInstance();
+        Singleton obj2 = Singleton.getInstance();
+
+        System.out.println(obj1 == obj2);  // true
+    }
+}
+
+
+
+53. How would you optimize a REST service that is slow?
+
+54. How do you manage transactions across multiple service calls?
+
+55. Explain how caching works in Java and REST services.
+
+    Caching in Java and REST services improves performance by storing frequently accessed data so repeated requests don’t hit the database or backend logic.
+
+	In Java, caching is typically implemented using in-memory or distributed caches like Caffeine, Ehcache, or Redis, often via Spring’s @Cacheable, @CachePut, and @CacheEvict annotations.
+
+	In REST services, caching is handled using HTTP headers such as Cache-Control, ETag, and Last-Modified, allowing clients or proxies to reuse responses or validate them with 304 Not Modified.
+
+	A well-designed system uses both server-side caching and HTTP caching, with proper eviction strategies to maintain data consistency.
+
+     Client
+   |
+   |  GET /users/1
+   |
+[ HTTP Cache / Browser ]
+   |
+   | (cache miss)
+   v
+[ Load Balancer ]
+   |
+   v
+[ REST Service ]
+   |
+   |--> Redis Cache (hit?)
+   |        |
+   |        |--> Yes → Return data
+   |        |
+   |        |--> No
+   |               |
+   |               v
+   |           Database
+   |               |
+   |           Save to Cache
+   v
+ Response + Cache Headers
+
+
+Caching in Java reduces backend load, caching in REST reduces network traffic, and using both together gives maximum scalability.
+
+56.@restcontroller vs @controller
+57.Streams
+58.purpose of finally in try catch block with example
+synchronization
+Java 8 feature
+@component vs @bean
+functional Interface
+memory management in java8
+@responsebody
+Map and hashmap concepts
+Multithreading concepts with examples
+completefuture in multi threading
+List
+caching in java. how to achieve
+how to perform the application better with examples
+caching in microservices
+microservices
+load capacity
+core java coding section
+Database coding  
+spring profiles 
+life cyle of thread 
+some basic microserives question 
+life cycle of spring bean 
+
+
+HCL questions:
+1) operational interface - more interface concepts.
+2) Joins from DB difference between left and inner join.
+
+inner join:
+-----------
+  An INNER JOIN returns only the rows that have matching values in both tables.
+  
+	eg:SELECT *
+	FROM GBM_ST_CHALLAN_TRAN_MASTER o
+	INNER JOIN GBM_ST_CHALLAN_TRAN_DETAILS c
+	ON o.tran_date = c.tran_date
+	and o.gbm_tran_id =c.gbm_tran_id;
+
+left join:
+----------
+
+A LEFT JOIN returns all rows from the left table, and the matching rows from the right table.
+If there is no match, the result contains NULL values for the right table columns.	
+	
+	
+eg:	SELECT *
+FROM GBM_ST_CHALLAN_TRAN_MASTER o
+left JOIN GBM_ST_CHALLAN_TRAN_DETAILS c
+ON o.tran_date = c.tran_date
+and o.gbm_tran_id =c.gbm_tran_id;
+
+right join:
+-----------
+A RIGHT JOIN returns all rows from the right table and the matching rows from the left table.
+If there is no match, the result contains NULL values for the left table columns.
+
+eg:	SELECT *
+FROM GBM_ST_CHALLAN_TRAN_MASTER o
+right JOIN GBM_ST_CHALLAN_TRAN_DETAILS c
+ON o.tran_date = c.tran_date
+and o.gbm_tran_id =c.gbm_tran_id;
+
+3) How you use to retreive data from DB using springboot.
+
+  In Spring Boot, data is typically retrieved from the database using Spring Data JPA (most common), though JDBC or MyBatis can also be used. Below is a clear, interview-oriented explanation with examples.
+  1.Typical Flow in Spring Boot:
+  ------------------------------
+  Controller → Service → Repository → Database
+  
+Controller: Handles HTTP requests
+
+Service: Business logic
+
+Repository: Communicates with DB
+
+Entity: Maps table to Java object
+
+2. Using Spring Data JPA (Most Common Way):
+-------------------------------------------
+a. Entity Class (Table Mapping):
+-------------------------------
+@Entity
+@Table(name = "users")
+public class User {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+    private String email;
+
+    // getters and setters
+}
+
+b. Repository Interface
+-----------------------
+Spring Data JPA generates queries automatically.
+
+@Repository
+public interface UserRepository extends JpaRepository<User, Long> {
+
+    // Custom query method
+    Optional<User> findByEmail(String email);
+
+    List<User> findByName(String name);
+}
+
+c. Service Layer (Recommended):
+-------------------------------
+
+@Service
+public class UserService {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    public User getUserById(Long id) {
+        return userRepository.findById(id).orElse(null);
+    }
+
+    public List<User> getUsersByName(String name) {
+        return userRepository.findByName(name);
+    }
+}
+
+d. Controller Layer:
+--------------------
+
+@RestController
+@RequestMapping("/users")
+public class UserController {
+
+    @Autowired
+    private UserService userService;
+
+    @GetMapping("/{id}")
+    public User getUser(@PathVariable Long id) {
+        return userService.getUserById(id);
+    }
+}
+
+3. Using Custom Queries:
+-------------------------
+a. JPQL Query
+------------
+
+@Query("SELECT u FROM User u WHERE u.email = :email")
+User findUserByEmail(@Param("email") String email);
+
+b. Native SQL Query:
+@Query(value = "SELECT * FROM users WHERE email = :email", nativeQuery = true)
+User findUserByEmailNative(@Param("email") String email);
+
+In Spring Boot, I usually retrieve data using Spring Data JPA. I define an Entity to map the table, a Repository interface that extends JpaRepository, and then call repository methods from the Service layer.
+Spring automatically generates SQL queries, and for complex cases, I use JPQL or native queries. This approach keeps the code clean, maintainable, and scalable.
+
+4) difference between stringbuffer and stringbuilders.
+5) Access specifiers and Access modifiers.
+6) Final, finally, finalize.
+7) Microservices concepts.
+8) Functional Interface.
+9) Lambda Exception.
+10) @restcontroller Vs @controller.
+
+1. @Controller
+
+@Controller is used for MVC web applications where the response is usually a view (HTML/JSP/Thymeleaf).
+
+Behavior
+--------
+Returns view names
+
+Uses ViewResolver
+
+Example:
+--------
+@Controller
+public class PageController {
+
+    @GetMapping("/home")
+    public String homePage() {
+        return "home"; // resolves to home.html / home.jsp
+    }
+
+    @GetMapping("/user")
+    @ResponseBody
+    public User getUser() {
+        return new User(1, "Alice");
+    }
+}
+
+2. @RestController:
+-------------------
+
+@RestController is used for RESTful web services that return data (JSON/XML) directly.
+
+Behavior
+--------
+Combines @Controller + @ResponseBody
+
+No view resolution
+
+Automatically serializes objects to JSON (via Jackson)
+To return JSON/XML, you must add @ResponseBody
+
+Example:
+--------
+@RestController
+public class UserRestController {
+
+    @GetMapping("/user")
+    public User getUser() {
+        return new User(1, "Alice");
+    }
+}
+
+Response:
+
+{
+  "id": 1,
+  "name": "Alice"
+}
+
+| Feature                | `@Controller`     | `@RestController` |
+| ---------------------- | ----------------- | ----------------- |
+| Purpose                | MVC (views)       | REST APIs         |
+| Returns                | View name / Model | JSON / XML        |
+| `@ResponseBody` needed | Yes               | No                |
+| ViewResolver used      | Yes               | No                |
+| Typical use            | Web pages         | Backend APIs      |
+
+@Controller is used for MVC applications that return views, while @RestController is used for REST APIs and returns data directly in JSON or XML format.
+
+Is @RestController just a shortcut?
+
+✔ Yes. Internally:
+
+@Controller
+@ResponseBody
+
+11) differ between hashset and hashmap. (collections concepts also)
+
+
+
+
+
+
+
+What happens internally?
+========================
+Spring sees @RestController
+
+@ResponseBody is applied automatically
+
+Jackson library converts the Java object → JSON
+
+JSON is sent as HTTP response
+
+Jackson works using getters/setters.
+
+@Controller → returns view
+
+@RestController → returns JSON/XML
+
+@RestController = @Controller + @ResponseBody
+
+JSON conversion → Jackson
+
+@PathVariable vs @RequestParam
+================================
+@PathVariable
+=============
+Used to get values from the URL path.
+
+@GetMapping("/users/{id}")
+public User getUser(@PathVariable int id) {
+    return userService.getUser(id);
+}
+
+
+📌 URL:
+
+/users/101
+
+
+✅ Best for RESTful URLs
+
+@RequestParam
+================
+Used to get values from query parameters.
+
+@GetMapping("/users")
+public User getUser(@RequestParam int id) {
+    return userService.getUser(id);
+}
+
+
+📌 URL:
+
+/users?id=101
+
+Difference table
+| Feature    | `@PathVariable`  | `@RequestParam` |
+| ---------- | ---------------- | --------------- |
+| Comes from | URL path         | Query string    |
+| Mandatory  | Yes (by default) | Optional        |
+| REST style | Yes              | Less RESTful    |
+| Example    | `/users/1`       | `/users?id=1`   |
+
+2️⃣ @RequestBody
+
+Used to read JSON request data and convert it into a Java object.
+
+Example (POST API)
+@PostMapping("/users")
+public User saveUser(@RequestBody User user) {
+    return userService.save(user);
+}
+
+JSON request
+{
+  "name": "John",
+  "age": 25
+}
+
+
+➡️ Jackson converts JSON → Java object automatically.
+
+3️⃣ REST API flow (end-to-end 🔥)
+===============================
+Client sends HTTP request
+
+Request hits DispatcherServlet
+
+Request mapped to controller method
+
+JSON ↔ Object conversion (Jackson)
+
+Business logic executes
+
+Response sent back as JSON
+
+4️⃣ HTTP status codes with ResponseEntity
+@GetMapping("/user/{id}")
+public ResponseEntity<User> getUser(@PathVariable int id) {
+    return ResponseEntity.ok(userService.getUser(id));
+}
+
+Common statuses
+
+200 OK
+
+201 CREATED
+
+400 BAD REQUEST
+
+404 NOT FOUND
+
+500 INTERNAL SERVER ERROR
+
+5️⃣ Interview rapid-fire Q&A 🔥
+
+Q: What is @RequestBody used for?
+A: To map JSON request data to a Java object.
+
+Q: What converts Java object to JSON?
+A: Jackson
+
+Q: What is DispatcherServlet?
+A: Front controller in Spring MVC.
+
+Q: Is @RequestParam mandatory?
+A: No, optional by default.
+
+
+
+What is a Bean in Spring?
+==========================
+A Spring Bean is any Java object that is:
+
+Created
+
+Managed
+
+Configured
+by the Spring IoC container.
+
+Why do we need Beans?
+=====================
+Beans allow Spring to:
+
+Handle Dependency Injection
+
+Manage object creation
+
+Control object lifecycle
+
+Promote loose coupling
+
+
+What is IoC Container?
+======================
+IoC (Inversion of Control) Container is the heart of Spring.
+
+👉 It:
+
+Creates beans
+
+Manages bean lifecycle
+
+Injects dependencies
+
+Maintains configuration
+
+📌 You don’t create objects — Spring does it for you.
+
+Types of IoC Containers
+1️⃣ BeanFactory
+
+Basic container
+
+Uses lazy initialization (creates bean only when needed)
+
+Lightweight
+
+Mostly used in simple / memory-constrained apps

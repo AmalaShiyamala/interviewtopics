@@ -1,0 +1,45 @@
+CLI stands for Command Line Interface.
+======================================
+It is a way to interact with a system or application by typing commands in a terminal/command prompt instead of using a graphical interface (GUI).
+
+Examples of CLI
+
+Windows:
+-------
+dir
+cd Documents
+ipconfig
+
+Linux/Mac:
+----------
+ls
+pwd
+mkdir test
+
+CLI vs GUI
+----------
+| CLI                          | GUI                        |
+| ---------------------------- | -------------------------- |
+| Uses text commands           | Uses buttons/windows/icons |
+| Faster for experienced users | Easier for beginners       |
+| Uses less memory             | More resource usage        |
+| Can automate with scripts    | Mostly manual interactions |
+
+
+You may hear Spring Boot CLI.
+
+It lets you run Spring applications using simple commands without creating a full project structure.
+
+Example:
+--------
+spring run app.groovy
+
+Useful commands:
+----------------
+spring --version
+spring init
+spring run
+
+Interview answer:
+-----------------
+CLI (Command Line Interface) is a text-based interface where users execute commands through a terminal instead of interacting with graphical components. It is widely used for automation, scripting, and development tools.

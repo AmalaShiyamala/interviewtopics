@@ -1,0 +1,95 @@
+what is bean scope:
+===================
+In Spring Framework, Bean Scope defines how many objects of a bean are created and how long they live in the Spring container. In simple terms, it tells Spring whether to create one object or multiple objects of a bean. ☕
+
+1️.Singleton (Default)
+=====================
+Only one object of the bean is created in the Spring IoC Container.
+
+The same instance is used everywhere in the application.
+
+@Component
+@Scope("singleton")
+public class MyService {
+}
+
+✅ Example:
+If 10 classes use this bean → only 1 object is created.
+
+2️.Prototype
+===========
+A new object is created every time the bean is requested.
+
+@Component
+@Scope("prototype")
+public class MyService {
+}
+
+✅ Example:
+If 10 classes request the bean → 10 objects are created.
+
+3️.Request Scope
+================
+Used in web applications.
+
+One bean instance per HTTP request.
+
+@Scope("request") OR @Scope(value = WebApplicationContext.SCOPE_REQUEST)
+
+4️.Session Scope
+===============
+One bean instance per HTTP session.
+
+@Scope("session") OR @Scope(value = WebApplicationContext.SCOPE_SESSION)
+
+5️.Application Scope
+===================
+
+One bean instance for the whole web application (ServletContext).
+
+@Scope("application") OR @Scope(value = WebApplicationContext.SCOPE_APPLICATION)
+
+🔹 Simple Table:
+=================
+| Scope       | Objects Created       | Usage             |
+| ----------- | --------------------- | ----------------- |
+| Singleton   | One per container     | Default           |
+| Prototype   | New object every time | Stateful beans    |
+| Request     | One per HTTP request  | Web apps          |
+| Session     | One per session       | User session data |
+| Application | One per application   | Shared data       |
+
+
+💡 Interview one-line answer:
+
+Bean scope defines the lifecycle and number of instances of a bean managed by the Spring container.
+
+If you're preparing for Spring Boot interviews, I can also explain:
+
+Singleton vs Prototype with real example
+
+Bean lifecycle:
+===============
+Instantiation
+     ↓
+Dependency Injection
+     ↓
+Aware Interfaces
+     ↓
+PostProcessBeforeInit
+     ↓
+@PostConstruct
+afterPropertiesSet()
+init-method
+     ↓
+PostProcessAfterInit
+     ↓
+Bean Ready
+     ↓
+@PreDestroy
+destroy()
+destroy-method
+
+@Component vs @Bean vs @Service
+
+These questions are asked very often. 🚀

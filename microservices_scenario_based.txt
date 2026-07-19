@@ -1,0 +1,212 @@
+1. Service Failure Scenario:
+============================
+1. One microservice is down. How will your system handle it?
+
+✅ Answer
+
+Use:
+
+Circuit Breaker (like Resilience4j)
+Fallback method
+Retry mechanism
+
+👉 Flow:
+
+Service A → Service B (down) → Circuit Breaker opens → Fallback response
+
+💬 Interview Answer:
+====================
+I use circuit breaker to prevent cascading failures and provide fallback responses when a dependent service is unavailable.
+
+2. Communication Between Microservices:
+========================================
+❓ Scenario
+
+How do microservices communicate?
+=================================
+✅ Answer
+
+Two ways:
+--------
+🔹 Synchronous : REST APIs (HTTP)
+
+🔹 Asynchronous
+
+Message brokers like Apache Kafka
+
+RabbitMQ
+
+💬 Interview Answer:
+--------------------
+For real-time calls I use REST, and for decoupled communication I use messaging systems like Kafka.
+
+🚀 3. Data Consistency Scenario:
+=================================
+❓ Scenario
+
+How do you maintain data consistency across services?
+
+✅ Answer
+
+Use:
+
+Saga Pattern
+
+Event-driven approach
+
+👉 Types:
+
+Choreography
+
+Orchestration
+
+💬 Interview Answer:
+
+I use Saga pattern to manage distributed transactions and ensure eventual consistency across services.
+
+🚀 4. API Gateway Scenario:
+===========================
+❓ Scenario
+
+Why do we need an API Gateway?
+
+✅ Answer
+
+Use Spring Cloud Gateway
+
+👉 Responsibilities:
+
+Routing
+
+Authentication
+
+Rate limiting
+
+💬 Interview Answer:
+
+API Gateway acts as a single entry point and handles cross-cutting concerns like security and routing.
+
+🚀 5. Service Discovery Scenario:
+=================================
+❓ Scenario
+
+How do services find each other?
+================================
+✅ Answer
+
+Use Netflix Eureka
+
+👉 Types:
+
+Client-side discovery
+
+Server-side discovery
+
+💬 Interview Answer:
+
+I use service discovery like Eureka so services can dynamically locate each other without hardcoding URLs.
+
+🚀 6. Load Balancing Scenario:
+==============================
+❓ Scenario
+
+How do you distribute load?
+-------------------------
+✅ Answer
+
+Client-side: Ribbon (old)
+
+Server-side: Load balancer
+
+💬 Interview Answer:
+
+Load balancing ensures traffic is evenly distributed across service instances to improve performance and availability.
+
+🚀 7. Security Scenario:
+========================
+❓ Scenario
+
+How do you secure microservices?
+
+✅ Answer
+
+Use:
+
+Spring Security
+
+JWT tokens
+
+💬 Interview Answer:
+
+I secure APIs using JWT-based authentication and Spring Security for authorization.
+
+🚀 8. Logging & Monitoring Scenario:
+====================================
+❓ Scenario
+
+How do you track issues?
+=======================
+✅ Answer
+
+Use:
+
+Centralized logging
+
+ELK Stack
+
+Monitoring tools
+
+💬 Interview Answer:
+
+I use centralized logging and monitoring tools to track requests across services.
+
+🚀 9. Deployment Scenario:
+==========================
+❓ Scenario
+
+How do you deploy microservices?
+
+✅ Answer
+
+Use:
+
+Docker
+
+Kubernetes
+
+💬 Interview Answer:
+
+I containerize services using Docker and deploy them using Kubernetes for scalability.
+
+🚀 10. Versioning Scenario:
+===========================
+❓ Scenario
+
+How do you handle API changes?
+
+✅ Answer
+
+Version APIs:
+
+/api/v1/
+/api/v2/
+
+💬 Interview Answer:
+
+I use versioning to ensure backward compatibility when updating APIs.
+
+🔥 Most Important Tip
+
+👉 Always answer in this structure:
+
+Problem → Solution → Tool → Benefit
+🧠 Strong Final Interview Answer
+
+Microservices scenarios typically involve handling failures, communication, data consistency, and scalability. I use patterns like Circuit Breaker, Saga, API Gateway, and tools like Kafka, Eureka, and Docker to build resilient and scalable systems.
+
+🚀 If you want more
+
+I can give:
+✅ Real-time project scenario (end-to-end)
+✅ Coding-based microservice questions
+✅ System design interview questions

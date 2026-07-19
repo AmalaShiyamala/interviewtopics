@@ -1,0 +1,330 @@
+Normalization:
+==============
+
+Normalization in a database is a step-by-step process of organizing data to reduce redundancy and avoid insert, update, and delete anomalies.
+
+Step-by-step procedure of Normalization:
+========================================
+Step 1: Start with Unnormalized Form (UNF)
+==========================================
+Data contains:
+-------------
+Repeating groups
+Multiple values in one column
+Duplicate data
+
+Example:
+
+StudentID	Name	Subjects
+101	John	Java, SQL, Spring
+
+Problem: Subjects contains multiple values.
+
+Step 2: Convert to First Normal Form (1NF)
+
+Rule:
+
+Each column should contain atomic (single) values
+Remove repeating groups
+
+Convert:
+
+StudentID	Name	Subject
+101	John	Java
+101	John	SQL
+101	John	Spring
+
+Now each cell has a single value.
+
+Step 3: Convert to Second Normal Form (2NF)
+
+Rule:
+
+Must already be in 1NF
+Remove partial dependency
+Non-key attributes should depend on the entire primary key
+
+Suppose:
+
+StudentID	Subject	StudentName
+101	Java	John
+
+Primary key:
+
+(StudentID, Subject)
+
+Problem:
+StudentName depends only on StudentID, not the whole key.
+
+Split:
+
+Student Table
+
+StudentID	StudentName
+101	John
+
+Enrollment Table
+
+StudentID	Subject
+101	Java
+Step 4: Convert to Third Normal Form (3NF)
+
+Rule:
+
+Must already be in 2NF
+Remove transitive dependency
+Non-key columns should depend only on the key
+
+Example:
+
+EmpID	EmpName	Department	DeptLocation
+1	John	IT	Chennai
+
+Problem:
+
+EmpID → Department
+Department → DeptLocation
+
+DeptLocation depends on Department, not directly on EmpID.
+
+Split:
+
+Employee
+
+EmpID	EmpName	Department
+1	John	IT
+
+Department
+
+Department	DeptLocation
+IT	Chennai
+Step 5: BCNF (Boyce-Codd Normal Form)
+
+Rule:
+Every determinant should be a candidate key.
+
+Stricter version of 3NF.
+
+Used to remove advanced dependency problems.
+
+Step 6: 4NF
+
+Remove multi-valued dependencies.
+
+Step 7: 5NF
+
+Remove join dependencies and further redundancy.
+
+Easy memory trick
+UNF → 1NF → 2NF → 3NF → BCNF → 4NF → 5NF
+1NF: Atomic values
+2NF: Remove partial dependency
+3NF: Remove transitive dependency
+BCNF: Every determinant is a candidate key
+Interview one-line answer:
+
+Normalization organizes tables step by step: make values atomic (1NF), remove partial dependency (2NF), remove transitive dependency (3NF), and further reduce redundancy with BCNF/4NF/5NF.
+
+
+How can you optimize normalization:
+=================================
+
+Yes. In interviews, this is often asked as "How can you optimize normalization?" or "How do you balance normalization and performance?"
+
+Normalization reduces redundancy, but over-normalization can slow queries because of too many joins. So optimization means finding the right balance.
+
+
+Ways to optimize normalization:
+-------------------------------
+1. Normalize up to an appropriate level
+---------------------------------------
+Usually:
+--------
+1NF → 2NF → 3NF
+
+Most applications stop at 3NF because it removes redundancy while keeping the design practical.
+
+BCNF/4NF/5NF are used only when needed.
+
+2. Use selective denormalization:
+--------------------------------
+For performance-critical systems, combine some tables to reduce expensive joins.
+
+Example:
+
+Instead of:
+
+Employee
+---------
+EmpId
+DeptId
+
+Department
+----------
+DeptId
+DeptName
+
+You may keep:
+
+Employee
+---------
+EmpId
+DeptName
+
+This improves read performance but introduces some redundancy.
+
+3. Add proper indexes:
+-----------------------
+
+Normalization creates multiple tables and joins.
+
+Use indexes on:
+
+Primary keys
+Foreign keys
+Frequently searched columns
+
+Example:
+
+CREATE INDEX idx_empid
+ON Employee(EmpId);
+
+4. Analyze query patterns
+-------------------------
+Design based on how data is used.
+
+Heavy reads → slight denormalization may help
+Heavy writes → stronger normalization
+
+5. Avoid unnecessary joins
+--------------------------
+Too many normalized tables can increase query cost.
+
+Example:
+
+SELECT *
+FROM Employee e
+JOIN Department d
+ON e.deptId = d.deptId;
+
+If many joins are required frequently, review the design.
+
+6. Use caching / materialized views (when applicable)
+-----------------------------------------------------
+For frequently accessed reports or aggregated data:
+
+Cache results
+Use materialized views
+
+Interview answer:
+-----------------
+Normalize up to 3NF to reduce redundancy, then optimize performance using indexing, query analysis, and selective denormalization when excessive joins affect performance.
+
+
+Caching:
+========
+Database caching is used to store frequently accessed data in memory so the application doesn't hit the database every time. This improves performance and response time.
+
+For a Java / Spring Boot / Microservices interview, explain it like this:
+
+Ways to use caching
+1. Application-level caching (Spring Cache)
+
+Spring Boot provides caching support using:
+-------------------------------------------
+@EnableCaching
+@Cacheable
+@CachePut
+@CacheEvict
+
+Step 1: Enable caching:
+----------------------
+@SpringBootApplication
+@EnableCaching
+public class Application {
+}
+Step 2: Add cache on service method:
+-----------------------------------
+@Service
+public class UserService {
+
+    @Cacheable("users")
+    public User getUserById(Long id) {
+
+        System.out.println("Fetching from DB...");
+
+        return repository.findById(id).orElse(null);
+    }
+}
+
+First call:
+
+Fetching from DB...
+
+Second call with same ID:
+
+(No DB call)
+
+Spring returns data from cache.
+
+Cache annotations
+@Cacheable
+
+Stores method result in cache.
+
+@Cacheable("users")
+@CachePut
+
+Updates cache every time method executes.
+
+@CachePut("users"):
+
+public User updateUser(User user){
+   return repository.save(user);
+}
+
+@CacheEvict
+-----------
+Removes stale data.
+
+@CacheEvict(value="users", key="#id")
+public void deleteUser(Long id){}
+Popular cache providers
+
+For production:
+---------------
+Redis
+Ehcache
+Caffeine
+Hazelcast
+
+In microservices, Redis is very common because it is distributed.
+
+You can use Redis as a centralized cache.
+
+Flow
+-----
+Client
+   ↓
+Application
+   ↓
+Check Cache
+   ↓
+Found? → return data
+   ↓ No
+Database
+   ↓
+Store in Cache
+   ↓
+Return response
+
+Why use caching?
+----------------
+Reduces database load
+Faster response time
+Improves scalability
+Helpful for frequently read data
+
+Interview one-line answer:
+--------------------------
+Use caching by storing frequently accessed database data in memory using Spring cache annotations (@Cacheable) and providers like Redis or Caffeine.

@@ -1,0 +1,212 @@
+what is saga design pattern
+===========================
+The Saga Design Pattern is a pattern used in microservices architecture to manage distributed transactions across multiple services.
+
+Instead of using one large database transaction across all services, Saga breaks the transaction into a series of small local transactions.
+
+If one step fails, Saga executes compensating transactions (rollback actions) to undo previous successful steps.
+
+Why Saga Pattern is Needed?
+---------------------------
+In monolithic applications:
+---------------------------
+BEGIN TRANSACTION
+  Update Order
+  Update Payment
+  Update Inventory
+COMMIT
+
+Single database transaction works.
+
+But in microservices:
+---------------------
+Order Service → separate DB
+Payment Service → separate DB
+Inventory Service → separate DB
+
+A single DB transaction across services is difficult and not recommended.
+
+So Saga pattern handles:
+------------------------
+Data consistency
+Failure recovery
+Distributed transactions
+Example: E-Commerce Order Flow
+
+Suppose customer places an order.
+
+Step-by-Step Flow
+1. Order Service
+
+Creates order:
+
+Order = CREATED
+2. Payment Service
+
+Deducts payment.
+
+3. Inventory Service
+
+Reserves product stock.
+
+4. Shipping Service
+
+Creates shipment.
+
+What Happens If Inventory Fails?
+
+Example:
+
+Order created ✅
+Payment completed ✅
+Inventory failed ❌
+
+Now Saga triggers rollback actions:
+
+Refund payment
+Cancel order
+
+These rollback actions are called:
+
+Compensating Transactions
+
+Types of Saga Pattern:
+----------------------
+1. Choreography-Based Saga
+--------------------------
+Services communicate using events.
+
+No central controller.
+
+Flow:
+-----
+Order Created Event
+   ↓
+Payment Service listens
+   ↓
+Payment Completed Event
+   ↓
+Inventory Service listens
+
+Each service reacts independently.
+
+Advantages:
+------------
+Loose coupling
+Simple for small systems
+
+Disadvantages:
+--------------
+Hard to track
+Complex debugging
+Event chain becomes messy
+
+Usually uses:
+-------------
+Apache Kafka
+RabbitMQ
+
+2. Orchestration-Based Saga:
+---------------------------
+A central orchestrator controls the flow.
+
+Flow:
+-----
+Saga Orchestrator
+   ↓
+Call Payment Service
+   ↓
+Call Inventory Service
+   ↓
+Call Shipping Service
+
+If failure occurs:
+------------------
+Orchestrator triggers compensation
+
+Advantages:
+-----------
+Easier monitoring
+Better control
+Easier debugging
+
+Disadvantages:
+--------------
+Centralized controller
+Slightly tighter coupling
+
+Usually implemented using:
+--------------------------
+Spring Boot
+Camunda
+Temporal
+
+Real-Time Example
+------------------
+Money Transfer Between Banks
+Successful Flow
+Debit from Account A
+Credit to Account B
+Failure Case
+
+If step 2 fails:
+
+Refund money to Account A
+
+This compensation is Saga rollback.
+
+Important Concepts
+| Concept              | Meaning                                 |
+| -------------------- | --------------------------------------- |
+| Local Transaction    | Transaction inside one service          |
+| Event                | Message between services                |
+| Compensation         | Undo operation                          |
+| Eventual Consistency | Data becomes consistent after some time |
+| Orchestrator         | Central controller                      |
+
+
+Saga vs Two-Phase Commit (2PC)
+| Feature                | Saga         | 2PC       |
+| ---------------------- | ------------ | --------- |
+| Scalability            | High         | Low       |
+| Performance            | Better       | Slower    |
+| Distributed Locking    | No           | Yes       |
+| Microservices Friendly | Yes          | Not ideal |
+| Failure Handling       | Compensation | Rollback  |
+
+Saga Pattern is a microservices design pattern used to manage distributed transactions using a sequence of local transactions and compensating actions to maintain data consistency.
+
+Simple Spring Boot Example Flow
+Order Service
+   ↓
+Publish ORDER_CREATED
+   ↓
+Payment Service
+   ↓
+Publish PAYMENT_SUCCESS
+   ↓
+Inventory Service
+
+If inventory fails:
+
+Publish INVENTORY_FAILED
+   ↓
+Payment Service refunds amount
+   ↓
+Order Service cancels order
+Where Saga Pattern is Used
+E-commerce systems
+Banking systems
+Travel booking
+Food delivery apps
+Payment gateways
+Order management systems
+
+If you want, I can also provide:
+
+Spring Boot Saga implementation
+Kafka + Saga example
+Choreography vs Orchestration diagram
+Real interview questions on Saga
+Production architecture for Saga pattern
+Complete microservices code example

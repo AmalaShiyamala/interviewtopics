@@ -1,0 +1,158 @@
+In Java, the `String` class provides a variety of methods for manipulating and handling strings. Here are some commonly used string methods along with their descriptions:
+
+### Common String Methods
+
+1. **Length**
+   ```java
+   int length() 
+   // Returns the length of the string.
+   ```
+
+2. **Character Extraction**
+   ```java
+   char charAt(int index)
+   // Returns the character at the specified index.
+   ```
+
+3. **Substring**
+   ```java
+   String substring(int beginIndex)
+   String substring(int beginIndex, int endIndex)
+   // Returns a substring starting from the beginIndex to the end of the string (or up to endIndex).
+   ```
+
+4. **Index of**
+   ```java
+   int indexOf(String str)
+   int indexOf(String str, int fromIndex)
+   // Returns the index of the first occurrence of the specified substring, or -1 if not found.
+   ```
+
+5. **Last Index of**
+   ```java
+   int lastIndexOf(String str)
+   // Returns the index of the last occurrence of the specified substring.
+   ```
+
+6. **Comparison**
+   ```java
+   boolean equals(Object obj)
+   boolean equalsIgnoreCase(String anotherString)
+   // Compares two strings for content equality.
+   ```
+
+7. **String Comparison**
+   ```java
+   int compareTo(String anotherString)
+   int compareToIgnoreCase(String anotherString)
+   // Compares two strings lexicographically.
+   ```
+
+8. **Trim**
+   ```java
+   String trim()
+   // Removes leading and trailing whitespace from the string.
+   ```
+
+9. **Changing Case**
+   ```java
+   String toLowerCase()
+   String toUpperCase()
+   // Converts the string to lower or upper case.
+   ```
+
+10. **Replace**
+    ```java
+    String replace(char oldChar, char newChar)
+    String replace(CharSequence target, CharSequence replacement)
+    // Replaces all occurrences of a character or substring with a new character or substring.
+    ```
+
+11. **Split**
+    ```java
+    String[] split(String regex)
+    // Splits the string into an array of substrings based on the specified regular expression.
+    ```
+
+12. **Join**
+    ```java
+    static String join(CharSequence delimiter, CharSequence... elements)
+    // Joins an array of strings into a single string with a specified delimiter.
+    ```
+
+13. **Value of**
+    ```java
+    static String valueOf(int i)
+    // Converts various data types to their string representation.
+    ```
+
+### Example Usage
+
+Here’s a simple example that demonstrates some of these methods:
+
+```java
+public class StringMethodsExample {
+    public static void main(String[] args) {
+        String str = "  Hello, World!  ";
+
+        // Length
+        System.out.println("Length: " + str.length()); // 15
+
+        // Trim
+        System.out.println("Trimmed: '" + str.trim() + "'"); // 'Hello, World!'
+
+        // Substring
+        System.out.println("Substring: " + str.substring(7, 12)); // 'World'
+
+        // Index of
+        System.out.println("Index of 'o': " + str.indexOf('o')); // 4
+
+        // Replace
+        System.out.println("Replaced: " + str.replace("World", "Java")); // '  Hello, Java!  '
+
+        // Split
+        String[] parts = str.split(", ");
+        for (String part : parts) {
+            System.out.println("Split part: '" + part + "'");
+        }
+    }
+}
+```
+
+### Summary
+The `String` class in Java offers a rich set of methods for string manipulation, enabling you to perform tasks like searching, comparing, modifying, and extracting information from strings. If you have specific operations or scenarios in mind, feel free to ask!
+
+
+
+Sure! The `String.join(CharSequence delimiter, CharSequence... elements)` method in Java is used to join an array (or a variable number of arguments) of strings into a single string, with a specified delimiter between each element.
+
+### Example
+
+Here’s a simple example that demonstrates how to use `String.join`:
+
+```java
+public class StringJoinExample {
+    public static void main(String[] args) {
+        // Define an array of strings
+        String[] words = {"Hello", "World", "from", "Java"};
+
+        // Join the array into a single string with a space as the delimiter
+        String joinedString = String.join(" ", words);
+
+        // Print the result
+        System.out.println(joinedString); // Output: Hello World from Java
+
+        // Join the array into a single string with a comma as the delimiter
+        String joinedWithComma = String.join(", ", words);
+        System.out.println(joinedWithComma); // Output: Hello, World, from, Java
+    }
+}
+```
+
+### Explanation
+- In this example, we first create an array of strings called `words`.
+- We then use `String.join(" ", words)` to join the strings with a space as the delimiter. The resulting string is stored in `joinedString`.
+- We print the joined string, which outputs: `Hello World from Java`.
+- We also demonstrate joining the same array with a comma and a space, resulting in `Hello, World, from, Java`.
+
+This method is quite useful for combining strings in a readable format, such as generating a list of items or creating formatted output. If you have any more questions or need further examples, feel free to ask!

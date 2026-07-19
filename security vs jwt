@@ -1,0 +1,66 @@
+@RestController
+@RequestMapping("/orders")
+public class OrderController {
+
+    @PostMapping
+    public ResponseEntity<OrderResponse> createOrder(
+            @RequestBody OrderRequest request) {
+
+        OrderResponse response = orderService.createOrder(request);
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(response);
+    }
+
+    @GetMapping("/{orderId}")
+    public ResponseEntity<OrderResponse> getOrder(
+            @PathVariable String orderId) {
+
+        return ResponseEntity.ok(
+                orderService.getOrder(orderId)
+        );
+    }
+}
+
+
+I designed the system using microservices architecture where each business capability like Orders, Payments, Inventory, and Shipping runs independently. Services communicate synchronously using REST APIs and asynchronously using Kafka events for better scalability and loose coupling. I used Spring Boot, REST APIs, MySQL, Docker, and Kafka with proper exception handling, DTOs, and status management.
+
+What is Spring Security?
+
+Spring Security is a:
+
+Java security framework
+
+Used for:
+
+Authentication
+Authorization
+CSRF protection
+Session management
+Password encryption
+Role-based access
+
+| Feature            | Description           |
+| ------------------ | --------------------- |
+| Authentication     | Verify user           |
+| Authorization      | Role access           |
+| Password Encoding  | BCrypt                |
+| CSRF Protection    | Prevent attacks       |
+| Session Management | Handle login sessions |
+| JWT Integration    | Supports token auth   |
+
+
+
+
+
+| JWT                          | Spring Security               |
+| ---------------------------- | ----------------------------- |
+| Token format                 | Security framework            |
+| Used for authentication data | Used for securing application |
+| Stateless authentication     | Complete security solution    |
+| Works in any language        | Spring ecosystem only         |
+| Stores user info in token    | Handles auth process          |
+
+
+Spring Security is a comprehensive security framework used in Spring Boot applications for authentication and authorization. JWT is a token-based authentication mechanism. In modern microservices architecture, we commonly integrate JWT with Spring Security to achieve stateless authentication. Spring Security handles filters, authentication flow, and authorization, while JWT securely carries user identity and roles between client and server.”

@@ -1,0 +1,238 @@
+JUNIT:
+======
+JUnit is a unit testing framework for Java used to test individual components (methods/classes) of an application.
+
+It helps developers:
+====================
+1.Write automated tests
+2.Catch bugs early
+3.Ensure code works after changes
+4.Support CI/CD pipelines
+
+The latest widely used version is JUnit 5.
+
+1)Why Do We Need JUnit?
+=====================
+Imagine you write this method:
+
+public int add(int a, int b) {
+    return a + b;
+}
+
+Instead of manually checking in main method, we write a test case to verify it automatically.
+
+2️)Basic Example (JUnit 5):
+===========================
+Step 1: Add Dependency (Maven):
+-------------------------------
+<dependency>
+    <groupId>org.junit.jupiter</groupId>
+    <artifactId>junit-jupiter</artifactId>
+    <version>5.10.0</version>
+    <scope>test</scope>
+</dependency>
+
+Step 2: Write a Test Class:
+---------------------------
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class CalculatorTest {
+
+    @Test
+    void testAddition() {
+        int result = 2 + 3;
+        assertEquals(5, result);
+    }
+}
+
+3️)Important Annotations:
+========================
+| Annotation    | Purpose                    |
+| ------------- | -------------------------- |
+| `@Test`       | Marks a test method        |
+| `@BeforeEach` | Runs before each test      |
+| `@AfterEach`  | Runs after each test       |
+| `@BeforeAll`  | Runs once before all tests |
+| `@AfterAll`   | Runs once after all tests  |
+| `@Disabled`   | Skips a test               |
+
+4️) Common Assertion Methods:
+============================
+
+| Method               | Meaning                |
+| -------------------- | ---------------------- |
+| `assertEquals(a, b)` | Check values are equal |
+| `assertNotEquals()`  | Not equal              |
+| `assertTrue()`       | Condition is true      |
+| `assertFalse()`      | Condition is false     |
+| `assertNull()`       | Value is null          |
+| `assertThrows()`     | Expect exception       |
+
+Example with Exception Test:
+============================
+@Test
+void testException() {
+    assertThrows(ArithmeticException.class, () -> {
+        int x = 10 / 0;
+    });
+}
+
+In Spring Boot:
+===============
+Spring Boot uses JUnit with:
+============================
+@SpringBootTest
+class UserServiceTest {
+}
+
+Often combined with:
+====================
+Mockito (for mocking)
+TestRestTemplate
+MockMvc
+
+7️)Real Interview Questions:
+==========================
+1)What is unit testing?
+  JUnit is a Java testing framework used to write and run repeatable unit tests to ensure individual components work correctly.
+
+2)Difference between JUnit 4 and 5?
+| Feature             | JUnit 4   | JUnit 5           |
+| ------------------- | --------- | ----------------- |
+| Package             | org.junit | org.junit.jupiter |
+| Extensions          | Limited   | More powerful     |
+| Parameterized tests | Basic     | Advanced          |
+| Modular             | No        | Yes               |
+
+
+
+3)What is @BeforeEach?
+  @BeforeEach is an annotation in JUnit 5.
+  It is used to define a method that runs before every test method in the test class.
+  @BeforeEach is used to execute setup logic before every test case in JUnit 5.
+  
+  EG:
+  
+  import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class CalculatorTest {
+
+    int number;
+
+    @BeforeEach
+    void setUp() {
+        number = 10;   // This runs before each test
+        System.out.println("Setup executed");
+    }
+
+    @Test
+    void testAddition() {
+        assertEquals(15, number + 5);
+    }
+
+    @Test
+    void testSubtraction() {
+        assertEquals(5, number - 5);
+    }
+}
+
+What Happens Internally?
+========================
+If you have 2 test methods:
+
+setUp() runs
+testAddition() runs
+setUp() runs again
+testSubtraction() runs
+
+👉 It runs before every test method, not once.
+
+Difference Between @BeforeEach and @BeforeAll
+
+| Annotation    | Runs When?                 |
+| ------------- | -------------------------- |
+| `@BeforeEach` | Before every test          |
+| `@BeforeAll`  | Only once before all tests |
+
+
+
+How do you test exceptions?
+
+in JUnit 5, we test exceptions using:
+assertThrows()
+It verifies that a specific exception is thrown.
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class CalculatorTest {
+
+    @Test
+    void testDivideByZero() {
+        assertThrows(ArithmeticException.class, () -> {
+            int result = 10 / 0;
+        });
+    }
+}
+✅ Test passes if exception is thrown
+❌ Test fails if no exception is thrown
+
+2️.Capture the Exception Message:
+--------------------------------
+@Test
+void testExceptionMessage() {
+    Exception exception = assertThrows(ArithmeticException.class, () -> {
+        int result = 10 / 0;
+    });
+
+    assertTrue(exception.getMessage().contains("/ by zero"));
+}
+
+3️.Real-World Example (Custom Exception):
+=========================================
+Service Method
+public String getUser(String name) {
+    if (name == null) {
+        throw new IllegalArgumentException("Name cannot be null");
+    }
+    return name;
+}
+
+Test Case:
+=========
+@Test
+void testNullName() {
+    Exception exception = assertThrows(
+        IllegalArgumentException.class,
+        () -> service.getUser(null)
+    );
+
+    assertEquals("Name cannot be null", exception.getMessage());
+}
+
+What is mocking?:
+=================
+Mocking is a testing technique where we create a fake version of a real object to test a class in isolation.
+Instead of calling the real dependency (like database, API, or service), we simulate its behavior.
+In Java, mocking is commonly done using Mockito with JUnit 5.
+
+Difference between unit test and integration test?
+
+8️⃣ Simple Interview Answer
+
+JUnit is a Java testing framework used to write and run repeatable unit tests to ensure individual components work correctly.
+
+If you want, next I can explain:
+
+🔥 Mockito with JUnit
+
+🔥 Spring Boot testing (MockMvc example)
+
+🔥 Integration testing vs Unit testing
+
+🔥 Code coverage & Sonar
+
+What do you want next?

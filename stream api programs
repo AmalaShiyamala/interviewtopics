@@ -1,0 +1,433 @@
+package com.stream;
+
+import java.util.*;
+
+import java.util.stream.*;
+
+
+public class FindNonRepeatingChar {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+		String Name="Aaaaaaa";
+		Map<Character,Long> CharCount =Name.chars().mapToObj(c->(char)c).collect(Collectors.
+				groupingBy(c->c,Collectors.counting()));
+		
+		 System.out.println("Name.chars()===>"+Name.chars().mapToObj(c->(char)c));
+		   System.out.println("CharCount===>"+CharCount);
+		   
+		   char FirstNonRepeatingChar= CharCount.entrySet().stream().filter(entry -> entry.getValue() == 1).
+				   map(Map.Entry::getKey).findFirst().orElse(null);
+		   
+		   System.out.println("FirstNonRepeatingChar===>"+FirstNonRepeatingChar);
+	     
+		   
+		     List<Character> NonRepeatingChar= CharCount.entrySet().stream().filter(entry -> entry.getValue() == 1).
+				   map(Map.Entry::getKey).collect(Collectors.toList());
+		   
+		   System.out.println("NonRepeatingChar===>"+NonRepeatingChar);
+		   
+		   
+		   String str = "Hi my name is vignesh good boy";
+		   System.out.println(Arrays.stream(str.split(" ")).sorted(Comparator.comparingInt(String::length).reversed()).toList());;
+		
+			  // Check the list contains prime number or not
+		   List<Integer> num =Arrays.asList(1,2,3,4,5,8,9);
+		    //list.stream().anyMatch(num -> num>2 && IntStream.rangeClosed(2, (int)Math.sqrt(num)).allMatch(a-> num%a!=0));
+		   
+		    boolean containsPrime = num.stream()
+	                                   .anyMatch(n -> n > 2 && IntStream.rangeClosed(2, (int) Math.sqrt(n))
+	                                   .allMatch(a -> n % a != 0));
+
+	        System.out.println(containsPrime);
+	        //Collect list of prime numbers:
+	       // num.stream().filter(a-> a>2 && IntStream.rangeClosed(2, (int)Math.sqrt(a)).allMatch(x-> a%x !=0)).collect(Collectors.toList());
+	        System.out.println( "Collect list of prime numbers :"+num.stream().filter(a-> a>2 && IntStream.rangeClosed(2, (int)Math.sqrt(a)).allMatch(x-> a%x !=0)).collect(Collectors.toList()));
+		       
+	        //Sum of integer in a list:
+	        System.out.println( "Sum of integer in a list :"+num.stream().mapToInt(Integer::valueOf).sum());
+	       
+	       // sort the list of decimal numbers in descending order
+	        System.out.println( "ascending order :"+num.stream().sorted().collect(Collectors.toList()));// ascending order   
+	       
+	        // sort the list of decimal numbers in descending order
+	        System.out.println( "descending order :"+num.stream().sorted(Comparator.reverseOrder()).collect(Collectors.toList()));// ascending order   
+	        
+	        //List down the words in the list that contains numbers in the first position
+	        List <String> words=Arrays.asList("ertyuioo","2xcvb","5xscdfgh");
+	        
+	        List<String> result = words.stream()
+	                .filter(w -> w.matches("^\\d.*"))
+	                .toList();
+	        System.out.println("result===>"+result);
+
+            System.out.println( "List down the words:"+words.stream()
+	        .filter(w -> !w.isEmpty() && Character.isDigit(w.charAt(0))).toList());// 
+            
+            List <String> vehicles=Arrays.asList("7car","1bus","5truck","train","bicycle");
+            
+            List <String> result1 =new ArrayList<>();
+            		vehicles.stream().sorted().filter(v->!v.isEmpty() && Character.isDigit(v.charAt(0))).forEach(result1::add);
+	        
+           vehicles.stream().sorted().filter(v->!v.isEmpty() && !Character.isDigit(v.charAt(0))).forEach(result1::add);
+	        
+           System.out.println(result1);
+           
+           //to find odd no first and even no next 
+           
+           List <Integer> oddEven = new ArrayList();
+        		   
+        		   num.stream().filter(o->o%2!=0).sorted().forEach(oddEven::add);
+        		   num.stream().filter(o->o%2==0).sorted().forEach(oddEven::add);
+           System.out.println("oddEven "+oddEven);
+           
+           //creating stream
+           System.out.println("creating stream "+Stream.of(1,24,2,2));
+            
+           
+           List <String> s1=Arrays.asList("shiyam","ala","christhu","raj");
+           List <String> s2=Arrays.asList("amala");
+           List<String> s3=Stream.concat(s1.stream(), s2.stream()).toList();
+             System.out.println("s3 "+s3);
+           
+           
+           ///Remove Duplicates from the list 
+           
+           List <Integer> num1=Arrays.asList(9,11,14,17,19,17,0);
+           List <Integer>removedduplicatenum = num1.stream().distinct().sorted().toList();
+           
+           System.out.println("Remove Duplicates from the list  "+removedduplicatenum);
+           
+           //Find the nth Smallest element in a integer array -> n = 3  
+        Optional<Integer> SmallestNum =num1.stream().sorted().findFirst();
+        System.out.println("Find the nth Smallest element "+SmallestNum);
+        Integer n = num1.stream().min(Integer::compareTo).get(); 
+        System.out.println("Find the nth Smallest element1 "+n);
+        //concat and sort and remove duplicate element
+        List<Integer> n1 =Arrays.asList(1,7,97,554);
+        List<Integer> n2 =Arrays.asList(19,73,97,551);   
+           
+        List <Integer> n3 =Stream.concat(n1.stream(), n2.stream()).distinct().sorted().toList();
+        
+        System.out.println("concat and remove duplicates"+n3);
+        
+        //Find the largest element in the list of Integer
+        
+        Integer n4 = n2.stream().max(Integer::compareTo).get();    
+        
+        System.out.println("Find the nth largest element "+n4);
+        
+        
+        //sorted(Comparator.reverseOrder())
+        Optional<Integer> largestNum =n2.stream().sorted(Comparator.reverseOrder()).findFirst();
+        System.out.println("Find the nth largest element "+largestNum);
+        
+        
+        
+        Optional<String> name = Optional.of("Amala");
+
+        Optional<Integer> length = name.map(String::length);
+        System.out.println("Find the lengtht "+length);
+		/*
+		 * 
+		 1 .Name.chars():
+
+               This returns an IntStream of the Unicode values (code points) of each character in the string.
+
+               For "Amala", it returns: [65, 109, 97, 108, 97] which correspond to: ['A', 'm', 'a', 'l', 'a'].
+		 
+		 2 .mapToObj(c -> (char) c):
+
+               Converts each int (Unicode code point) into a Character object.
+
+               Resulting stream becomes a Stream<Character>: ['A', 'm', 'a', 'l', 'a']
+               
+         3 .collect(Collectors.groupingBy(...))
+
+				This collects the characters into a Map where:
+				
+				Key: the character itself (c -> c)
+				
+				Value: how many times it occurs (Collectors.counting())      
+		Results:		
+			  A=1,
+			  m=1,
+			  a=2,
+			  l=1	
+			  
+		4.CharCount.entrySet().stream():
+
+				Converts the Map (CharCount) into a Stream of its entries.
+				
+				Each entry is a Map.Entry<Character, Long> — a key-value pair where:
+				
+				key = the character
+				
+				value = how many times it appeared	  
+				
+		5.filter(entry -> entry.getValue() == 1):
+
+                Keeps only the entries where the character appeared exactly once (non-repeating).
+
+                Filters out all characters with counts > 1 (i.e., repeating ones).	
+                
+        6.map(Map.Entry::getKey):
+
+                Transforms each remaining entry to just its key (i.e., the character itself).
+
+                Now you have a Stream<Character> — all characters that occurred only once.    
+                
+         7 .findFirst():
+
+                Tries to find the first character from the filtered stream.
+
+                Returns an Optional<Character> — a wrapper that may or may not contain a result.
+
+                Important: This will give the first non-repeating character according to the 
+                iteration order of the map, which is usually not guaranteed unless you're using a LinkedHashMap.    
+                
+         8.orElse(null):
+
+               If no such character is found (i.e., all characters repeat), it returns null.
+
+               Otherwise, it returns the character.
+               
+         9.CharCount.entrySet().stream()
+
+               Turns the Map<Character, Long> into a Stream of entries (Map.Entry<Character, Long>).
+
+               Each entry represents a character and its frequency.      
+               
+         10.filter(entry -> entry.getValue() == 1)
+
+               Filters the stream to include only entries where the character appears once (non-repeating).
+
+               This removes all repeating characters. 
+               
+          11.map(Map.Entry::getKey)
+
+               Extracts only the character (the key of the entry).
+
+               Now you have a Stream<Character> — a stream of all characters that occurred only once.  
+               
+           12.collect(Collectors.toList())
+
+                Collects all characters from the stream into a List<Character>.
+
+                 So you end up with a list of all non-repeating characters, in the same order as they were inserted into the map.
+
+                   Again: If the map is a HashMap, insertion order is not guaranteed. If you want order preserved from the original string, use LinkedHashMap.            
+		 */   
+		 
+		   
+	}
+
+	private static Object startWith(Object object) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Frequently Asked Java 8 Stream API Programs
+1. Find duplicate elements
+List<Integer> list =
+        Arrays.asList(1,2,3,4,2,5,3);
+
+Set<Integer> set = new HashSet<>();
+
+list.stream()
+    .filter(n -> !set.add(n))
+    .forEach(System.out::println);
+
+Output:
+
+2
+3
+2. Find first non-repeated character
+String input = "stress";
+
+Character result = input.chars()
+        .mapToObj(c -> (char)c)
+        .collect(Collectors.groupingBy(
+                Function.identity(),
+                LinkedHashMap::new,
+                Collectors.counting()))
+        .entrySet()
+        .stream()
+        .filter(e -> e.getValue() == 1)
+        .map(Map.Entry::getKey)
+        .findFirst()
+        .orElse(null);
+
+System.out.println(result);
+3. Find second highest number
+List<Integer> list =
+        Arrays.asList(10,20,30,40,50);
+
+Integer secondHighest = list.stream()
+        .sorted(Comparator.reverseOrder())
+        .skip(1)
+        .findFirst()
+        .get();
+
+System.out.println(secondHighest);
+4. Count occurrences of characters
+String str = "java";
+
+Map<Character, Long> map =
+        str.chars()
+        .mapToObj(c -> (char)c)
+        .collect(Collectors.groupingBy(
+                Function.identity(),
+                Collectors.counting()));
+
+System.out.println(map);
+5. Convert list to uppercase
+List<String> list =
+        Arrays.asList("java","spring");
+
+List<String> result = list.stream()
+        .map(String::toUpperCase)
+        .collect(Collectors.toList());
+
+System.out.println(result);
+6. Find even numbers
+list.stream()
+    .filter(n -> n % 2 == 0)
+    .forEach(System.out::println);
+7. Find max and min
+Integer max = list.stream()
+        .max(Integer::compare)
+        .get();
+
+Integer min = list.stream()
+        .min(Integer::compare)
+        .get();
+8. Sort employees by salary
+employees.stream()
+        .sorted(Comparator.comparing(
+                Employee::getSalary))
+        .forEach(System.out::println);
+
+Descending:
+
+.sorted(Comparator.comparing(
+        Employee::getSalary).reversed())
+9. Find longest string
+String longest = list.stream()
+        .max(Comparator.comparing(
+                String::length))
+        .get();
+10. Remove duplicates
+list.stream()
+    .distinct()
+    .forEach(System.out::println);
+11. Group employees by department
+Map<String, List<Employee>> map =
+        employees.stream()
+        .collect(Collectors.groupingBy(
+                Employee::getDepartment));
+12. Find employee with highest salary
+Employee emp = employees.stream()
+        .max(Comparator.comparing(
+                Employee::getSalary))
+        .get();
+13. Join strings
+String result = list.stream()
+        .collect(Collectors.joining(","));
+
+System.out.println(result);
+14. Check list contains a value
+boolean exists = list.stream()
+        .anyMatch(n -> n == 10);
+15. Partition even and odd
+Map<Boolean, List<Integer>> map =
+        list.stream()
+        .collect(Collectors.partitioningBy(
+                n -> n % 2 == 0));
+16. Flatten nested list
+List<List<Integer>> nested =
+        Arrays.asList(
+                Arrays.asList(1,2),
+                Arrays.asList(3,4));
+
+List<Integer> flat =
+        nested.stream()
+        .flatMap(List::stream)
+        .collect(Collectors.toList());
+17. Find frequency of each word
+String str = "java spring java";
+
+Map<String, Long> map =
+        Arrays.stream(str.split(" "))
+        .collect(Collectors.groupingBy(
+                Function.identity(),
+                Collectors.counting()));
+18. Sum of numbers
+int sum = list.stream()
+        .mapToInt(Integer::intValue)
+        .sum();
+19. Find average
+double avg = list.stream()
+        .mapToInt(Integer::intValue)
+        .average()
+        .getAsDouble();
+20. Sort map by value
+map.entrySet()
+   .stream()
+   .sorted(Map.Entry.comparingByValue())
+   .forEach(System.out::println);
+Very Frequently Asked Concepts
+
+Interviewers also ask:
+
+Difference between map() and flatMap()
+Difference between findFirst() and findAny()
+peek() usage
+Lazy evaluation
+Parallel stream
+reduce()
+groupingBy()
+partitioningBy()
+Collectors
+Most Important Programs for 5+ Years
+
+Prepare these strongly:
+
+Duplicate elements
+Second highest salary
+Grouping employees
+First non-repeated character
+flatMap()
+partitioningBy()
+sorting custom objects
+frequency count
+map vs flatMap
+parallel stream
+Interview Tip
+
+For experienced roles, interviewers usually expect:
+
+Stream solution
+Time complexity understanding
+Clean readable code
+Alternative approach explanation

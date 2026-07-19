@@ -1,0 +1,164 @@
+What is CI/CD?
+=============
+✅ CI = Continuous Integration
+✅ CD = Continuous Delivery / Deployment
+
+👉 It is a process that automates building, testing, and deploying your code
+
+🔹 Simple Flow (Big Picture):
+============================
+Developer → Git → Build → Test → Deploy → Production
+
+🔹 Step-by-Step Pipeline
+=========================
+1. 👨‍💻 Code Commit (Git):
+-----------------------
+Developer writes code
+Pushes to Git (GitHub / GitLab / Bitbucket)
+
+👉 Example:
+-----------
+git push origin main
+
+2. 🔄 Continuous Integration (CI):
+---------------------------------
+What happens:
+------------
+Code is automatically picked up
+Build starts
+
+Tools:
+------
+Jenkins / GitHub Actions / GitLab CI
+
+3.Build Stage
+=============
+Compile code
+Package app (JAR/WAR for Java)
+
+👉 Example:
+-------------
+mvn clean install
+
+✔ If build fails → pipeline stops ❌
+
+4. 🧪 Testing Stage:
+====================
+
+Run automated tests:
+====================
+Unit Tests (JUnit)
+Integration Tests
+
+✔ If test fails → stop ❌
+
+5. 📦 Artifact Storage
+======================
+Store build file (JAR/WAR) in:
+Nexus / Artifactory
+
+6. 🚀 Continuous Deployment (CD)
+================================
+Two types:
+-----------
+🔹 Continuous Delivery:
+-----------------------
+Deploy to staging
+Manual approval for production
+
+
+🔹 Continuous Deployment:
+-------------------------
+Automatically deploy to production
+
+7. 🌐 Deployment
+================
+Deploy to:
+Server / Cloud (AWS, Azure)
+Docker / Kubernetes
+
+🔥 Real-Time Example (Java Project):
+------------------------------------
+Developer pushes code    -git tool
+Jenkins triggers pipeline  - ci tool
+Maven builds project   - build tool
+JUnit tests run       -  testing tool
+JAR stored in Nexus    - artifactory
+Deploy to Tomcat / AWS    
+
+🔹 Pipeline Diagram (Easy View):
+---------------------------------
+Code → Build → Test → Package → Deploy → Monitor
+
+🔥 Tools Used:
+--------------
+| Stage           | Tools                   |
+| --------------- | ----------------------- |
+| Version Control | Git                     |
+| CI Tool         | Jenkins, GitHub Actions |
+| Build Tool      | Maven, Gradle           |
+| Testing         | JUnit, Mockito          |
+| Artifact        | Nexus, Artifactory      |
+| Deployment      | Docker, Kubernetes, AWS |
+
+🔹 Benefits
+-------------
+✅ Faster development
+✅ Automatic testing
+✅ Fewer bugs in production
+✅ Continuous delivery of features
+
+🔥 Interview Answer (Short)
+==============================
+👉 CI/CD pipeline is an automated process that integrates code changes, builds, tests, and deploys applications continuously, ensuring faster and reliable software delivery.
+
+💡 Real Interview Twist Question
+
+👉 Q: What happens if build fails?
+===================================
+✔ Pipeline stops, developer fixes code
+
+   If the build fails, the pipeline stops immediately, and the code is not moved to the next stages like testing or deployment.
+   
+	Compilation error / dependency issue/Syntax errors/Version conflicts/Environment issues
+	Pipeline stops immediately
+	No JAR file created
+	No testing ❌
+	No deployment ❌
+   
+Step-by-Step What Actually Happens:
+===================================
+
+1.Developer pushes code
+2.CI tool (Jenkins/GitHub Actions) starts build
+3.Build command runs (e.g., mvn clean install)
+
+Notifications:
+=============
+Developer/team gets notified via:
+1. Email 📧
+2. Slack / Teams
+3. CI tool dashboard
+
+What developer should do?:
+==========================
+1. Check error logs
+2. Fix code issue
+3. Push code again
+ then ->👉 Pipeline runs again automatically
+ 
+CI/CD follows “Fail Fast” principle:
+====================================
+Detect errors early
+Save time & cost
+CI/CD ensures only tested & stable code goes to production
+
+👉 Q: Difference between Delivery & Deployment?
+==============================================
+
+Delivery → Manual approval
+Deployment → Fully automatic
+
+If you want, I can explain:
+👉 Jenkins pipeline with real code (very useful for interviews)
+👉 or CI/CD in microservices architecture 👍

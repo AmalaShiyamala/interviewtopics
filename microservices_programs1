@@ -1,0 +1,339 @@
+i am telling one scenari based question can you please anwer in microservices
+=============================================================================
+two services is there one is service A having one instance and service b having 5 instances so can you write a codes how 
+service A will be communicate to service B
+=========================================================================================================================
+
+
+Nice scenario question — this is a very common microservices interview question. Let’s walk through it simply. 🚀
+
+You have:
+
+Service A → 1 instance
+
+Service B → 5 instances
+
+Service A must call Service B. In microservices (using Spring Boot) we normally use client-side load balancing with Spring Cloud and a service registry like Eureka.
+
+So Service A calls Service B by service name, and the load balancer distributes the request among the 5 instances.
+
+1️⃣ Service B (Provider)
+Controller in Service B
+@RestController
+@RequestMapping("/serviceB")
+public class ServiceBController {
+
+    @GetMapping("/data")
+    public String getData() {
+        return "Response from Service B instance";
+    }
+}
+
+Each instance of Service B registers in Eureka with the same name:
+
+spring.application.name=SERVICE-B
+server.port=8081
+
+If there are 5 instances, they may run on:
+
+8081
+8082
+8083
+8084
+8085
+2️⃣ Service A (Consumer)
+
+Service A will call Service B using RestTemplate or WebClient.
+
+Load Balanced RestTemplate
+@Configuration
+public class AppConfig {
+
+    @Bean
+    @LoadBalanced
+    public RestTemplate restTemplate() {
+        return new RestTemplate();
+    }
+}
+
+@LoadBalanced lets Spring pick one instance among the 5 automatically.
+
+Service Class
+@Service
+public class ServiceAService {
+
+    @Autowired
+    private RestTemplate restTemplate;
+
+    public String callServiceB() {
+
+        String url = "http://SERVICE-B/serviceB/data";
+
+        return restTemplate.getForObject(url, String.class);
+    }
+}
+
+Here:
+
+SERVICE-B
+
+is the service name registered in Eureka, not the IP.
+
+The load balancer automatically chooses one instance.
+
+Example flow:
+
+Service A
+   |
+   v
+Load Balancer
+   |
+   |----> Service B (8081)
+   |----> Service B (8082)
+   |----> Service B (8083)
+   |----> Service B (8084)
+   |----> Service B (8085)
+3️⃣ Controller in Service A
+@RestController
+@RequestMapping("/serviceA")
+public class ServiceAController {
+
+    @Autowired
+    private ServiceAService service;
+
+    @GetMapping("/call")
+    public String callB() {
+        return service.callServiceB();
+    }
+}
+4️⃣ Dependencies
+<dependency>
+ <groupId>org.springframework.cloud</groupId>
+ <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+</dependency>
+5️⃣ Interview Answer (Short Version)
+
+If they ask quickly:
+
+Service A communicates with Service B using service discovery through Eureka. Service B registers multiple instances. Service A calls the service using its service name, and Spring Cloud LoadBalancer distributes the request across the instances.
+
+✅ If you want, I can also show 3 more real interview scenarios like:
+
+What happens if one Service B instance goes down?
+
+How to implement circuit breaker (Resilience4j)?
+
+How to use Feign Client instead of RestTemplate?
+
+These are very commonly asked after this question.
+
+
+
+==========================================================================================================
+
+
+can you give some microservice code for above  scenario and how to register the eureka server also please guide me
+
+Alright, let’s build the full simple setup step-by-step for your scenario:
+
+Architecture
+
+Eureka Server
+     |
+     |
+Service A (1 instance)  ----calls---->  Service B (5 instances)
+
+We’ll use Spring Boot and Spring Cloud Netflix Eureka.
+
+1️⃣ Step 1: Create Eureka Server
+Dependency (pom.xml)
+<dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-netflix-eureka-server</artifactId>
+</dependency>
+Main Class
+@SpringBootApplication
+@EnableEurekaServer
+public class EurekaServerApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(EurekaServerApplication.class, args);
+    }
+
+}
+application.properties
+server.port=8761
+
+spring.application.name=eureka-server
+
+eureka.client.register-with-eureka=false
+eureka.client.fetch-registry=false
+Run the server
+
+Open browser:
+
+http://localhost:8761
+
+You will see Eureka dashboard.
+
+2️⃣ Step 2: Create Service B (Provider)
+
+This service will run 5 instances.
+
+Dependency
+<dependency>
+ <groupId>org.springframework.cloud</groupId>
+ <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+</dependency>
+Main Class
+@SpringBootApplication
+@EnableDiscoveryClient
+public class ServiceBApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(ServiceBApplication.class, args);
+    }
+
+}
+Controller
+@RestController
+@RequestMapping("/serviceB")
+public class ServiceBController {
+
+    @GetMapping("/message")
+    public String message() {
+        return "Hello from Service B instance";
+    }
+
+}
+application.properties
+spring.application.name=SERVICE-B
+server.port=0
+
+eureka.client.service-url.defaultZone=http://localhost:8761/eureka
+
+server.port=0 means random port → so you can run multiple instances.
+
+Run the application 5 times.
+
+Eureka dashboard will show:
+
+SERVICE-B (5 instances)
+3️⃣ Step 3: Create Service A (Consumer)
+
+This service calls Service B.
+
+Dependency
+<dependency>
+ <groupId>org.springframework.cloud</groupId>
+ <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+</dependency>
+
+<dependency>
+ <groupId>org.springframework.cloud</groupId>
+ <artifactId>spring-cloud-starter-loadbalancer</artifactId>
+</dependency>
+Main Class
+@SpringBootApplication
+public class ServiceAApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(ServiceAApplication.class, args);
+    }
+
+}
+Load Balanced RestTemplate
+@Configuration
+public class AppConfig {
+
+    @Bean
+    @LoadBalanced
+    public RestTemplate restTemplate() {
+        return new RestTemplate();
+    }
+
+}
+Service Class
+@Service
+public class ServiceAService {
+
+    @Autowired
+    private RestTemplate restTemplate;
+
+    public String callServiceB() {
+
+        String url = "http://SERVICE-B/serviceB/message";
+
+        return restTemplate.getForObject(url, String.class);
+    }
+
+}
+Controller
+@RestController
+@RequestMapping("/serviceA")
+public class ServiceAController {
+
+    @Autowired
+    private ServiceAService service;
+
+    @GetMapping("/callB")
+    public String callB() {
+        return service.callServiceB();
+    }
+
+}
+application.properties
+spring.application.name=SERVICE-A
+server.port=8080
+
+eureka.client.service-url.defaultZone=http://localhost:8761/eureka
+4️⃣ Flow
+
+1️⃣ Start Eureka Server
+
+localhost:8761
+
+2️⃣ Start Service B multiple times (5 instances)
+
+3️⃣ Start Service A
+
+4️⃣ Call API
+
+http://localhost:8080/serviceA/callB
+
+Service A → calls SERVICE-B
+
+Load balancer will choose one of the 5 instances automatically.
+
+5️⃣ Visual Flow
+Service A
+   |
+   v
+Spring LoadBalancer
+   |
+   |----> Service B instance 1
+   |----> Service B instance 2
+   |----> Service B instance 3
+   |----> Service B instance 4
+   |----> Service B instance 5
+
+💡 Interview tip (important line):
+
+Service A uses service discovery through Eureka and calls Service B using the service name. Spring Cloud LoadBalancer distributes requests among multiple Service B instances.
+
+If you'd like, I can also show you a much better modern approach used in real companies:
+
+✔ Using Spring Cloud OpenFeign instead of RestTemplate (very common in interviews)
+✔ Adding Circuit Breaker with Resilience4j
+✔ Microservices project folder structure
+
+Those three together make a complete production microservices answer. 🚀
+
+
+
+
+
+
+
+
+

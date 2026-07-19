@@ -1,0 +1,125 @@
+1.How did you implement RESTful APIs using Java and Spring Boot in your project at Inspirisys Solutions Limited?
+
+During my tenure at Inspirisys Solutions Limited in Chennai, I extensively worked on developing RESTful API services primarily using Java 1.8 and Spring Boot. Specifically, for the Government Business Module involving Central & State Taxes for Axis Bank, I architected and exposed on-demand RESTful API services such as CBDT and GST modules.
+I employed Spring REST Controller to design stateless, scalable endpoints which facilitated seamless integrations with government tax portals. These APIs included GET requests like Luggage and POST requests for Reconciliation, ensuring secure and robust data exchange.
+The implementation followed industry best practices including proper HTTP status codes, exception handling, and versioning. I leveraged Spring Data JPA for database interactions ensuring smooth CRUD operations aligned with business logic. The APIs were integrated with Oracle databases using efficient SQL and PL/SQL queries, ensuring data integrity and compliance with regulatory mandates.
+Additionally, I collaborated with QA teams for thorough API testing using Postman and incorporated logging capabilities using Log4j to ensure performance monitoring and debugging. This experience strengthened my backend skills and made me confident to build scalable microservices-based architectures.
+
+What was your approach to designing the UI screens for transaction maintenance and reporting in your projects?
+AI answer for you
+shine
+There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which em there granThere are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which em there gran
+crown-icon
+Unlock all questions 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+AI answer for you
+shine
+There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which em there granThere are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which em there gran
+crown-icon
+Unlock all questions and more with Naukri Pro!
+Know more
+cross-icon
+Q.Can you elaborate on your hands-on experience with Hibernate/JPA in backend development?
+AI answer for you
+shine
+There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which em there granThere are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which em there gran
+crown-icon
+Unlock all questions and more with Naukri Pro!
+Know more
+cross-icon
+Q.What challenges did you face while integrating fund transfer workflows with banking core systems like Finacle?
+AI answer for you
+shine
+There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which em there granThere are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which em there gran
+crown-icon
+Unlock all questions and more with Naukri Pro!
+Know more
+cross-icon
+Q.What Agile-Scrum practices did you follow working on government tax modules at Inspirisys Solutions Limited?
+AI answer for you
+shine
+There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which em there granThere are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which em there gran
+crown-icon
+Unlock all questions and more with Naukri Pro!
+Know more
+cross-icon
+Q.How do you manage database performance optimization in Oracle while working on high-volume tax transaction modules?
+AI answer for you
+shine
+There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which em there granThere are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which em there gran
+crown-icon
+Unlock all questions and more with Naukri Pro!
+Know more
+cross-icon
+Q.Describe how you handled large CSV/XLS file uploads and report generation in your government tax projects.
+AI answer for you
+shine
+There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which em there granThere are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which em there gran
+crown-icon
+Unlock all questions and more with Naukri Pro!
+Know more
+cross-icon
+Q.What experience do you have with front-end development technologies like JSP, Servlets, and HTML in your projects?
+AI answer for you
+shine
+There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which em there granThere are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which em there gran
+crown-icon
+Unlock all questions and more with Naukri Pro!
+Know more
+cross-icon
+Q.How familiar are you with CI/CD pipelines, Git, and DevOps tools for deploying Java applications?
+AI answer for you
+shine
+There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which em there granThere are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which em there gran
+crown-icon
+Unlock all questions and more with Naukri Pro!
+Know more
+cross-icon
+Q.How did your background in civil engineering help you in software engineering roles at Inspirisys Solutions Limited?
+AI answer for you
+shine
+There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which em there granThere are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which em there gran
+crown-icon
+Unlock all questions and more with Naukri Pro!
+Know more
+cross-icon
+Q.How did you ensure data integrity and regulatory compliance in your tax transaction projects?
+AI answer for you
+shine
+There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which em there granThere are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which em there gran
+crown-icon
+Unlock all questions and more with Naukri Pro!
+Know more
+cross-icon
+Q.Can you describe your experience with microservices architecture in any project at Inspirisys Solutions Limited?
+AI answer for you
+shine
+There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which em there granThere are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which em there gran
+crown-icon
+Unlock all questions and more with Naukri Pro!
+Know more
+left-icon
+Job based questions
+right-icon
+Unlock all questions for this job
+Get complete question bank for all your applies
+Personalised AI answers from your resume
+Become a Pro

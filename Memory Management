@@ -1,0 +1,190 @@
+✅ What is Java Memory Management?
+----------------------------------
+Java memory management is the process of:
+Allocating and deallocating memory automatically using JVM and Garbage Collector.
+Unlike C/C++, Java does NOT require manual memory free().
+
+Managed by:
+-----------
+👉 JVM (Java Virtual Machine)
+
+🔥 Java Memory Structure
+------------------------
+When Java program runs, memory is divided into:
+
+Heap Memory
+Stack Memory
+Method Area
+PC Register
+Native Method Stack
+
+✅ 1️⃣ Heap Memory
+-----------------
+Stores objects
+Shared among threads
+Managed by Garbage Collector
+Created using new
+
+Example:
+---------
+Student s = new Student();
+Object stored in Heap.
+
+Heap has:
+---------
+Young Generation
+Old Generation
+
+✅ 2️⃣ Stack Memory
+-----------------
+Stores method calls
+Stores local variables
+Each thread has its own stack
+Fast access
+
+Example:
+--------
+int a = 10;
+
+Stored in stack.
+When method finishes → stack memory automatically removed.
+
+✅ 3️⃣ Method Area (Metaspace)
+---------------------------
+Stores:
+
+Class metadata
+
+Static variables
+
+Method information
+
+In Java 8+, Method Area is called Metaspace.
+
+✅ 4️⃣ PC Register
+-----------------
+Stores address of current executing instruction.
+
+Each thread has its own.
+
+✅ 5️⃣ Native Method Stack
+------------------------
+Used for native methods (C/C++ calls).
+
+🔥 How Garbage Collection Works
+-------------------------------
+Java automatically removes unused objects.
+
+Example:
+--------
+Student s = new Student();
+s = null;
+
+Now object becomes eligible for GC.
+Garbage Collector removes it from Heap.
+
+Common GC Types:
+----------------
+Serial GC
+Parallel GC
+G1 GC (default in modern JVM)
+
+
+Stack vs Heap Difference
+========================
+
+| Feature     | Stack           | Heap              |
+| ----------- | --------------- | ----------------- |
+| Stores      | Local variables | Objects           |
+| Speed       | Faster          | Slower            |
+| Thread Safe | Yes             | No                |
+| Managed by  | JVM             | Garbage Collector |
+
+Memory Leak in Java?
+---------------------
+Even though Java has GC, memory leak can happen when:
+Objects are referenced but not used
+Static collections keep growing
+Listeners not removed
+
+🎯 Interview Short Answer
+=========================
+Java memory management is handled by JVM, which divides memory into Stack, Heap, and Method Area. Objects are stored in Heap and automatically cleaned by Garbage Collector.
+
+
+✅ What is Garbage Collection (GC)?
+==================================
+Garbage Collection is a process in Java where:
+JVM automatically removes unused objects from memory (Heap).
+You don’t need to manually free memory like in C/C++.
+
+Managed by:
+-----------
+👉 JVM (Java Virtual Machine)
+
+🔥 Why Garbage Collection is Needed?
+------------------------------------
+When we create objects:
+-----------------------
+Student s = new Student();
+
+The object is stored in Heap memory.
+
+If objects are not removed after use:
+-------------------------------------
+❌ Memory will be full
+❌ Application may crash
+❌ OutOfMemoryError
+
+So GC automatically cleans unused objects.
+
+✅ When Does Object Become Eligible for GC?
+-------------------------------------------
+An object becomes eligible when:
+
+No reference points to it
+
+Example:
+
+Student s = new Student();
+s = null;   // Now eligible for GC
+
+Now object has no reference → GC can remove it.
+
+🔥 How Garbage Collection Works (Simple Flow)
+
+1️⃣ JVM checks Heap memory
+2️⃣ Finds objects with no references
+3️⃣ Removes them
+4️⃣ Frees memory
+
+This process runs automatically in background.
+
+✅ Types of Garbage Collector
+-----------------------------
+Common GC types:
+
+Serial GC
+Parallel GC
+
+G1 GC (Default in modern Java)
+
+🔥 Important Concept: Generational GC
+
+Heap is divided into:
+
+Young Generation → New objects
+
+Old Generation → Long-living objects
+
+Most objects die young → So JVM mainly cleans Young Generation.
+
+This makes GC faster 🚀
+
+❓ Can We Force GC?
+------------------
+You can request:
+
+System.gc();
+
+But JVM decides whether to run GC or not.

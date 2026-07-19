@@ -1,0 +1,101 @@
+ApplicationContext:
+===================
+In Spring Framework, ApplicationContext is the central interface for accessing the Spring IoC (Inversion of Control) container.
+
+It is responsible for:
+----------------------
+Creating and managing beans
+Performing dependency injection
+Loading configuration metadata (XML, Java Config, annotations)
+Managing bean lifecycle
+Publishing application events
+Providing access to environment properties and resources
+
+ApplicationContext context =new AnnotationConfigApplicationContext(AppConfig.class);
+
+MyService service = context.getBean(MyService.class);
+service.doWork();
+
+Here:
+--
+Spring creates an ApplicationContext.
+It scans or loads bean definitions from AppConfig.
+It instantiates and wires beans.
+You retrieve a bean using getBean().
+Common Implementations
+AnnotationConfigApplicationContext – Java-based configuration
+ClassPathXmlApplicationContext – XML configuration
+WebApplicationContext – Web applications
+ConfigurableApplicationContext – Adds lifecycle and configuration capabilities
+
+
+In Spring Boot
+--------------
+You rarely create it manually. Spring Boot creates the ApplicationContext automatically when the application starts:
+
+@SpringBootApplication
+public class DemoApplication {
+    public static void main(String[] args) {
+        ApplicationContext context =
+                SpringApplication.run(DemoApplication.class, args);
+    }
+}
+
+The returned context is the running Spring container containing all managed beans.
+
+
+ApplicationContextInitializer in Spring
+=======================================
+ApplicationContextInitializer is a Spring interface that allows you to customize or initialize the ApplicationContext before it is refreshed.
+
+It is executed before Spring creates beans, making it useful for modifying the environment, adding property sources, or registering beans programmatically.
+
+Real-Time Use Cases:
+====================
+1. Adding Custom Properties:
+---------------------------
+@Override
+public void initialize(ConfigurableApplicationContext context) {
+    Map<String, Object> props = new HashMap<>();
+    props.put("app.name", "BankingApp");
+
+    context.getEnvironment()
+           .getPropertySources()
+           .addFirst(new MapPropertySource("customProps", props));
+}
+
+2. Setting Active Profiles:
+---------------------------
+@Override
+public void initialize(ConfigurableApplicationContext context) {
+    context.getEnvironment().setActiveProfiles("dev");
+}
+
+3. Registering Beans Programmatically
+--------------------------------------
+
+@Override
+public void initialize(ConfigurableApplicationContext context) {
+    context.getBeanFactory()
+           .registerSingleton("myBean", new MyService());
+}
+
+Lifecycle Position:
+-------------------
+
+Application Starts
+       ↓
+ApplicationContextInitializer
+       ↓
+Context Refresh
+       ↓
+Bean Creation
+       ↓
+@PostConstruct
+       ↓
+Application Ready
+
+
+Interview Answer (Short)
+------------------------
+ApplicationContextInitializer is a Spring interface used to customize the ApplicationContext before it is refreshed and before beans are created. It is commonly used to add property sources, activate profiles, or perform early initialization tasks during application startup.

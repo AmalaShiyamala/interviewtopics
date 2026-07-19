@@ -1,0 +1,233 @@
+servlet:
+========
+A servlet goes through three main lifecycle methods managed by the Servlet Container (such as Apache Tomcat).
+
+Client Request
+      │
+      ▼
+Servlet Container (Tomcat)
+      │
+      ▼
+1. Loading & Instantiation
+      │
+      ▼
+2. init()        (Called only once)
+      │
+      ▼
+3. service()     (Called for every request)
+      │
+      ▼
+4. destroy()     (Called only once before servlet is removed)
+
+
+Step 1: Loading and Instantiation:
+==================================
+
+When the web application starts (or on the first request), the servlet container:
+
+Loads the servlet class.
+Creates one servlet object.
+public class MyServlet extends HttpServlet {
+}
+
+Internally:
+
+MyServlet servlet = new MyServlet();
+
+Important:
+
+Only one servlet instance is created (by default).
+Multiple requests use this same instance.
+
+Step 2: init()
+==============
+After creating the object, the container calls:
+
+public void init() throws ServletException {
+    System.out.println("Servlet Initialized");
+}
+Characteristics:
+===============
+
+Called only once.
+Used for initialization.
+Executed when the servlet is loaded.
+
+Typical tasks:
+==============
+Create database connections
+Read configuration files
+Load properties
+Initialize caches
+
+example:
+
+public void init() {
+    connection = DriverManager.getConnection(...);
+}
+
+Step 3: service():
+=================
+Every client request calls:
+
+protected void service(HttpServletRequest req,
+                       HttpServletResponse res)
+
+This method decides which HTTP method to invoke:
+
+GET  → doGet()
+
+POST → doPost()
+
+PUT  → doPut()
+
+DELETE → doDelete()
+
+Example:
+
+protected void doGet(HttpServletRequest req,
+                     HttpServletResponse res) {
+
+    res.getWriter().println("Hello");
+}
+
+Characteristics:
+================
+Called for every request.
+Multiple users can execute it concurrently.
+The container creates a new thread for each request while reusing the same servlet instance.
+
+Example:
+
+Servlet Object (Single Instance)
+
+        │
+────────┼──────────────
+        │
+Thread-1  User A
+
+Thread-2  User B
+
+Thread-3  User C
+
+
+Step 4: destroy()
+=================
+When:
+
+The server stops.
+The application is undeployed.
+The servlet is removed.
+
+The container calls:
+
+public void destroy() {
+    System.out.println("Servlet Destroyed");
+}
+
+Characteristics:
+================
+Called only once.
+Used for cleanup.
+
+Typical tasks:
+==============
+Close database connections
+Close file streams
+Release resources
+
+public void destroy() {
+    connection.close();
+}
+
+
+Real-Time Example
+
+Imagine a restaurant.
+=====================
+init()
+------
+The restaurant opens.
+
+Chef arrives.
+Ingredients are prepared.
+Kitchen is ready.
+
+Runs once.
+
+service()
+---------
+Customers place orders.
+
+Customer 1 → Dosa
+Customer 2 → Idli
+Customer 3 → Pongal
+
+Each order is handled separately, but by the same restaurant.
+
+Runs for every request.
+
+destroy()
+---------
+Restaurant closes.
+
+Clean the kitchen.
+Switch off lights.
+Lock the door.
+
+Runs once.
+
+Interview Questions:
+====================
+Q1. Which method is called first?
+----------------------------------
+Answer:
+Constructor
+↓
+
+init()
+
+↓
+
+service()
+
+↓
+
+destroy()
+
+Q2. How many times is init() called?
+------------------------------------
+Only once during the servlet's lifecycle.
+
+
+Q4. How many servlet objects are created?
+-----------------------------------------
+Generally, one servlet object is created, and multiple threads handle concurrent requests.
+
+Q5. Is a servlet thread-safe?
+=============================
+By default, no. Since one servlet instance serves multiple requests concurrently, avoid using mutable instance variables to store request-specific data. Instead, use local variables inside doGet(), doPost(), etc.
+
+Unsafe:
+-------
+public class MyServlet extends HttpServlet {
+
+    private int count = 0;
+
+    protected void doGet(HttpServletRequest req,
+                         HttpServletResponse res) {
+        count++;   // Race condition possible
+    }
+}
+
+Safe:
+-----
+protected void doGet(HttpServletRequest req,
+                     HttpServletResponse res) {
+
+    int count = 0; // Local variable
+    count++;
+}
+Interview Answer (1 Minute)
+
+"The servlet lifecycle is managed by the servlet container. First, the container loads the servlet class and creates a single servlet instance. It then calls init() once to perform initialization tasks such as creating database connections or loading configuration. For every client request, the container invokes service(), which dispatches the request to methods like doGet() or doPost(). Finally, when the application is stopped or the servlet is removed, the container calls destroy() once to release resources such as database connections and file handles. Since a single servlet instance handles multiple requests concurrently using separate threads, servlets should avoid using mutable shared instance variables without proper synchronization.`

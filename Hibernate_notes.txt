@@ -1,0 +1,185 @@
+What is Hibernate?
+==================
+Hibernate ORM is a framework that maps Java objects to database tables (ORM – Object Relational Mapping).
+
+👉 It removes the need to write SQL manually.
+
+Hibernate Architecture (Overview):
+==================================
+Java Application
+       ↓
+Hibernate API
+       ↓
+Core Interfaces (Session, Transaction, etc.)
+       ↓
+Configuration + Mapping
+       ↓
+Hibernate Engine
+       ↓
+JDBC
+       ↓
+Database
+Main Components of Hibernate Architecture
+
+1️.Configuration:
+================
+👉 Used to configure Hibernate settings
+
+Database URL
+
+Username / Password
+
+Dialect
+
+📌 Example:
+
+hibernate.cfg.xml
+
+2️.SessionFactory
+================
+Heavy-weight object (created once)
+
+Created from Configuration
+
+Thread-safe
+
+Used to create Session
+
+📌 Think:
+
+Factory that produces sessions
+
+3️.Session
+=========
+👉 Most important interface
+
+Represents a connection to DB
+
+Used for:
+
+save()
+
+update()
+
+delete()
+
+get()
+
+📌 Example:
+
+Session session = sessionFactory.openSession();
+
+4️.Transaction:
+=============
+
+👉 Used to maintain data consistency
+
+Transaction tx = session.beginTransaction();
+tx.commit();
+
+5️.Query / Criteria:
+==================
+👉 Used to fetch data
+
+HQL (Hibernate Query Language)
+
+Criteria API
+
+6️.Mapping (ORM Layer):
+=====================
+👉 Maps:
+
+Java class → Table
+
+Variables → Columns
+
+📌 Example:
+
+@Entity
+@Table(name="employee")
+
+7️.Hibernate Engine:
+===================
+👉 Core processing unit
+
+Converts objects → SQL
+
+Executes SQL via JDBC
+
+8️.JDBC
+
+👉 Hibernate internally uses:
+JDBC
+
+9️.Database
+
+👉 Final storage layer (Oracle, MySQL, etc.)
+
+🔄 Flow of Hibernate
+Example: Save Operation
+Java Object
+   ↓
+Session.save()
+   ↓
+Hibernate converts to SQL
+   ↓
+JDBC executes query
+   ↓
+Data stored in DB
+🧱 Cache in Hibernate (Very Important)
+🔹 Level 1 Cache (Session Cache)
+
+Default
+
+Per session
+
+Cannot disable
+
+🔹 Level 2 Cache
+
+Shared across sessions
+
+Optional
+
+🎯 Simple Diagram (Interview Style)
+Application
+   ↓
+SessionFactory
+   ↓
+Session
+   ↓
+Transaction
+   ↓
+Hibernate Engine
+   ↓
+JDBC
+   ↓
+Database
+💡 Key Features
+
+✔ ORM mapping
+✔ Database independence
+✔ Automatic SQL generation
+✔ Caching support
+✔ Transaction management
+
+🧠 Interview Answer (Perfect)
+
+Hibernate architecture consists of Configuration, SessionFactory, Session, Transaction, and Query components. The application interacts with Hibernate APIs, which internally use JDBC to communicate with the database. Hibernate converts Java objects into SQL queries and manages data persistence efficiently.
+
+⚡ Real-time Understanding (Simple)
+
+👉 Without Hibernate:
+
+Write SQL manually ❌
+
+👉 With Hibernate:
+
+session.save(object) ✅
+🚀 If you want next
+
+I can explain:
+✅ Hibernate life cycle
+✅ Difference between Hibernate & JPA
+✅ First-level vs Second-level cache (deep)
+✅ Real Spring Boot + Hibernate example

@@ -1,0 +1,162 @@
+What is a Deadlock?
+
+A deadlock occurs when two or more threads are waiting for each other to release locks, and none of them can proceed.
+
+Example of Deadlock
+class Test {
+
+    private static final Object lock1 = new Object();
+    private static final Object lock2 = new Object();
+
+    public static void main(String[] args) {
+
+        Thread t1 = new Thread(() -> {
+            synchronized (lock1) {
+                System.out.println("Thread1 acquired lock1");
+
+                synchronized (lock2) {
+                    System.out.println("Thread1 acquired lock2");
+                }
+            }
+        });
+
+        Thread t2 = new Thread(() -> {
+            synchronized (lock2) {
+                System.out.println("Thread2 acquired lock2");
+
+                synchronized (lock1) {
+                    System.out.println("Thread2 acquired lock1");
+                }
+            }
+        });
+
+        t1.start();
+        t2.start();
+    }
+}
+
+Problem:
+
+Thread1 holds lock1 and waits for lock2.
+Thread2 holds lock2 and waits for lock1.
+Both wait forever → Deadlock.
+How to Solve Deadlock?
+1. Lock Ordering (Most Common Solution)
+
+Always acquire locks in the same order.
+
+Thread t1 = new Thread(() -> {
+    synchronized (lock1) {
+        synchronized (lock2) {
+            // work
+        }
+    }
+});
+
+Thread t2 = new Thread(() -> {
+    synchronized (lock1) {
+        synchronized (lock2) {
+            // work
+        }
+    }
+});
+
+Now both threads acquire lock1 first, so deadlock cannot occur.
+
+2. Use ReentrantLock with tryLock()
+import java.util.concurrent.locks.ReentrantLock;
+
+ReentrantLock lock1 = new ReentrantLock();
+ReentrantLock lock2 = new ReentrantLock();
+
+if (lock1.tryLock()) {
+    try {
+        if (lock2.tryLock()) {
+            try {
+                // critical section
+            } finally {
+                lock2.unlock();
+            }
+        }
+    } finally {
+        lock1.unlock();
+    }
+}
+
+If a lock isn't available, the thread can back off instead of waiting forever.
+
+3. Use Timeout
+if (lock1.tryLock(5, TimeUnit.SECONDS)) {
+    try {
+        // work
+    } finally {
+        lock1.unlock();
+    }
+}
+
+The thread stops waiting after the timeout.
+
+4. Reduce Nested Locks
+
+Avoid code like:
+
+synchronized(lock1) {
+    synchronized(lock2) {
+        synchronized(lock3) {
+            // work
+        }
+    }
+}
+
+The more nested locks, the higher the deadlock risk.
+
+5. Minimize Lock Scope
+synchronized(lock) {
+    // only critical code
+}
+
+Don't keep locks longer than necessary.
+
+How to Detect a Deadlock?
+Using jstack
+jstack <pid>
+
+You may see:
+
+Found one Java-level deadlock:
+Using JVisualVM or JConsole
+
+They can display deadlocked threads graphically.
+
+Database Deadlocks (Interview Favorite)
+
+Example:
+
+Transaction A
+
+UPDATE employee SET salary=1000 WHERE id=1;
+UPDATE employee SET salary=2000 WHERE id=2;
+
+Transaction B
+
+UPDATE employee SET salary=3000 WHERE id=2;
+UPDATE employee SET salary=4000 WHERE id=1;
+
+Each transaction waits on a row locked by the other → deadlock.
+
+Solution:
+
+Access rows in a consistent order.
+Keep transactions short.
+Retry failed transactions.
+
+Interview Answer (5+ Years)
+
+A deadlock occurs when two or more threads hold resources and wait indefinitely for each other to release them. I prevent deadlocks by acquiring locks in a consistent order, minimizing nested synchronization, using ReentrantLock with tryLock() and timeouts, and reducing the scope of critical sections. In production, I use tools like jstack, JConsole, or JVisualVM to detect deadlocked threads. In database transactions, I avoid deadlocks by accessing records in a consistent order and keeping transactions short.
+
+ 
+
+
+
+
+

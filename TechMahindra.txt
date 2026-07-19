@@ -1,0 +1,406 @@
+1. Self Introduction & Project Questions
+
+Start with:
+
+"Explain your project architecture."
+
+Be ready with:
+
+Project domain
+Tech stack
+Microservices involved
+Database
+Deployment process
+Your daily responsibilities
+Challenges you solved
+
+Follow-up questions:
+
+Explain your current project end-to-end.
+Draw your microservice architecture.
+How many microservices are in your project?
+Which service calls which service?
+How do services communicate?
+How do you handle failures between services?
+Explain one production issue you solved.
+How many APIs did you create?
+
+
+2. Java Core Questions
+Difference between HashMap and ConcurrentHashMap
+HashMap internal working
+Why equals() and hashCode() are important
+Difference between ArrayList and LinkedList
+Difference between fail-fast and fail-safe
+What happens if two objects have same hashcode?
+===============================================
+In Java, two objects can have the same hashCode(), and that is completely valid. This situation is called a hash collision.
+
+What happens?
+=============
+When two objects have the same hash code:
+
+Java first places them in the same bucket in hash-based collections like HashMap.
+Then Java uses equals() to determine whether they are actually the same object/key or different objects.
+Example
+import java.util.HashMap;
+
+class Employee {
+    int id;
+    String name;
+
+    Employee(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    @Override
+    public int hashCode() {
+        return 100; // Same hashcode for all objects
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        Employee e = (Employee) obj;
+        return this.id == e.id;
+    }
+}
+
+public class Test {
+    public static void main(String[] args) {
+        HashMap<Employee, String> map = new HashMap<>();
+
+        map.put(new Employee(1,"John"), "Dev");
+        map.put(new Employee(2,"Mike"), "Tester");
+
+        System.out.println(map.size());
+    }
+}
+
+Output:
+
+2.Both objects go into the same bucket because hashCode() returns 100, but equals() says they are different (id differs), so both are stored.
+
+Internal flow in HashMap:
+=========================
+put(key,value)
+      ↓
+Calculate hashCode()
+      ↓
+Find bucket index
+      ↓
+Same bucket?
+      ↓
+Call equals()
+      ↓
+equal → replace value
+not equal → store as new entry
+
+Interview answer:
+=================
+If two objects have the same hashCode, they are stored in the same bucket. Java then uses equals() to distinguish them. Same hashCode does not mean objects are equal.
+
+Difference between Comparable and Comparator
+What is immutable class?
+How to create immutable class?
+===============================
+Rules to create an immutable class:
+-----------------------------------
+Declare the class as final → prevents inheritance
+Make all fields private and final
+Initialize fields only through a constructor
+Do not provide setters
+Return copies of mutable objects (defensive copy) instead of original references
+
+Example
+-------
+import java.util.Date;
+
+final class Employee {
+
+    private final int id;
+    private final String name;
+    private final Date joiningDate;
+
+    public Employee(int id, String name, Date joiningDate) {
+        this.id = id;
+        this.name = name;
+
+        // Defensive copy
+        this.joiningDate = new Date(joiningDate.getTime());
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public Date getJoiningDate() {
+        // Return copy, not original object
+        return new Date(joiningDate.getTime());
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Date d = new Date();
+
+        Employee e = new Employee(1, "John", d);
+
+        System.out.println(e.getName());
+
+        // Try changing original date
+        d.setTime(0);
+
+        System.out.println(e.getJoiningDate());
+    }
+}
+Why defensive copy?
+---------------------
+Date is mutable. If you return the original object:
+
+return joiningDate;
+
+someone could modify it:
+
+employee.getJoiningDate().setTime(0);
+
+That breaks immutability.
+
+Common immutable classes in Java:
+---------------------------------
+String
+Integer
+LocalDate
+BigDecimal
+
+Interview one-line answer:
+===========================
+Make class final, fields private final, initialize via constructor, avoid setters, and use defensive copies for mutable objects.
+
+Difference between String, StringBuilder, StringBuffer?
+Difference between heap and stack?
+What are marker interfaces?:
+=============================
+A Marker Interface in Java is an empty interface (an interface with no methods or fields) used to provide metadata or special behavior to the JVM or framework.
+
+It simply marks a class with some property.
+
+Syntax
+interface MyMarker {
+    // No methods
+}
+
+class Employee implements MyMarker {
+}
+
+Here Employee is marked with MyMarker.
+
+Built-in Marker Interfaces in Java
+Serializable → Marks an object can be serialized
+Cloneable → Indicates object supports cloning
+Remote → Used in RMI
+
+Example:
+
+import java.io.Serializable;
+
+class Student implements Serializable {
+    int id;
+    String name;
+}
+
+Serializable has no methods, but the JVM recognizes it and allows serialization.
+
+Why use Marker Interfaces?
+============================
+Provide metadata to JVM/framework
+Enable special processing or behavior
+Used for type checking
+
+Example:
+
+if(obj instanceof Serializable){
+    // perform serialization
+}
+| Marker Interface        | Annotation                         |
+| ----------------------- | ---------------------------------- |
+| Uses `implements`       | Uses `@` syntax                    |
+| Supports type checking  | No inheritance-based type checking |
+| Example: `Serializable` | Example: `@Override`               |
+
+
+Modern Java often prefers annotations, but marker interfaces are still seen in existing APIs.
+
+Interview one-line answer:
+==========================
+A marker interface is an empty interface used to mark a class and provide special information or behavior to JVM/frameworks (e.g., Serializable, Cloneable).
+
+Explain serialization and transient?
+====================================
+
+Serialization in Java
+----------------------
+Serialization is the process of converting an object into a byte stream so it can be:
+
+Saved to a file
+Sent over a network
+Stored in a database/cache
+Transferred between JVMs
+
+To make a class serializable, it should implement the Serializable marker interface.
+
+Example:
+---------
+
+import java.io.*;
+
+class Employee implements Serializable {
+    int id;
+    String name;
+
+    Employee(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+}
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+
+        Employee e = new Employee(1, "John");
+
+        // Serialization
+        FileOutputStream fos = new FileOutputStream("emp.txt");
+        ObjectOutputStream oos = new ObjectOutputStream(fos);
+
+        oos.writeObject(e);
+
+        System.out.println("Object Serialized");
+    }
+}
+
+Deserialization:
+-----------------
+
+Converting the byte stream back into an object.
+
+FileInputStream fis = new FileInputStream("emp.txt");
+ObjectInputStream ois = new ObjectInputStream(fis);
+
+Employee e = (Employee) ois.readObject();
+
+
+
+transient keyword:
+=================
+The transient keyword is used to skip a field during serialization.
+
+If a variable is marked transient, its value is not saved in the byte stream.
+
+import java.io.*;
+
+class Employee implements Serializable {
+
+    int id;
+    String name;
+
+    transient String password;
+
+    Employee(int id, String name, String password) {
+        this.id = id;
+        this.name = name;
+        this.password = password;
+    }
+}
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+
+        Employee e = new Employee(1, "John", "secret123");
+
+        ObjectOutputStream out =
+                new ObjectOutputStream(new FileOutputStream("emp.ser"));
+
+        out.writeObject(e);
+
+        ObjectInputStream in =
+                new ObjectInputStream(new FileInputStream("emp.ser"));
+
+        Employee obj = (Employee) in.readObject();
+
+        System.out.println(obj.name);
+        System.out.println(obj.password);
+    }
+}
+Output:
+------
+John
+null
+
+password becomes null because it was marked transient.
+
+Why use transient?
+------------------
+Used for:
+--------
+Passwords
+Security tokens
+Temporary data
+Derived/calculated fields
+Interview one-line answer:
+
+Serialization converts an object into a byte stream; transient prevents specific fields from being serialized.
+
+
+Difference between abstract class and interface
+Functional interface examples
+What is Optional?
+
+
+3. Java 8 / Stream API:
+=======================
+Difference between map() and flatMap()
+Difference between peek() and map()
+What is lazy evaluation?
+========================
+Interview one-line answer:
+--------------------------
+Lazy evaluation delays execution until the result is needed; Java Streams execute intermediate operations only when a terminal operation is invoked.
+
+Intermediate vs terminal operations?
+
+Find duplicate elements:
+========================
+List<Integer> list=Arrays.asList(1,2,3,1,4,2);
+
+Set<Integer> set=new HashSet<>();
+
+list.stream()
+.filter(n->!set.add(n))
+.forEach(System.out::println);
+
+Find first non-repeated character:
+==================================
+
+String s="programming";
+Character c=s.chars()
+.mapToObj(ch->(char)ch)
+.collect(Collectors.groupingBy(
+Function.identity(),
+LinkedHashMap::new,
+Collectors.counting()
+))
+.entrySet()
+.stream()
+.filter(e->e.getValue()==1)
+.map(Map.Entry::getKey)
+.findFirst()
+.get();
+
+Sort employees by salary
+Group employees by department
+Count occurrence of words

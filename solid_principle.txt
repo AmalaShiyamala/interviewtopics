@@ -1,0 +1,271 @@
+SOLID principles:
+=================
+SOLID principles are 5 important design principles in Java (and OOP) that help you write clean, maintainable, scalable, and loosely coupled code.
+
+Think of SOLID as 👉 rules for writing better class design
+
+🔷 S.O.L.I.D Principles:
+========================
+1️.S — Single Responsibility Principle (SRP):
+--------------------------------------------
+
+👉 One class = One responsibility
+
+❌ Bad:
+class Employee {
+    void calculateSalary() {}
+    void saveToDatabase() {}
+    void generateReport() {}
+}
+
+🔴 Problem: One class doing multiple things
+
+✅ Good:
+class Employee {
+    void calculateSalary() {}
+}
+
+class EmployeeRepository {
+    void save() {}
+}
+
+class EmployeeReport {
+    void generate() {}
+}
+
+✔ Each class has only one job
+
+2️. O — Open/Closed Principle (OCP):
+===================================
+👉 Open for extension, Closed for modification
+
+👉 You should add new functionality without changing existing code
+
+❌ Bad:
+class PaymentService {
+    void pay(String type) {
+        if(type.equals("UPI")) {}
+        else if(type.equals("CARD")) {}
+    }
+}
+✅ Good:
+interface Payment {
+    void pay();
+}
+
+class UpiPayment implements Payment {
+    public void pay() {}
+}
+
+class CardPayment implements Payment {
+    public void pay() {}
+}
+
+✔ Add new payment → just create new class
+✔ No change in existing code
+
+3️.L — Liskov Substitution Principle (LSP):
+==========================================
+
+👉 Child class should replace parent class without breaking code
+
+❌ Bad:
+class Bird {
+    void fly() {}
+}
+
+class Ostrich extends Bird {
+    void fly() {
+        throw new UnsupportedOperationException();
+    }
+}
+
+🔴 Problem: Ostrich can't fly
+
+✅ Good:
+class Bird {}
+
+class FlyingBird extends Bird {
+    void fly() {}
+}
+
+class Ostrich extends Bird {}
+class Sparrow extends FlyingBird {}
+
+✔ Proper hierarchy
+
+4️.I — Interface Segregation Principle (ISP):
+============================================
+
+👉 Don't force a class to implement methods it doesn't need
+
+❌ Bad:
+interface Worker {
+    void work();
+    void eat();
+}
+
+class Robot implements Worker {
+    public void work() {}
+    public void eat() {} // ❌ not needed
+}
+✅ Good:
+interface Workable {
+    void work();
+}
+
+interface Eatable {
+    void eat();
+}
+
+✔ Classes implement only what they need
+
+5️.D — Dependency Inversion Principle (DIP):
+===========================================
+
+👉 Depend on abstraction, not concrete class
+
+❌ Bad:
+class MySQLDatabase {}
+
+class UserService {
+    MySQLDatabase db = new MySQLDatabase();
+}
+
+🔴 Tight coupling
+
+✅ Good:
+interface Database {}
+
+class MySQLDatabase implements Database {}
+
+class UserService {
+    Database db;
+
+    UserService(Database db) {
+        this.db = db;
+    }
+}
+
+✔ Loose coupling
+✔ Easy to switch DB
+
+🔥 Real-Time Example (Spring Boot)
+
+In Spring:
+
+@Autowired
+private UserRepository repo;
+
+✔ Using interface (abstraction)
+✔ Spring injects implementation → DIP
+
+🎯 Simple Memory Trick:
+======================
+| Letter | Meaning               | Shortcut                |
+| ------ | --------------------- | ----------------------- |
+| S      | Single Responsibility | One class → One job     |
+| O      | Open/Closed           | Extend, don’t modify    |
+| L      | Liskov                | Child = Parent behavior |
+| I      | Interface Segregation | Small interfaces        |
+| D      | Dependency Inversion  | Use interfaces          |
+
+🚀 Interview Tip
+================
+If interviewer asks:
+
+👉 “Why SOLID?”
+===============
+Answer:
+-------
+Reduces coupling
+Improves maintainability
+Makes code testable
+Easy to extend
+
+If you want, I can give:
+👉 Real-time Spring Boot project example using all SOLID principles
+👉 OR
+👉 Tricky interview questions based on SOLID (very important)
+
+
+
+Big Picture (Most Important)
+Client Request
+   ↓
+Filter (Servlet level – outside Spring)
+   ↓
+DispatcherServlet
+   ↓
+Interceptor (Spring MVC level)
+   ↓
+Controller
+   ↓
+AOP (around service/business methods)
+   ↓
+Business Logic (Service/DAO)
+   ↓
+Response back (reverse order)
+🔹 1. Filter
+
+👉 Where? Before Spring (Servlet layer)
+👉 Works on: HTTP request/response
+
+✔ Use for:
+Authentication (Spring Security)
+CORS
+Logging (basic)
+Encoding
+✔ Key Point:
+No idea about which controller/method
+Works on raw request
+🔹 2. Interceptor
+
+👉 Where? Inside Spring MVC (before controller)
+👉 Works on: Controller level
+
+✔ Use for:
+Logging (controller level)
+Authorization checks
+Validation
+Tracking API calls
+✔ Special:
+Knows which controller & handler
+Can stop request before controller
+🔹 3. AOP (Aspect-Oriented Programming)
+
+👉 Where? Inside application (method level)
+👉 Works on: Business logic (service methods)
+
+✔ Use for:
+Logging method execution
+Transactions (@Transactional)
+Security (@PreAuthorize)
+Performance monitoring
+🔹 AOP Example
+@Aspect
+@Component
+public class LoggingAspect {
+
+    @Before("execution(* com.example.service.*.*(..))")
+    public void logBefore() {
+        System.out.println("Method is about to execute");
+    }
+}
+🔹 Key Differences Table
+Feature	Filter	Interceptor	AOP
+Level	Servlet	Spring MVC	Application
+Works On	HTTP request/response	Controller	Methods
+Knows Controller?	❌ No	✅ Yes	✅ Yes
+Knows Method?	❌ No	❌ Limited	✅ Yes
+Use Case	Security, CORS	Logging, validation	Transactions, logging
+Runs	Before DispatcherServlet	Before Controller	Around Method
+🔹 Execution Order (Interview Gold)
+
+👉 Request Flow:
+================
+Filter → Interceptor → Controller → AOP → Service
+
+👉 Response Flow:
+=================
+Service → AOP → Controller → Interceptor → Filter

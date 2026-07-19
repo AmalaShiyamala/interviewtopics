@@ -1,0 +1,295 @@
+Propagation:
+============
+Propagation is a concept in Spring Transaction Management that defines how a transaction behaves when one method calls another method.
+
+In simple terms 👉:
+===================
+It controls whether to use the existing transaction or create a new one.
+
+🔑 Why Propagation is needed?
+-----------------------------
+In real applications, one method may call another method (service-to-service calls).
+
+Propagation decides:
+--------------------
+Should both methods run in the same transaction?
+Or should they run in separate transactions?
+
+🧠 Types of Propagation in Spring:
+==================================
+1️. REQUIRED (Default):
+---------------------
+👉 Uses existing transaction, or creates a new one if none exists.
+
+Example:
+--------
+
+Java
+@Transactional
+public void methodA() {
+    methodB();
+}
+
+@Transactional
+public void methodB() {
+    // runs in SAME transaction as methodA
+}
+✔ Most commonly used
+✔ If one fails → whole transaction rolls back
+
+2️. REQUIRES_NEW:
+===============
+👉 Always creates a new transaction, suspends the current one.
+Java
+@Transactional
+public void methodA() {
+    methodB();
+}
+
+@Transactional(propagation = Propagation.REQUIRES_NEW)
+public void methodB() {
+    // runs in NEW transaction
+}
+✔ methodB is independent
+✔ If methodB fails → methodA still continues
+
+3️.SUPPORTS:
+-----------
+👉 Uses existing transaction if available, otherwise runs without transaction
+✔ Flexible mode
+✔ No transaction if none exists
+
+4️. NOT_SUPPORTED:
+-----------------
+👉 Always runs without transaction
+✔ Suspends existing transaction
+
+5️.MANDATORY:
+------------
+👉 Must have an existing transaction, otherwise throws exception
+Java
+@Transactional(propagation = Propagation.MANDATORY)
+✔ Used when transaction is compulsory
+
+6️.NEVER:
+---------
+👉 Should NOT run inside a transaction
+❌ Throws exception if transaction exists
+
+7️.NESTED:
+---------
+👉 Runs inside a nested transaction (uses savepoints)
+✔ Partial rollback possible
+✔ Only works with certain databases
+
+🔥 Real-Time Example:
+---------------------
+Banking System 💰
+-----------------
+Java
+@Transactional
+public void transferMoney() {
+    debitAccount();   // REQUIRED
+    creditAccount();  // REQUIRED
+}
+✔ Both succeed → commit
+❌ If one fails → rollback everything
+
+With REQUIRES_NEW:
+------------------
+Java
+@Transactional
+public void transferMoney() {
+    debitAccount();
+    logTransaction(); // REQUIRES_NEW
+}
+✔ Even if main transaction fails, logging is saved
+
+🧾 Summary Table
+| Propagation   | Behavior                   |
+| ------------- | -------------------------- |
+| REQUIRED      | Join or create transaction |
+| REQUIRES_NEW  | Always new transaction     |
+| SUPPORTS      | Optional transaction       |
+| NOT_SUPPORTED | No transaction             |
+| MANDATORY     | Must have transaction      |
+| NEVER         | Must NOT have transaction  |
+| NESTED        | Sub-transaction            |
+
+If you want, I can give interview questions + real scenarios on propagation (very useful for Java developer interviews).
+
+
+
+Scenario-Based Questions on Propagation:
+========================================
+✅ Scenario 1: REQUIRED (Most Important):
+-------------------------------------------
+Question:
+
+You have two methods:
+
+placeOrder()
+saveOrderDetails()
+
+Both are @Transactional(REQUIRED)
+--------------------------------
+👉 What happens if saveOrderDetails() fails?
+
+Answer:
+Both methods run in the same transaction
+If saveOrderDetails() fails ❌
+→ Entire transaction is rolled back
+
+✔ No partial data saved
+
+✅ Scenario 2: REQUIRES_NEW
+----------------------------
+Question:
+
+Inside placeOrder() (REQUIRED), you call logOrder() (REQUIRES_NEW)
+
+👉 What happens if placeOrder() fails?
+
+Answer:
+logOrder() runs in a separate transaction
+Even if placeOrder() fails ❌
+→ logOrder() is committed ✅
+
+💡 Used for:
+
+Logging
+Audit
+Notifications
+✅ Scenario 3: REQUIRED vs REQUIRES_NEW (Tricky)
+Question:
+@Transactional
+public void methodA() {
+    methodB(); // REQUIRED
+    methodC(); // REQUIRES_NEW
+}
+
+👉 If methodB() fails, what happens to methodC()?
+
+Answer:
+methodB() failure → marks main transaction for rollback
+methodC() runs in new transaction
+
+✔ methodC() will still execute and commit
+❌ methodA() will roll back
+
+✅ Scenario 4: SUPPORTS
+Question:
+
+What happens if SUPPORTS method is called without a transaction?
+
+Answer:
+It runs without transaction
+
+👉 If called inside a transaction → joins it
+👉 If called outside → no transaction
+
+💡 Used for:
+
+Read-only operations
+✅ Scenario 5: MANDATORY
+Question:
+
+What happens if no transaction exists?
+
+@Transactional(propagation = Propagation.MANDATORY)
+Answer:
+
+❌ Throws Exception:
+
+IllegalTransactionStateException
+
+✔ Because it requires existing transaction
+
+✅ Scenario 6: NEVER
+Question:
+
+What happens if a transaction already exists?
+
+@Transactional(propagation = Propagation.NEVER)
+Answer:
+
+❌ Throws Exception
+
+✔ Because it should never run inside a transaction
+
+✅ Scenario 7: NOT_SUPPORTED
+Question:
+
+If a transactional method calls NOT_SUPPORTED method?
+
+Answer:
+Existing transaction is suspended
+Method runs without transaction
+
+💡 Example:
+
+Fetch large reports without locking DB
+✅ Scenario 8: NESTED (Advanced)
+Question:
+
+What is special about NESTED?
+
+Answer:
+Uses savepoints
+Allows partial rollback
+
+👉 Example:
+
+@Transactional
+public void methodA() {
+    methodB(); // NESTED
+}
+If methodB fails → rollback only methodB
+methodA can still continue
+
+⚠ Works only with specific DB + JDBC
+
+🔥 Most Asked Trick Question
+❗ Self Invocation Problem
+Question:
+public class Service {
+
+    @Transactional
+    public void methodA() {
+        methodB(); // internal call
+    }
+
+    @Transactional(propagation = REQUIRES_NEW)
+    public void methodB() {
+    }
+}
+
+👉 Will REQUIRES_NEW work?
+
+Answer:
+
+❌ NO
+
+💡 Reason:
+
+Spring uses proxy
+Internal method calls bypass proxy
+
+✔ Solution:
+
+Call method from another class (or use self-injection)
+🎯 Interview Tips (Very Important)
+
+👉 Always mention:
+
+"Spring uses proxy-based AOP"
+"Propagation works only through proxy"
+"Default propagation is REQUIRED"
+🚀 Quick Memory Trick
+REQUIRED → Same transaction
+REQUIRES_NEW → New transaction
+SUPPORTS → Optional
+MANDATORY → Must exist
+NEVER → Must not exist
+NOT_SUPPORTED → No transaction
+NESTED → Savepoint

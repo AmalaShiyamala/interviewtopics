@@ -1,0 +1,507 @@
+1. What is Cross-Site Scripting (XSS)?
+
+Answer:
+
+XSS is a web security vulnerability where an attacker injects malicious JavaScript into a trusted website. The script executes in another user's browser, allowing the attacker to steal cookies, session tokens, or manipulate the page.
+
+Types
+
+Stored XSS
+Reflected XSS
+DOM-based XSS
+
+2. How do you prevent XSS?
+==========================
+
+Answer
+
+Validate user input.
+Encode output before displaying it.
+Use JSP <c:out> or HTML escaping.
+Implement a Content Security Policy (CSP).
+Set cookies with HttpOnly and Secure.
+Avoid rendering raw HTML from user input.
+
+3. What is SQL Injection?
+
+Answer
+
+SQL Injection occurs when user input is concatenated into SQL queries, allowing attackers to execute arbitrary SQL.
+
+Bad
+
+String sql = "SELECT * FROM users WHERE name='" + username + "'";
+
+Good
+
+PreparedStatement ps =
+connection.prepareStatement(
+"SELECT * FROM users WHERE name=?");
+ps.setString(1, username);
+
+4. What is Checkmarx?
+
+Answer
+
+Checkmarx is a Static Application Security Testing (SAST) tool. It scans source code without running the application and identifies vulnerabilities such as:
+
+XSS
+SQL Injection
+Path Traversal
+Hardcoded credentials
+Insecure cryptography
+5. What is Snyk?
+
+Answer
+
+Snyk identifies vulnerabilities in:
+
+Open-source libraries
+Maven/Gradle dependencies
+Docker images
+Infrastructure as Code
+
+It also suggests fixed versions of vulnerable dependencies.
+
+6. How do you upgrade vulnerable dependencies?
+
+Answer
+
+Identify vulnerable versions.
+Update the dependency in pom.xml.
+Resolve compatibility issues.
+Run unit and integration tests.
+Verify the vulnerability is resolved by rescanning.
+7. How do you upgrade Spring Framework?
+
+Typical process:
+
+Read release notes.
+Update pom.xml.
+Fix deprecated APIs.
+Test all REST APIs.
+Deploy to a lower environment.
+Validate with security scanning.
+8. What is Dependency Management in Maven?
+
+Answer
+
+dependencyManagement defines dependency versions centrally, while child modules inherit those versions.
+
+9. Difference between dependencies and dependencyManagement
+dependencies	dependencyManagement
+Adds dependency	Only manages versions
+Downloads JARs	Doesn't download unless referenced
+10. What are common web vulnerabilities?
+XSS
+SQL Injection
+CSRF
+SSRF
+Clickjacking
+Path Traversal
+Broken Authentication
+Broken Access Control
+
+11. What is CSRF?
+
+Cross-Site Request Forgery tricks an authenticated user into performing unintended actions.
+
+
+CSRF, or Cross-Site Request Forgery, is a vulnerability where an attacker tricks an authenticated user into performing an unwanted action on a trusted application. It works because browsers automatically include session cookies with requests. For example, if a user is logged into an online banking application, a malicious website could submit a hidden form that transfers money using the user's active session. To prevent CSRF, we use CSRF tokens, SameSite cookies, Origin or Referer validation, and Spring Security's built-in CSRF protection for stateful web applications. For stateless REST APIs using JWT in the Authorization header, CSRF protection is typically not required because the browser does not automatically send the JWT.
+
+Prevention
+
+CSRF tokens
+SameSite cookies
+Origin/Referer validation
+12. What is Content Security Policy (CSP)?
+
+A response header that restricts where scripts, styles, and other resources can be loaded from, helping mitigate XSS.
+
+13. How does Git Flow work?
+
+Typical workflow:
+
+main
+ │
+develop
+ │
+feature/security-fix
+ │
+Pull Request
+ │
+Code Review
+ │
+Merge
+14. Git commands you use daily
+git clone
+git checkout -b feature/xss-fix
+git add .
+git commit -m "Fix XSS vulnerability"
+git pull
+git push
+git merge
+git rebase
+15. What is a Pull Request?
+
+A Pull Request is a request to merge code into another branch after review and approval.
+
+16. What happens during Code Review?
+
+Reviewers typically check:
+
+Coding standards
+Security issues
+Performance
+Readability
+Test coverage
+Correctness
+17. What is JSP?
+
+JSP (JavaServer Pages) is a server-side technology used to generate dynamic HTML.
+
+Example:
+
+<%= employee.getName() %>
+18. Why is this dangerous?
+<%= request.getParameter("name") %>
+
+If the input contains:
+
+<script>alert('XSS')</script>
+
+it executes in the browser.
+
+19. Secure JSP coding
+
+Instead of:
+
+<%= name %>
+
+Use:
+
+This escapes HTML special characters.
+
+20. What is OWASP?
+
+OWASP (Open Worldwide Application Security Project) publishes the OWASP Top 10, a widely used list of the most critical web application security risks.
+
+21. Explain Secure Coding
+
+Secure coding involves:
+
+Input validation
+Output encoding
+Parameterized queries
+Proper authentication and authorization
+Encryption of sensitive data
+Secure session management
+Avoiding hardcoded secrets
+22. How do you fix an XSS issue?
+Identify the source of user input.
+Validate the input.
+Encode the output based on the rendering context (HTML, JavaScript, URL, etc.).
+Retest.
+Verify with security tools.
+23. Difference between Stored and Reflected XSS
+Stored XSS	Reflected XSS
+Stored in the database	Comes from the current request
+Persistent	Non-persistent
+More dangerous	Usually requires a crafted link
+24. Explain commons-fileupload
+
+It is an Apache library for handling file uploads in Java web applications.
+
+Security considerations:
+
+Restrict file size.
+Validate file type.
+Sanitize file names.
+Store uploads outside the web root.
+Upgrade vulnerable versions.
+25. What is Path Traversal?
+
+Example:
+
+../../etc/passwd
+
+Attackers try to access files outside the intended directory.
+
+Prevention:
+
+Validate file names.
+Use canonical paths.
+Restrict file access.
+26. What is Peer Review?
+
+A process where another developer reviews your code before it is merged to improve quality and catch issues.
+
+27. How do you resolve merge conflicts?
+Pull the latest changes.
+Resolve conflicts manually.
+Test the application.
+Commit the resolved changes.
+Push the updated branch.
+28. Scenario Question
+
+Interviewer: Checkmarx reports an XSS vulnerability. What do you do?
+
+Answer:
+
+First, I verify whether the finding is a true positive. Then I identify where untrusted input enters the application and where it is rendered. I apply the correct output encoding for that context, or use safe rendering APIs like <c:out> in JSP. After making the change, I run unit and integration tests, rescan the application with Checkmarx, and raise a pull request for peer review.
+
+29. Scenario Question
+
+Interviewer: Snyk reports that commons-fileupload has a high-severity vulnerability. What do you do?
+
+Answer:
+
+I review the vulnerability details and the recommended fixed version. I update the dependency in pom.xml, verify compatibility with the application, run the test suite, and rescan with Snyk to ensure the issue is resolved before deployment.
+
+30. HR Question
+
+Interviewer: Tell me about your experience.
+
+Sample Answer:
+
+"I have 5.5 years of experience in Java and Spring-based web application development. I have worked on Java, JSP, Spring Framework, Spring Boot, REST APIs, Oracle, Maven, Git, and Microservices. In my recent work, I focused on remediating security vulnerabilities identified by Checkmarx and Snyk, including XSS and dependency-related issues. I upgraded vulnerable libraries such as Spring Framework and Apache Commons components, followed secure coding practices, participated in peer code reviews through Git pull requests, and collaborated with cross-functional teams to deliver secure and maintainable applications."
+
+
+In a Spring Boot interview, if the interviewer asks "How do you write secure code to avoid security vulnerabilities?", don't just say "I use Spring Security." Explain the practices you follow.
+
+Here are the most common security vulnerabilities and how to prevent them in Spring Boot.
+
+1. SQL Injection
+❌ Vulnerable Code
+String query = "SELECT * FROM employee WHERE name = '" + name + "'";
+
+If the user enters:
+
+' OR '1'='1
+
+the query becomes:
+
+SELECT * FROM employee WHERE name='' OR '1'='1'
+
+which returns all records.
+
+✅ Secure Code (JPA)
+@Repository
+public interface EmployeeRepository extends JpaRepository<Employee, Long> {
+
+    Employee findByName(String name);
+}
+
+Or
+
+@Query("SELECT e FROM Employee e WHERE e.name=:name")
+Employee getEmployee(@Param("name") String name);
+
+Spring automatically uses prepared statements.
+
+2. Cross Site Scripting (XSS)
+
+Suppose a user enters:
+
+<script>alert("Hacked")</script>
+
+If you directly display it on the webpage, the script executes.
+
+Secure Way
+
+Validate input.
+
+@NotBlank
+@Size(max=100)
+private String name;
+
+Escape HTML before displaying.
+
+Example:
+
+String safe = HtmlUtils.htmlEscape(userInput);
+3. Authentication
+
+Use Spring Security.
+
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+
+    @Bean
+    SecurityFilterChain security(HttpSecurity http) throws Exception {
+
+        http
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/admin/**").hasRole("ADMIN")
+                .anyRequest().authenticated())
+            .formLogin();
+
+        return http.build();
+    }
+}
+4. Password Encryption
+
+❌ Never store
+
+123456
+
+Database
+
+password=123456
+Use BCrypt
+@Bean
+PasswordEncoder passwordEncoder() {
+    return new BCryptPasswordEncoder();
+}
+
+Saving password
+
+user.setPassword(passwordEncoder.encode(password));
+
+Database
+
+$2a$10$XJk...
+5. JWT Authentication
+
+Generate JWT after login.
+
+String token = jwtUtil.generateToken(username);
+
+Every request
+
+Authorization:
+Bearer eyJhbGc...
+
+Filter validates token.
+
+if(jwtUtil.validateToken(token)){
+   SecurityContextHolder.getContext()
+       .setAuthentication(authentication);
+}
+6. CSRF Protection
+
+Spring Security enables CSRF protection by default for session-based applications.
+
+For REST APIs using JWT (stateless):
+
+http.csrf(csrf -> csrf.disable());
+
+This is appropriate only when you're using stateless token authentication.
+
+7. Input Validation
+public class EmployeeDTO {
+
+    @NotBlank
+    private String name;
+
+    @Email
+    private String email;
+
+    @Min(18)
+    private int age;
+}
+
+Controller
+
+@PostMapping("/employee")
+public ResponseEntity<?> save(@Valid @RequestBody EmployeeDTO dto){
+
+    return ResponseEntity.ok(service.save(dto));
+}
+8. Exception Handling
+
+Don't expose stack traces.
+
+@RestControllerAdvice
+public class GlobalException {
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<String> handle(Exception ex){
+
+        return ResponseEntity
+                .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body("Something went wrong");
+    }
+}
+9. HTTPS
+
+Always use HTTPS in production.
+
+Example:
+
+https://company.com/api
+
+instead of
+
+http://company.com/api
+
+This encrypts data in transit.
+
+10. Secure Headers
+
+Spring Security can automatically add security headers.
+
+http.headers(headers -> headers
+        .frameOptions(frame -> frame.sameOrigin())
+        .contentTypeOptions(Customizer.withDefaults()));
+
+These headers help protect against clickjacking and MIME type attacks.
+
+11. Role-Based Authorization
+@GetMapping("/admin")
+@PreAuthorize("hasRole('ADMIN')")
+public String admin(){
+
+    return "Only Admin";
+}
+
+Enable method security:
+
+@EnableMethodSecurity
+12. Hide Sensitive Information
+
+Never do:
+
+System.out.println(password);
+
+Never return
+
+{
+ "password":"abc123"
+}
+
+Instead:
+
+@JsonIgnore
+private String password;
+13. Protect Secrets
+
+❌ Don't hardcode secrets:
+
+String dbPassword = "admin123";
+
+Use configuration:
+
+spring.datasource.password=${DB_PASSWORD}
+
+Set DB_PASSWORD as an environment variable or use a secrets manager.
+
+14. Prevent Mass Assignment
+
+Only expose the fields clients are allowed to modify by using DTOs.
+
+public class EmployeeDTO {
+    private String name;
+    private String email;
+}
+
+Instead of binding directly to the entity.
+
+Interview Answer (2-Minute Version)
+
+"In Spring Boot, I follow secure coding practices such as using Spring Data JPA to prevent SQL injection, validating all input with Bean Validation annotations, encrypting passwords using BCrypt, implementing authentication and authorization with Spring Security and JWT, using HTTPS, avoiding hardcoded secrets, handling exceptions through a global exception handler, protecting endpoints with role-based access using @PreAuthorize, returning DTOs instead of entities to avoid exposing sensitive data, and enabling appropriate security headers. These practices help protect the application against common vulnerabilities like SQL injection, XSS, CSRF, unauthorized access, and sensitive data exposure."
+
+coder pad 
+xobin 
+co

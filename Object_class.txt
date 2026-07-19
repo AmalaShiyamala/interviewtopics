@@ -1,0 +1,57 @@
+object class
+__________--:
+
+In Java, the term Object class refers to the root class from which all other classes inherit. It provides fundamental methods and properties that are inherited by every Java class, directly or indirectly.
+
+Key Features of the Object Class:
+Superclass of All Classes: Every class in Java implicitly extends the Object class if it doesn't extend any other class.
+
+Core Methods: The Object class provides several essential methods, including:
+
+toString(): Returns a string representation of the object.
+equals(Object obj): Compares two objects for equality.
+hashCode(): Returns a hash code value for the object.
+clone(): Creates a copy of the object (must implement Cloneable).
+getClass(): Returns the runtime class of the object.
+finalize(): Called by the garbage collector before the object is removed from memory (not commonly used anymore).
+Example:
+java
+Copy code
+class Animal {
+    private String name;
+
+    public Animal(String name) {
+        this.name = name;
+    }
+
+    @Override
+    public String toString() {
+        return "Animal: " + name;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Animal animal = (Animal) obj;
+        return name.equals(animal.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return name.hashCode();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Animal dog = new Animal("Buddy");
+        System.out.println(dog.toString()); // Output: Animal: Buddy
+        
+        Animal anotherDog = new Animal("Buddy");
+        System.out.println(dog.equals(anotherDog)); // Output: true
+    }
+}
+Summary
+::::::::
+The Object class is fundamental in Java as it provides essential functionality that supports object manipulation and comparison, making it a crucial part of Java's object-oriented design. Every class you create will inherently have access to the methods defined in the Object class.

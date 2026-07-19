@@ -1,0 +1,144 @@
+what is ACID properties
+
+ACID properties are a set of rules that ensure reliable and consistent database transactions.
+
+👉 ACID stands for:
+
+A – Atomicity
+C – Consistency
+I – Isolation
+D – Durability
+🔹 1. Atomicity (All or Nothing)
+
+👉 A transaction should either fully complete or fully fail.
+
+Example:
+
+Bank transfer:
+
+A → B (₹1000)
+Debit from A ✅
+Credit to B ❌ (failed)
+
+👉 Then entire transaction is rolled back
+
+✔ No partial updates allowed
+
+🔹 2. Consistency (Valid State)
+
+👉 Database must always move from one valid state to another valid state
+
+Example:
+Account balance should never be negative (if rule exists)
+Data must follow constraints (PK, FK, NOT NULL)
+
+✔ Rules are always maintained
+
+🔹 3. Isolation (No Interference)
+
+👉 Multiple transactions should not interfere with each other
+
+Example:
+
+Two users withdrawing money at same time:
+
+T1 reads balance = 5000
+T2 reads balance = 5000
+
+Without isolation → wrong result ❌
+
+✔ With isolation → handled safely
+
+Isolation Levels (important for interview)
+Read Uncommitted
+Read Committed
+Repeatable Read
+Serializable (highest)
+🔹 4. Durability (Permanent)
+
+👉 Once transaction is committed, it is permanently saved
+
+Even if:
+
+System crash 💥
+Power failure ⚡
+
+✔ Data will not be lost
+
+🔹 Simple Summary Table
+| Property    | Meaning                          |
+| ----------- | -------------------------------- |
+| Atomicity   | All or nothing                   |
+| Consistency | Valid data only                  |
+| Isolation   | No conflict between transactions |
+| Durability  | Data is permanent                |
+
+
+👉 “ACID properties ensure that database transactions are reliable, consistent, isolated, and durable even in case of failures.”
+
+Explain the difference between ACID vs BASE used in microservices 
+
+ACID (Used in Traditional Databases / Monoliths)
+
+ACID = Atomicity, Consistency, Isolation, Durability
+
+Atomicity → All operations succeed or none (no partial updates)
+Consistency → Data always remains valid (follows rules/constraints)
+Isolation → Transactions don’t interfere with each other
+Durability → Once committed, data is permanently saved
+
+👉 Example:
+Bank transfer
+
+Debit ₹100 from A
+Credit ₹100 to B
+If one fails → whole transaction rolls back
+
+✔ Strong consistency
+❌ Less scalable in distributed systems
+
+🔷 BASE (Used in Microservices / Distributed Systems)
+
+BASE = Basically Available, Soft State, Eventual Consistency
+
+Basically Available → System is always available (even if some data is stale)
+Soft State → Data may change over time (not immediately consistent)
+Eventual Consistency → Data becomes consistent after some time
+
+👉 Example:
+E-commerce order system
+
+Order placed
+Payment service updates
+Inventory updates later
+
+For a short time → data may not match everywhere
+
+✔ Highly scalable
+✔ Better performance
+❌ Temporary inconsistency
+
+🔥 Key Differences
+Feature	ACID	BASE
+Consistency	Strong (immediate)	Eventual (delayed)
+Availability	Lower (locks transactions)	High (always responds)
+Scalability	Hard to scale	Easy to scale (distributed)
+Use case	Banking, financial systems	Microservices, social apps
+Data correctness	Strict	Flexible
+🔷 In Microservices (Important Point)
+Microservices prefer BASE
+Because:
+Services are independent
+Distributed databases
+Network failures possible
+
+👉 Instead of ACID transactions, we use:
+
+Saga Pattern (for distributed transactions)
+Event-driven architecture
+🔷 Simple Analogy
+ACID = “All must be correct immediately”
+BASE = “It’s okay if it's correct after some time”
+
+If you want, I can 
+explain Saga pattern with real-time example (very important for interviews) 👍

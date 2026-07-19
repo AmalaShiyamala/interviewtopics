@@ -1,0 +1,83 @@
+What is volatile in Java?
+========================
+1.volatile is a keyword used with variables to ensure:
+2.Changes made by one thread are immediately visible to other threads.
+3.It is related to memory visibility, not locking.
+
+Why Do We Need volatile?
+========================
+In Java, each thread has:
+
+1.Thread local memory (cache)
+2.Main memory (heap)
+
+Without volatile:
+-----------------
+Thread A may update a variable in its local cache
+Thread B may still read old value ❌
+
+With volatile:
+--------------
+Every read/write happens directly from main memory ✅
+
+Example Without volatile (Problem)
+----------------------------------
+class FlagExample {
+
+    private boolean flag = true;
+
+    public void stop() {
+        flag = false;
+    }
+
+    public void run() {
+        while (flag) {
+            // do work
+        }
+    }
+}
+
+
+Problem:
+--------
+1.One thread sets flag = false
+2.Other thread may never see updated value
+3.Infinite loop ❌
+
+✅ Example With volatile (Correct):
+-----------------------------------
+
+class FlagExample {
+
+    private volatile boolean flag = true;
+
+    public void stop() {
+        flag = false;
+    }
+
+    public void run() {
+        while (flag) {
+            // do work
+        }
+    }
+}
+
+When one thread updates flag
+Other threads immediately see change ✅
+
+What volatile Guarantees
+-------------------------
+✅ Visibility (main purpose)
+✅ Prevents instruction reordering (important in concurrency)
+
+
+✅ What is Atomicity?
+=====================
+Atomicity means:
+
+An operation is performed completely or not performed at all — no partial execution.
+
+In simple words:
+
+👉 It happens in one single step
+👉 No other thread can interrupt it

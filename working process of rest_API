@@ -1,0 +1,352 @@
+@RestController
+@RequestMapping("/orders")
+public class OrderController {
+
+    private final OrderService orderService;
+
+    public OrderController(OrderService orderService) {
+        this.orderService = orderService;
+    }
+
+    // POST /orders
+    @PostMapping
+    public ResponseEntity<OrderResponse> createOrder(
+            @RequestBody OrderRequest request) {
+
+        OrderResponse response = orderService.createOrder(request);
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(response);
+    }
+
+    // GET /orders/{orderId}
+    @GetMapping("/{orderId}")
+    public ResponseEntity<OrderResponse> getOrder(
+            @PathVariable String orderId) {
+
+        OrderResponse response =
+                orderService.getOrder(orderId);
+
+        return ResponseEntity.ok(response);
+    }
+}
+
+
+Client Sends POST Request
+        ↓
+@RestController receives request
+        ↓
+@RequestBody converts JSON → Java Object
+        ↓
+Controller calls Service Layer
+        ↓
+Service processes business logic
+        ↓
+Service returns OrderResponse
+        ↓
+ResponseEntity builds HTTP response
+        ↓
+JSON returned to client
+
+Interview Explanation:
+======================
+The @PostMapping annotation maps HTTP POST requests to the method. @RequestBody converts incoming JSON into a Java DTO object. The controller calls the service layer for business processing. ResponseEntity is used to return the response body along with HTTP status code 201 CREATED.
+
+
+Client sends GET request
+        ↓
+@GetMapping receives request
+        ↓
+@PathVariable extracts orderId
+        ↓
+Controller calls service layer
+        ↓
+Service fetches order details
+        ↓
+OrderResponse returned
+        ↓
+ResponseEntity sends HTTP response
+
+@GetMapping maps HTTP GET requests to the method. @PathVariable extracts dynamic values from the URL. The controller calls the service layer to fetch order details and returns the response using ResponseEntity with HTTP 200 OK status
+
+
+
+
+entity layer:(Database Table Mapping)
+Order.java
+-------------
+
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "orders")
+public class Order {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String customerId;
+
+    private String status;
+
+    // Getters and Setters
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getCustomerId() {
+        return customerId;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setCustomerId(String customerId) {
+        this.customerId = customerId;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+}
+
+
+2. Repository Layer
+OrderRepository.java
+---------------------
+
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface OrderRepository
+        extends JpaRepository<Order, Long> {
+
+}
+
+
+What Happens Here?
+
+Spring Data JPA automatically provides:
+
+save()
+findById()
+findAll()
+delete()
+
+No need to write SQL manually.
+
+
+DTO Classes
+OrderRequest.java
+-----------------
+
+
+public class OrderRequest {
+
+    private String customerId;
+
+    // Getter and Setter
+
+    public String getCustomerId() {
+        return customerId;
+    }
+
+    public void setCustomerId(String customerId) {
+        this.customerId = customerId;
+    }
+}
+
+
+3.DTO Classes
+OrderRequest.java
+public class OrderRequest {
+
+    private String customerId;
+
+    // Getter and Setter
+
+    public String getCustomerId() {
+        return customerId;
+    }
+
+    public void setCustomerId(String customerId) {
+        this.customerId = customerId;
+    }
+}
+OrderResponse.java
+---------------------
+public class OrderResponse {
+
+    private Long id;
+
+    private String customerId;
+
+    private String status;
+
+    // Getters and Setters
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getCustomerId() {
+        return customerId;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setCustomerId(String customerId) {
+        this.customerId = customerId;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+}
+
+4. Service Layer
+OrderService.java
+------------------
+
+
+import org.springframework.stereotype.Service;
+
+@Service
+public class OrderService {
+
+    private final OrderRepository orderRepository;
+
+    // Constructor Injection
+    public OrderService(OrderRepository orderRepository) {
+        this.orderRepository = orderRepository;
+    }
+
+    // Create Order
+    public OrderResponse createOrder(
+            OrderRequest request) {
+
+        // DTO → Entity
+        Order order = new Order();
+
+        order.setCustomerId(
+                request.getCustomerId());
+
+        order.setStatus("CREATED");
+
+        // Save to DB
+        Order savedOrder =
+                orderRepository.save(order);
+
+        // Entity → Response DTO
+        OrderResponse response =
+                new OrderResponse();
+
+        response.setId(savedOrder.getId());
+
+        response.setCustomerId(
+                savedOrder.getCustomerId());
+
+        response.setStatus(
+                savedOrder.getStatus());
+
+        return response;
+    }
+
+    // Get Order
+    public OrderResponse getOrder(Long id) {
+
+        Order order =
+                orderRepository.findById(id)
+                        .orElseThrow(() ->
+                                new RuntimeException(
+                                        "Order Not Found"));
+
+        OrderResponse response =
+                new OrderResponse();
+
+        response.setId(order.getId());
+
+        response.setCustomerId(
+                order.getCustomerId());
+
+        response.setStatus(
+                order.getStatus());
+
+        return response;
+    }
+}
+
+
+5. Controller Layer
+OrderController.java:
+---------------------
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/orders")
+public class OrderController {
+
+    private final OrderService orderService;
+
+    // Constructor Injection
+    public OrderController(
+            OrderService orderService) {
+
+        this.orderService = orderService;
+    }
+
+    // POST /orders
+    @PostMapping
+    public ResponseEntity<OrderResponse> createOrder(
+            @RequestBody OrderRequest request) {
+
+        OrderResponse response =
+                orderService.createOrder(request);
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(response);
+    }
+
+    // GET /orders/{id}
+    @GetMapping("/{id}")
+    public ResponseEntity<OrderResponse> getOrder(
+            @PathVariable Long id) {
+
+        OrderResponse response =
+                orderService.getOrder(id);
+
+        return ResponseEntity.ok(response);
+    }
+}
+
+
+6. application.properties:
+----------------------------
+spring.datasource.url=jdbc:mysql://localhost:3306/orderdb
+spring.datasource.username=root
+spring.datasource.password=root
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+
+The controller handles HTTP requests, the service layer contains business logic, the repository layer interacts with the database using Spring Data JPA, and entity classes map Java objects to database tables. This layered architecture improves maintainability, scalability, and separation of concerns.

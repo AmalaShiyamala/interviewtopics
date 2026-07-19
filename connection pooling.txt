@@ -1,0 +1,145 @@
+Connection Pooling:
+===================
+
+Connection Pooling is a technique where database connections are created once and reused, instead of creating a new database connection for every request.
+
+Why do we need Connection Pooling?
+
+Creating a database connection is expensive.
+
+Without Pooling:
+
+Request 1 -> Create Connection -> Execute Query -> Close Connection
+Request 2 -> Create Connection -> Execute Query -> Close Connection
+Request 3 -> Create Connection -> Execute Query -> Close Connection
+
+Every request creates a new connection, which is slow.
+
+With Pooling:
+
+Connection Pool
+----------------
+Connection 1
+Connection 2
+Connection 3
+Connection 4
+Connection 5
+----------------
+
+Request -> Borrow Connection
+Execute Query
+Return Connection to Pool
+
+The connection is reused instead of recreated.
+
+Real-Time Example
+
+Suppose:
+
+1000 users
+
+are accessing your application simultaneously.
+
+Without Pooling:
+
+1000 connections may be created.
+Database becomes overloaded.
+
+With Pooling:
+
+Maintain a pool of, say, 20–50 connections.
+Requests reuse those connections efficiently.
+Spring Boot Default Pool
+
+Modern Spring Boot uses:
+
+HikariCP
+
+HikariCP is fast, lightweight, and is the default connection pool in Spring Boot.
+
+Configuration in application.properties
+spring.datasource.url=jdbc:mysql://localhost:3306/employeedb
+spring.datasource.username=root
+spring.datasource.password=root
+
+spring.datasource.hikari.maximum-pool-size=20
+spring.datasource.hikari.minimum-idle=5
+spring.datasource.hikari.connection-timeout=30000
+Important Parameters
+Maximum Pool Size
+spring.datasource.hikari.maximum-pool-size=20
+
+Maximum number of DB connections.
+
+Minimum Idle
+spring.datasource.hikari.minimum-idle=5
+
+Minimum idle connections maintained.
+
+Connection Timeout
+spring.datasource.hikari.connection-timeout=30000
+
+Wait time before throwing an exception if no connection is available.
+
+How It Works Internally
+Application
+      |
+      v
+Hikari Connection Pool
+      |
+      v
+Database
+Application requests a connection.
+HikariCP provides one from the pool.
+Query executes.
+Connection is returned to the pool.
+Interview Questions
+What is Connection Pooling?
+
+Answer:
+
+Connection Pooling is the process of maintaining a pool of reusable database connections. Instead of creating and closing connections for every request, the application borrows a connection from the pool and returns it after use, improving performance and scalability.
+
+Benefits
+Faster database access
+Reduced connection creation overhead
+Better scalability
+Efficient resource utilization
+What happens if all connections are busy?
+
+When the pool reaches its maximum size:
+
+Request waits
+
+until a connection becomes available.
+
+If the wait exceeds the configured timeout:
+
+SQLTransientConnectionException
+
+or a connection timeout exception is thrown.
+
+Which Connection Pool does Spring Boot use by default?
+
+Answer: HikariCP.
+
+Difference Between JDBC Connection and Connection Pool
+JDBC Connection	Connection Pool
+Created every time	Reused
+Slower	Faster
+Higher resource usage	Lower resource usage
+Poor scalability	Better scalability
+Production Scenario Question
+
+API response time suddenly increases. What will you check?
+
+A good answer:
+
+Database query performance.
+Connection pool metrics.
+Pool exhaustion (all connections in use).
+Slow SQL queries.
+CPU and memory utilization.
+Application logs and thread dumps.
+
+This is a common discussion point in Spring Boot and Microservices interviews because database bottlenecks are a frequent cause of production issues.

@@ -1,0 +1,249 @@
+🔹 What is an Embedded Servlet Container?
+========================================
+An Embedded Servlet Container is a web server (like Tomcat, Jetty, Undertow) that runs inside your application itself, instead of being installed and managed separately.
+
+🔹 Traditional Way (Old approach):
+===================================
+Before Spring Boot:
+--------------------
+
+Install server (Tomcat) separately
+Build your app as WAR file
+Deploy WAR into Tomcat
+
+👉 More setup, more configuration
+
+🔹 Embedded Container (Spring Boot way):
+--------------------------------------------------
+👉 The server is packaged inside your application (JAR)
+So you just run:
+java -jar app.jar
+
+And your app starts with server included 🚀
+
+🔹 Common Embedded Servers
+--------------------------
+
+Tomcat (default in Spring Boot)
+Jetty
+Undertow
+
+🔹 How it Works Internally
+---------------------------
+
+Spring Boot includes server dependency (e.g., Tomcat)
+
+
+When app starts:
+----------------
+
+It creates and starts the server
+Deploys your application automatically
+Your REST APIs become available immediately
+
+
+
+🔹 Example (Spring Boot)
+<dependency>    <groupId>org.springframework.boot</groupId>   
+ <artifactId>spring-boot-starter-web</artifactId></dependency>
+ 
+👉 This automatically includes embedded Tomcat
+
+🔹 Advantages
+✅ No external setup:
+No need to install Tomcat manually
+✅ Easy deployment:
+Just run JAR file
+✅ Microservices friendly:
+Each service runs independently
+✅ Faster development
+
+🔹 Difference:
+--------------
+| Feature       | Traditional Server | Embedded Server   |
+| ------------- | ------------------ | ----------------- |
+| Deployment    | WAR                | JAR               |
+| Server setup  | Manual             | Auto (inside app) |
+| Ease of use   | Complex            | Simple            |
+| Microservices | Hard               | Easy              |
+
+
+🔹 Real-time Example
+@SpringBootApplicationpublic class MyApp {  
+  public static void main(String[] args) {       
+  SpringApplication.run(MyApp.class, args);    }}
+  
+👉 When this runs:
+------------------
+
+Spring Boot starts embedded Tomcat
+Deploys your controllers
+App runs on port (default 8080)
+
+
+
+🧠 Simple Definition (Interview)
+👉 “An embedded servlet container is a web server bundled inside the application, allowing it to run independently without external deployment.”
+
+If you want, I can also explain:
+
+
+🔥 Difference between Servlet vs Servlet Container
+===================================================
+Servlet vs Servlet Container
+🔸 1. What is a Servlet?
+========================
+👉 A Servlet is a Java class that handles HTTP requests and responses.
+
+It contains business logic
+Runs on the server side
+Used to build web applications
+✅ Example:
+@WebServlet("/hello")
+public class HelloServlet extends HttpServlet {
+    protected void doGet(HttpServletRequest req, HttpServletResponse res) {
+        System.out.println("Hello from Servlet");
+    }
+}
+
+👉 This is your code
+
+🔸 2. What is a Servlet Container?
+==================================
+👉 A Servlet Container is an environment/server that runs servlets
+
+Manages servlet lifecycle
+Handles HTTP requests
+Provides networking, threading, security
+✅ Examples:
+Tomcat
+Jetty
+Undertow
+
+
+👉 This is the engine that runs your servlet
+
+🔥 Key Differences:
+-------------------
+| Feature        | Servlet                      | Servlet Container            |
+| -------------- | ---------------------------- | ---------------------------- |
+| Type           | Java class                   | Server / Runtime environment |
+| Responsibility | Business logic               | Execution + management       |
+| Who creates it | Developer                    | Server (Tomcat etc.)         |
+| Lifecycle      | init(), service(), destroy() | Controls servlet lifecycle   |
+| Example        | `HttpServlet`                | Tomcat, Jetty                |
+
+How They Work Together:
+=======================
+Client sends request → http://localhost:8080/hello
+Servlet Container (Tomcat) receives request
+Finds matching Servlet
+Calls:
+doGet() / doPost()
+Servlet processes and sends response
+Container sends response back to client
+
+
+Simple Analogy:
+---------------
+Servlet = Chef 👨‍🍳 (prepares food / logic)
+Servlet Container = Restaurant 🍽️ (handles customers, orders, serving)
+
+In Spring Boot
+================
+👉 You don’t see servlet directly, but:
+
+Spring MVC → built on Servlet (DispatcherServlet)
+Embedded Tomcat → acts as Servlet Container
+
+🧠 Interview One-liner
+======================
+👉 “A Servlet is a Java class that handles requests, while a Servlet Container is the runtime environment that manages and executes servlets.”
+
+Explain the Servlet lifecycle (init, service, destroy)
+======================================================
+
+The Servlet lifecycle describes how a servlet is created, used, and destroyed by the servlet container (like Tomcat). It has three main phases:
+
+🔹 1. init() — Initialization Phase
+---------------
+👉 Called only once when the servlet is created
+
+What happens:
+---------------
+Container loads the servlet class
+Creates servlet object
+Calls init()
+Use:
+----
+Initialize resources (DB connection, config, etc.)
+Example:
+----------
+public void init() {
+    System.out.println("Servlet initialized");
+}
+🔹 2. service() — Request Processing Phase
+------------------------------------------
+👉 Called for every request
+
+What happens:
+-------------
+Client sends request
+Container calls service()
+service() internally calls:
+doGet() for GET
+doPost() for POST
+Example:
+protected void doGet(HttpServletRequest req, HttpServletResponse res) {
+    System.out.println("Handling GET request");
+}
+
+👉 This is where business logic happens
+
+🔹 3. destroy() — Cleanup Phase
+
+👉 Called only once when servlet is removed
+
+What happens:
+Container shuts down servlet
+Calls destroy()
+Use:
+Close DB connections
+Release resources
+Example:
+public void destroy() {
+    System.out.println("Servlet destroyed");
+}
+ 
+⚙️ How DispatcherServlet works with embedded server
+
+Client
+   ↓
+Embedded Tomcat (Servlet Container)
+   ↓
+DispatcherServlet
+   ↓
+HandlerMapping
+   ↓
+Controller
+   ↓
+Response
+   ↓
+DispatcherServlet
+   ↓
+Tomcat
+   ↓
+Client
+
+Key Components Inside DispatcherServlet:
+----------------------------------------
+
+| Component            | Purpose                  |
+| -------------------- | ------------------------ |
+| HandlerMapping       | Find controller          |
+| HandlerAdapter       | Call controller method   |
+| ViewResolver         | Resolve UI view (if MVC) |
+| HttpMessageConverter | Convert object → JSON    |
+
+🚀 How to change Tomcat to Jetty or Undertow
+

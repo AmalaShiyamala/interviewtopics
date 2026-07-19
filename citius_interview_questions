@@ -1,0 +1,98 @@
+Map<customerId, Customer> customerMap = new HashMap();
+ 
+Create method to accept customerMap and Location of customer -> Use stream api to get list of custom belongs to specified location in the method input
+ 
+ /*
+public HashMap customer
+
+
+
+map <Long,Character>  custom = customer.entryset().stream().map(Map.Entry::getValue).filter(a->a.getKey).toList();
+
+System.out.print(custom);*/
+
+
+
+Map<Integer, Customer> customerMap = new HashMap<>();
+
+customerMap.put(1, new Customer(1, "Ram", "Chennai"));
+customerMap.put(2, new Customer(2, "Sam", "Delhi"));
+customerMap.put(3, new Customer(3, "Ravi", "Chennai"));
+
+List<Customer> result = CustomerService.getCustomersByLocation(customerMap, "Chennai");
+
+result.forEach(c -> System.out.println(c.getLocation()));
+
+
+
+import java.util.*;
+import java.util.stream.Collectors;
+
+public class CustomerService {
+
+    public static List<Customer> getCustomersByLocation(Map<Integer, Customer> customerMap, String location) {
+        return customerMap.values()          // get all Customer objects
+                .stream()                    // convert to stream
+                .filter(c -> c.getLocation().equalsIgnoreCase(location)) // filter by location
+                .collect(Collectors.toList()); // convert to List
+    }
+}
+
+most corrected programs:
+------------------------
+public static List<Customer> getCustomersByLocation(Map<Integer, Customer> customerMap, String location) {
+    
+    return customerMap.values()
+                      .stream()
+                      .filter(c -> location.equalsIgnoreCase(c.getLocation()))
+                      .collect(Collectors.toList());
+}
+
+
+
+
+======================================
+
+class A {
+  execute()
+} class B extends A {
+  execute()
+} class C extends B {
+  execute()
+}
+ 
+Which OOPs concept ?
+Create object of class C and execute method of A
+
+
+ c c1=new c();
+ 
+   c1.execute();
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   =====================
+   
+   
+   Spring bean scopes
+ 
+Button on UI -> Controller ("/getMe")
+ 
+for (5) {
+  context.getBean("Singleton")
+  context.getBean("Protptype")
+  context.getBean("Request")
+  context.getBean("Session")
+}
+ 

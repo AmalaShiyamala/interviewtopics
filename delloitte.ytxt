@@ -1,0 +1,176 @@
+1. Difference between HashMap and ConcurrentHashMap?
+2. Difference between ArrayList and LinkedList?
+3. What is the difference between == and equals()?
+4. What is immutable class?
+5. Explain Java 8 Stream API.
+6. What is Synchronization?
+7. Difference between Runnable and Callable?
+8. What is ExecutorService?
+9. What is @SpringBootApplication?
+10. Why Constructor Injection?
+    Constructor Injection is preferred because it enforces mandatory dependencies at object creation time, supports immutability through final fields, improves unit testability by allowing easy mock injection, makes dependencies explicit and visible, and helps detect design issues such as circular dependencies early. Since Spring 4.3, constructors with a single constructor are automatically autowired, making Constructor Injection the recommended approach in modern Spring Boot applications.
+	
+	Instead of using @Autowired on fields, dependencies are injected through the constructor.
+	
+	Constructor Injection:
+	----------------------
+	@Service
+	public class EmployeeService {
+
+	private final EmployeeRepository repository;
+
+	public EmployeeService(EmployeeRepository repository) {
+		this.repository = repository;
+	}
+	}
+
+Spring automatically injects the dependency.
+	
+	Benefits:
+	=========
+	Mandatory dependencies
+	Immutability
+	Better testability
+	Clear dependency visibility
+	Early detection of design issues
+	Recommended by Spring
+	
+	Field Injection:
+	----------------
+	@Autowired
+	private EmployeeRepository repository;
+	
+	Problems of Field Injection:
+    ----------------------------
+	Hard to test
+	Hidden dependencies
+	Cannot use final
+	More prone to NullPointerException
+	Not recommended by Spring team
+
+
+11. Difference between @Component, @Service and @Repository?
+12. Difference between @Bean and @Component?
+13. Explain Spring Bean Lifecycle.
+14. What is @Transactional?
+15. What is JWT?
+16. What is UserDetailsService?
+    UserDetailsService is a core interface in Spring Security used to load user information during authentication.
+    When a user tries to log in, Spring Security calls:
+	loadUserByUsername(String username)
+17. How do you secure REST APIs?
+18. Difference between PUT and PATCH
+19. Difference between PathVariable and RequestParam?
+20. What HTTP status codes do you commonly use?
+21. What is Microservice Architecture?
+22. Advantages of Microservices?
+	Independent deployment
+	Scalability
+	Fault isolation
+	Technology flexibility
+23. How do microservices communicate?
+24. What is API Gateway?
+25. What is Service Discovery?
+26. What is Circuit Breaker? 
+    prevents cascading failures.
+27. How do you handle distributed transactions?
+28. Difference between Monolith and Microservices?
+		| Monolith          | Microservices        |
+		| ----------------- | -------------------- |
+		| Single deployment | Multiple deployments |
+		| Tight coupling    | Loose coupling       |
+		| Hard to scale     | Easy to scale        |
+29. Difference between save() and saveAndFlush()?	
+    save() - writes later
+    saveAndFlush()  - Immediately Sync with DB
+30. Difference between Lazy and Eager Loading?
+    FetchType.LAZY   - loads when needed
+    FetchType.EAGER  -loads immediately
+31. Explain JPA Relationships?
+	@OneToOne
+	@OneToMany
+	@ManyToOne
+	@ManyToMany	
+32. Difference between DELETE, TRUNCATE and DROP?
+	| DELETE            | TRUNCATE         | DROP          |
+	| ----------------- | ---------------- | ------------- |
+	| Removes rows      | Removes all rows | Removes table |
+	| Rollback possible | Usually not      | No            |
+
+33. Find 2nd highest salary?
+
+SELECT MAX(salary)
+FROM employee
+WHERE salary <
+(SELECT MAX(salary)
+FROM employee);	
+	
+34. Difference between INNER JOIN and LEFT JOIN?
+
+INNER JOIN
+Returns matching records.
+
+LEFT JOIN
+Returns all left table records.
+
+35. Singleton Pattern?
+
+public class Singleton {
+
+ private static Singleton instance;
+
+ private Singleton(){}
+
+ public static Singleton getInstance() {
+     if(instance==null){
+         instance=new Singleton();
+     }
+     return instance;
+ }
+}
+
+36. Factory Pattern?
+Creates objects without exposing creation logic.
+
+Real-Time Scenario Questions
+37. Two users update the same employee simultaneously. How do you avoid data corruption?
+    @Version  -  > optimistic Locking
+	
+38. API response time suddenly becomes slow. What will you check?
+
+	SQL Queries
+	Indexes
+	Logs
+	Thread Dumps
+	CPU Usage
+	Memory Usage
+	External Service Calls	
+
+39. How do you handle exceptions globally?
+    @ControllerAdvice
+	@ExceptionHandler
+	
+40. How do you improve application performance?
+
+	Caching (@Cacheable)
+	DB Indexing
+	Pagination
+	Async Processing
+	Connection Pooling:
+	  Connection Pooling is the process of maintaining a pool of reusable database connections. Instead of creating and closing connections for every request, the application borrows a connection from the pool and returns it after use, improving performance and scalability.
+	Query Optimization	
+	
+Deloitte-style questions often focus on:
+Real project experience.
+Why you chose a particular design.
+Troubleshooting production issues.
+REST API and Microservices architecture.
+Java 8 Streams and Collections.
+Spring Security + JWT.
+SQL optimization and joins.
+CI/CD, Git, Maven, Jenkins basics.
+
+Be prepared to explain one of your projects end-to-end: architecture, APIs, database design, security, exception handling, deployment, and a production issue you solved.
+
+
+Our application follows a microservices architecture where each business capability is implemented as an independent service. We use Spring Boot for service development, REST APIs and Feign Clients for synchronous communication, Kafka for asynchronous events, API Gateway for routing and security, Eureka for service discovery, JWT for authentication, Resilience4j for fault tolerance, and separate databases per service. This architecture improves scalability, maintainability, and independent deployment of services.

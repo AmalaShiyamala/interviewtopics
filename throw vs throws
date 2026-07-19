@@ -1,0 +1,67 @@
+throw vs throws:
+================
+🔸 1. throw:
+------------
+
+👉 Used to actually throw an exception
+👉 Used inside a method/body
+
+✅ Syntax:
+throw new ExceptionType("message");
+✅ Example:
+public void checkAge(int age) {
+    if (age < 18) {
+        throw new IllegalArgumentException("Age must be 18+");
+    }
+}
+
+👉 Here you are creating and throwing the exception
+
+🔸 2. throws
+------------
+👉 Used to declare exceptions
+👉 Used in method signature
+
+✅ Syntax:
+returnType methodName() throws ExceptionType
+✅ Example:
+public void readFile() throws IOException {
+    FileReader file = new FileReader("test.txt");
+}
+
+👉 You are saying:
+
+“This method might throw this exception”
+
+| Feature      | `throw`                   | `throws`                    |
+| ------------ | ------------------------- | --------------------------- |
+| Purpose      | Actually throws exception | Declares possible exception |
+| Location     | Inside method body        | Method signature            |
+| Usage        | Single exception          | Can declare multiple        |
+| Keyword type | Statement                 | Keyword (declaration)       |
+
+
+Example Together
+public void validate(int age) throws Exception {
+    if (age < 18) {
+        throw new Exception("Invalid age");
+    }
+}
+
+👉 throws → declares
+👉 throw → actually throws
+
+🔹 Multiple Exceptions with throws
+public void test() throws IOException, SQLException {
+    // code
+}
+🔹 Important Notes:
+-------------------
+throw → always followed by object
+throws → followed by class names
+throw → used for both checked & unchecked
+throws → mainly for checked exceptions
+
+Easy Memory Trick
+throw → “I am throwing now”
+throws → “I might throw later”

@@ -1,0 +1,259 @@
+What is Try-With-Resources?
+
+👉 Try-with-resources is a Java feature (Java 7+) used to automatically close resources after use.
+
+A resource = any object that implements:
+
+AutoCloseable
+
+(e.g., FileInputStream, BufferedReader, Connection, etc.)
+
+🔹 Why we need it?
+❌ Old way (manual close)
+BufferedReader br = null;
+try {
+    br = new BufferedReader(new FileReader("file.txt"));
+    System.out.println(br.readLine());
+} catch (Exception e) {
+    e.printStackTrace();
+} finally {
+    try {
+        if (br != null) br.close();   // must close manually
+    } catch (Exception e) {}
+}
+
+👉 Problems:
+
+Too much boilerplate
+Easy to भूल (forget) closing → memory leak
+✅ Try-With-Resources (Modern way)
+try (BufferedReader br = new BufferedReader(new FileReader("file.txt"))) {
+    System.out.println(br.readLine());
+} catch (Exception e) {
+    e.printStackTrace();
+}
+
+👉 No finally needed
+👉 Resource is automatically closed
+
+🔹 How it works internally
+try (Resource r = ...) {
+    // use resource
+}
+
+👉 Compiler converts roughly into:
+
+Resource r = ...;
+try {
+    // use resource
+} finally {
+    if (r != null) {
+        r.close();
+    }
+}
+🔹 Multiple Resources
+try (
+    BufferedReader br = new BufferedReader(new FileReader("file.txt"));
+    FileWriter fw = new FileWriter("out.txt")
+) {
+    fw.write(br.readLine());
+}
+
+👉 All resources are closed in reverse order
+
+🔹 Custom Resource Example
+class MyResource implements AutoCloseable {
+    public void close() {
+        System.out.println("Closed!");
+    }
+}
+
+try (MyResource r = new MyResource()) {
+    System.out.println("Using resource");
+}
+🔹 Important Rules
+Resource must implement AutoCloseable
+Declared inside () of try
+Automatically closed after execution
+Closed even if exception occurs ✅
+🔹 Advantage
+✅ No memory leaks
+✅ Cleaner code
+✅ Less boilerplate
+✅ Safer exception handling
+🧠 Easy Memory Trick
+
+👉 “Open in try → auto close at end”
+
+🎯 Interview One-liner
+
+👉 “Try-with-resources automatically closes resources that implement AutoCloseable, eliminating the need for explicit finally blocks.”
+
+If you want, I can also explain:
+
+🔥 
+Difference: finally vs try-with-resources
+⚠️ 
+Suppressed exceptions (important interview topic)
+🚀 
+JDBC example using try-with-resources
+
+
+finally vs Try-With-Resources
+🔸 1. finally Block
+
+👉 Used to manually clean up resources
+
+Example:
+BufferedReader br = null;
+try {
+    br = new BufferedReader(new FileReader("file.txt"));
+    System.out.println(br.readLine());
+} catch (Exception e) {
+    e.printStackTrace();
+} finally {
+    try {
+        if (br != null) br.close();  // manual close
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+}
+🔸 2. Try-With-Resources
+
+👉 Automatically closes resources
+
+Example:
+try (BufferedReader br = new BufferedReader(new FileReader("file.txt"))) {
+    System.out.println(br.readLine());
+} catch (Exception e) {
+    e.printStackTrace();
+}
+
+Key Differences:
+-===============
+
+| Feature            | finally                     | Try-With-Resources                     |
+| ------------------ | --------------------------- | -------------------------------------- |
+| Resource closing   | Manual                      | Automatic                              |
+| Code complexity    | More boilerplate            | Cleaner & shorter                      |
+| Safety             | Risk of forgetting close    | Always closes                          |
+| Exception handling | Can hide original exception | Handles suppressed exceptions properly |
+| Requirement        | Works with any object       | Only `AutoCloseable` objects           |
+| Java version       | All versions                | Java 7+                                |
+
+
+Exception Handling Difference (Important)
+❌ finally problem:
+
+If both throw exception:
+
+Exception in finally overrides original exception
+✅ Try-with-resources:
+Keeps original exception
+Stores closing exception as suppressed exception
+Throwable[] suppressed = e.getSuppressed();
+🔹 When to Use What?
+✅ Use Try-With-Resources:
+File handling
+JDBC (Connection, Statement, ResultSet)
+Streams
+⚠️ Use finally:
+When resource is NOT AutoCloseable
+General cleanup logic
+🧠 Simple Understanding
+finally → “I will close it manually”
+try-with-resources → “Java will close it for me”
+🎯 Interview One-liner
+
+👉 “finally requires manual resource cleanup and can lead to boilerplate code, while try-with-resources automatically closes AutoCloseable resources and handles exceptions more safely.”
+
+If you want, I can also explain:
+
+🔥 
+Suppressed exceptions with real example
+🚀 
+JDBC best practice using try-with-resources
+⚠️ 
+
+
+What is a Suppressed Exception?
+
+👉 When two exceptions occur:
+
+One in the try block
+Another while closing the resource
+
+👉 Java:
+
+Keeps the main exception
+Stores the closing exception as suppressed
+🔥 Real Example
+class MyResource implements AutoCloseable {
+
+    @Override
+    public void close() throws Exception {
+        throw new Exception("Exception in close()");
+    }
+}
+
+public class Test {
+    public static void main(String[] args) {
+        try (MyResource r = new MyResource()) {
+            throw new Exception("Exception in try block");
+        } catch (Exception e) {
+
+            System.out.println("Main Exception: " + e.getMessage());
+
+            for (Throwable t : e.getSuppressed()) {
+                System.out.println("Suppressed: " + t.getMessage());
+            }
+        }
+    }
+}
+🔸 Output
+Main Exception: Exception in try block
+Suppressed: Exception in close()
+🔍 What happened?
+try block throws:
+Exception in try block
+While closing resource:
+Exception in close()
+Java decides:
+Main exception = from try
+Close exception = suppressed
+🔹 Why is this important?
+❌ Old (finally) behavior:
+finally {
+    resource.close(); // if this throws, original exception is LOST
+}
+
+👉 You lose the real error ❌
+
+✅ Try-With-Resources:
+Preserves original exception
+Stores others safely
+🔹 How to Access Suppressed Exceptions
+Throwable[] suppressed = e.getSuppressed();
+🔹 When does it happen?
+File handling
+JDBC (Connection, Statement, ResultSet)
+Any AutoCloseable resource
+🧠 Easy Understanding
+
+👉 Think like:
+
+Main problem → primary exception
+Cleanup problem → suppressed exception
+🎯 Interview One-liner
+
+👉 “Suppressed exceptions occur in try-with-resources when an exception is thrown during resource closing; Java preserves the original exception and attaches the closing exception as suppressed.”
+
+If you want, I can show:
+
+🔥 
+JDBC real-world example
+⚠️ 
+Difference between suppressed vs chained exceptions
+🚀 
+Debugging scenario (very useful in interviews)
+Common mistakes developers make here

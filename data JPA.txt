@@ -1,0 +1,158 @@
+26062025 Class:
+---------------
+
+
+Spring Data JPA:
+
+What is Entity manager factory? how to create it?
+
+What are the operations of JPA?
+
+what is DML in Spring Data JPA?
+
+
+What is Spring Boot JPA template inorder to get the entity Manager?
+
+
+
+
+-----------------------------------------------------------------------------------------------------
+
+✅ 1. What is EntityManagerFactory?
+➤ Definition:
+EntityManagerFactory is a JPA interface used to create EntityManager instances.
+It acts as a factory for managing database interactions through JPA.
+
+➤ Role:
+Configures DB connection, entity mapping, and JPA provider (Hibernate)
+
+It's typically created once per application
+
+Provides thread-safe creation of EntityManager (not itself thread-safe)
+
+➤ How to create it manually:
+java
+Copy
+Edit
+EntityManagerFactory emf = Persistence.createEntityManagerFactory("myPersistenceUnit");
+EntityManager em = emf.createEntityManager();
+➤ In Spring Boot (auto-configured):
+You don’t need to create it manually. Spring Boot auto-configures it using the spring.datasource.* and spring.jpa.* properties.
+
+java
+Copy
+Edit
+@Autowired
+private EntityManager entityManager;
+Spring Boot internally uses:
+
+java
+Copy
+Edit
+LocalContainerEntityManagerFactoryBean
+✅ 2. What are the Main Operations of JPA?
+JPA provides CRUD-like operations grouped into categories:
+
+➤ Entity Lifecycle Operations:
+Operation	Description	Example
+persist()	Insert a new entity	em.persist(obj)
+find()	Retrieve an entity by primary key	em.find(User.class, id)
+merge()	Update or insert (if not managed)	em.merge(obj)
+remove()	Delete an entity from DB	em.remove(obj)
+flush()	Sync changes to DB	em.flush()
+detach()	Detach entity from persistence context	em.detach(obj)
+clear()	Clear the persistence context	em.clear()
+
+✅ 3. What is DML in Spring Data JPA?
+➤ DML stands for Data Manipulation Language, used to:
+Insert
+
+Update
+
+Delete records
+
+➤ In Spring Data JPA:
+You can define custom DML operations using @Modifying and @Query annotations.
+
+➤ Example: Updating a record
+java
+Copy
+Edit
+@Repository
+public interface UserRepository extends JpaRepository<User, Long> {
+
+    @Modifying
+    @Transactional
+    @Query("UPDATE User u SET u.status = :status WHERE u.id = :id")
+    int updateUserStatus(@Param("id") Long id, @Param("status") String status);
+}
+➤ Common DMLs in Spring Data JPA:
+@Modifying with @Query (for update/delete)
+
+@Transactional is required since DML affects DB state
+
+
+
+
+
+
+
+
+
+✅ What is a Spring Boot JPA Template for Getting EntityManager?
+In Spring Boot, a JPA Template is not a specific class (like JdbcTemplate) but refers to the common way of using JPA components, especially the EntityManager, in your application to perform custom database operations beyond the standard JpaRepository.
+
+🔧 How to Get EntityManager in Spring Boot
+Spring Boot auto-configures an EntityManagerFactory and provides an EntityManager out-of-the-box when you use spring-boot-starter-data-jpa.
+
+You can inject it like this:
+
+java
+Copy
+Edit
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import org.springframework.stereotype.Service;
+
+@Service
+public class MyService {
+
+    @PersistenceContext
+    private EntityManager entityManager;
+
+    public void doCustomQuery() {
+        // Example: Custom JPQL query
+        List<Object> result = entityManager
+            .createQuery("SELECT u FROM User u WHERE u.status = :status")
+            .setParameter("status", "ACTIVE")
+            .getResultList();
+
+        // Perform logic
+    }
+}
+✅ @PersistenceContext handles entity manager injection and ensures correct transaction management and thread safety.
+
+📦 Behind the Scenes (What Spring Boot Does)
+Spring Boot auto-creates a bean of EntityManagerFactory from your application.properties
+
+Spring injects an entity-scoped EntityManager from the factory
+
+Manages it per transaction, aligned with @Transactional
+
+✅ When to Use EntityManager Instead of JpaRepository?
+Use EntityManager if you:
+
+Need dynamic or native queries
+
+Want to batch insert/update/delete
+
+Require criteria API
+
+Need flush/detach/clear control
+
+🧠 Summary (Interview Notes):
+Topic	Notes
+What is EntityManager	JPA interface to manage persistence operations like persist, merge, remove
+How to inject	@PersistenceContext annotation in a @Service or @Repository
+Spring Boot behavior	Auto-configures and wires it based on spring.datasource.* props
+When to use	For advanced queries, custom batch logic, flush control

@@ -1,0 +1,170 @@
+Traditional Thread:
+------------------
+When you create:
+----------------
+Thread t = new Thread(() -> {
+    System.out.println("Hello");
+});
+
+t.start();
+
+Java creates an OS thread.
+
+Problem
+
+Each thread requires:
+----------------------
+Memory
+Stack Space
+OS Scheduling
+Context Switching
+
+Suppose:
+------------
+10,000 Users
+
+Then:
+-----
+10,000 Threads
+
+This consumes a lot of memory and CPU.
+
+Real Example:
+-------------
+Imagine an Employee API:
+
+@GetMapping("/employee")
+public Employee getEmployee() {
+    callDatabase();
+}
+
+Request Flow:
+-------------
+User 1 → Thread 1
+User 2 → Thread 2
+User 3 → Thread 3
+...
+
+If 10,000 users hit the API simultaneously:
+10,000 OS Threads
+The server may struggle.
+
+Virtual Thread:
+---------------
+Java 21 introduced:
+-------------------
+
+Thread.startVirtualThread(() -> {
+    System.out.println("Hello");
+});
+
+Virtual threads are:
+--------------------
+
+Lightweight Threads
+Managed by JVM
+Not tied 1:1 to OS threads
+How It Works
+
+Suppose a thread waits for a database response.
+
+Traditional Thread:
+-------------------
+
+Thread ---> Waiting
+(OS Thread Blocked)
+
+Memory is wasted while waiting.
+
+Virtual Thread:
+---------------
+Virtual Thread ---> Waiting
+        ↓
+JVM parks it
+
+Carrier Thread reused for another task
+
+The OS thread becomes available for other work.
+
+Example:
+--------
+Traditional:
+-------------
+ExecutorService executor =
+        Executors.newFixedThreadPool(100);
+
+Only:
+
+100 threads
+
+can work simultaneously.
+
+Virtual:
+---------
+ExecutorService executor =
+    Executors.newVirtualThreadPerTaskExecutor();
+
+Now:
+
+100,000+
+tasks
+
+can be handled efficiently.
+
+Banking Example
+
+Imagine:
+
+10000 customers
+
+checking account balances.
+
+Each request:
+
+API
+ ↓
+Database
+ ↓
+Response
+
+Most time is spent waiting for the database.
+
+Virtual threads are perfect because:
+------------------------------------
+Waiting Time = High
+CPU Usage = Low
+
+
+When to Use Traditional Threads
+-------------------------------
+Good for:
+
+Image Processing
+Video Encoding
+Mathematical Calculations
+Machine Learning
+
+CPU-intensive work.
+
+When to Use Virtual Threads
+---------------------------
+Good for:
+
+REST APIs
+Microservices
+Database Calls
+Network Calls
+File Operations
+
+I/O-intensive work.
+
+Interview Answer (Short)
+------------------------
+Traditional threads are OS-managed threads with higher memory and creation costs. Virtual threads, introduced in Java 21, are JVM-managed lightweight threads that allow applications to handle a very large number of concurrent tasks efficiently, especially for I/O-bound workloads such as REST APIs and database operations.
+
+Easy Way to Remember
+
+Think of it like this:
+----------------------
+Traditional Thread = One dedicated employee for each customer.
+Virtual Thread = A smart token system where a few employees can efficiently serve thousands of customers by switching when one customer is waiting.

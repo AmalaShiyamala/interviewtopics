@@ -1,0 +1,41 @@
+class SharedResource {
+    synchronized void printNumbers() {
+        try {
+            System.out.println("Waiting...");
+            wait(); // releases lock and waits
+            System.out.println("Resumed!");
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+
+    synchronized void resumeWork() {
+        System.out.println("Notifying...");
+        notify(); // wakes up one waiting thread
+    }
+}
+java
+Copy code
+public class NotifyExample {
+    public static void main(String[] args) {
+        SharedResource resource = new SharedResource();
+
+        Thread t1 = new Thread(() -> resource.printNumbers());
+        Thread t2 = new Thread(() -> {
+            try {
+                Thread.sleep(1000); // ensure t1 waits first
+                resource.resumeWork();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        });
+
+        t1.start();
+        t2.start();
+    }
+}
+🧾 Output:
+Copy code
+Waiting...
+Notifying...
+Resumed!

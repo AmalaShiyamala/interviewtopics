@@ -1,0 +1,89 @@
+Let’s break it into two parts:
+
+1️⃣ Agile Methodology
+2️⃣ Team Collaboration
+
+✅ What is Agile Methodology?
+
+Agile is a software development approach where:
+Work is done in small, incremental cycles called iterations (or sprints).
+Instead of building everything at once (like Waterfall), Agile delivers software in small pieces.
+
+🔥 Key Principles of Agile
+--------------------------
+Customer collaboration over contracts
+Responding to change over following a plan
+Working software over documentation
+Individuals & interactions over processes
+
+✅ Popular Agile Frameworks
+----------------------------
+Scrum
+Kanban
+
+Most companies use Scrum.
+------------------------
+🔥 Scrum Process
+Sprint (2–_SOCIAL)**
+
+Usually עצמי 2 weeks
+
+Inside sprint:
+--------------
+1️⃣ Sprint Planning
+2️⃣ Daily Standup (15 min meeting)
+3️⃣ Development
+4️⃣ Testing
+5️⃣ Sprint Review
+6️⃣ Retrospective
+
+👥 Agile Roles
+| Role             | Responsibility       |
+| ---------------- | -------------------- |
+| Product Owner    | Defines requirements |
+| Scrum Master     | Facilitates process  |
+| Development Team | Builds the product   |
+
+✅ What is Team Collaboration?
+==============================
+Team collaboration means:
+
+Developers, testers, designers, and business people work closely together.
+Instead of working separately, everyone communicates daily.
+
+🔥 Tools Used for Collaboration
+
+Jira – Task tracking
+Confluence – Documentation
+Slack – Communication
+Git – Code collaboration
+
+🎯 Example in Your Spring Boot Project
+
+Suppose you are building:
+
+Student Management System
+
+Backend → You (Spring Boot)
+
+Frontend → Another developer (Angular)
+
+QA → Tester
+
+In Agile:
+----------
+Work divided into stories
+Everyone updates progress daily
+Code reviewed through pull requests
+Feedback implemented quickly
+
+🔥 Benefits of Agile + Collaboration
+------------------------------------
+✔ Faster delivery
+✔ Better communication
+✔ Early bug detection
+✔ Continuous improvement
+
+🎯 Interview Short Answer
+-------------------------
+Agile is an iterative development methodology where software is built in small increments with continuous feedback. Team collaboration ensures developers, testers, and stakeholders work closely to deliver high-quality software.

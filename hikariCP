@@ -1,0 +1,115 @@
+What is Hikari Connection Pool?
+HikariCP is a:
+High-performance JDBC Connection Pool
+used in Spring Boot applications to manage database connections efficiently.
+It is the:
+default connection pool in Spring Boot
+
+Why Connection Pool is Needed?
+Creating a database connection is expensive.
+Without connection pool:
+Every request creates new DB connection
+This causes:
+
+
+Slow performance
+
+
+High memory usage
+
+
+Increased DB load
+
+
+
+Solution → Connection Pool
+Connection pool maintains:
+Ready-to-use database connections
+instead of creating new ones every time.
+
+Flow Without Connection Pool
+Request   ↓Create DB Connection   ↓Execute Query   ↓Close Connection
+Very slow.
+
+Flow With HikariCP
+Application Starts   ↓Hikari creates connection pool   ↓Request comes   ↓Connection taken from pool   ↓Query executed   ↓Connection returned to pool
+Fast and efficient.
+
+Why HikariCP is Popular?
+FeatureBenefitVery FastHigh performanceLightweightLow memory usageReliableStable under loadAuto-managementHandles idle connectionsDefault in Spring BootNo extra setup needed
+
+Real-Time Example
+Suppose:
+1000 users hit API simultaneously
+Without pool:
+1000 new DB connections created
+Database may crash.
+
+With HikariCP:
+Reuse existing connections
+Example:
+Pool Size = 20
+Only 20 connections reused efficiently.
+
+Default in Spring Boot
+Spring Boot automatically configures:
+HikariCP
+when using:
+spring-boot-starter-data-jpa
+
+Maven Dependency
+Usually already included.
+<dependency>    <groupId>org.springframework.boot</groupId>    <artifactId>        spring-boot-starter-data-jpa    </artifactId></dependency>
+
+Hikari Configuration
+application.properties
+spring.datasource.url=jdbc:mysql://localhost:3306/orderdbspring.datasource.username=rootspring.datasource.password=root# HikariCP Settingsspring.datasource.hikari.maximum-pool-size=10spring.datasource.hikari.minimum-idle=5spring.datasource.hikari.idle-timeout=30000spring.datasource.hikari.connection-timeout=20000spring.datasource.hikari.max-lifetime=1800000
+
+Important Properties
+PropertyMeaningmaximum-pool-sizeMax DB connectionsminimum-idleMinimum idle connectionsidle-timeoutClose unused connectionconnection-timeoutWait time for connectionmax-lifetimeMaximum connection lifetime
+
+Internal Working
+HikariCP manages:
+
+
+Active connections
+
+
+Idle connections
+
+
+Timeout handling
+
+
+Connection reuse
+
+
+Leak detection
+
+
+
+Example API Flow
+REST API Request      ↓Service Layer      ↓Repository Layer      ↓HikariCP provides DB connection      ↓Execute SQL Query      ↓Connection returned to pool
+
+Benefits in Microservices
+HikariCP helps:
+
+
+High throughput
+
+
+Faster APIs
+
+
+Reduced DB overhead
+
+
+Better scalability
+
+
+Especially important in:
+Spring Boot Microservices
+
+Interview Answer
+
+“HikariCP is a high-performance JDBC connection pool used in Spring Boot for efficient database connection management. Instead of creating new database connections for every request, it reuses existing connections from a pool, improving performance, scalability, and resource utilization. Spring Boot uses HikariCP as the default connection pool.”

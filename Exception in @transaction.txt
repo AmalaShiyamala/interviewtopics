@@ -1,0 +1,142 @@
+what are the exceptions we are facing in using @transactional
+
+In Spring Boot, @Transactional is used to manage database transactions. During interviews, a common question is:
+
+"What issues/exceptions have you faced while using @Transactional?"
+
+1. UnexpectedRollbackException
+
+Occurs when an exception is caught inside a transaction, but Spring has already marked the transaction for rollback.
+
+@Transactional
+public void saveData() {
+    try {
+        employeeRepo.save(emp);
+        throw new RuntimeException("Error");
+    } catch (Exception e) {
+        // Exception handled
+    }
+}
+
+Exception:
+
+UnexpectedRollbackException:
+Transaction rolled back because it has been marked as rollback-only
+2. LazyInitializationException
+
+Occurs when a lazy-loaded entity is accessed outside the transaction/session.
+
+Employee emp = employeeRepo.findById(1L).get();
+System.out.println(emp.getAddresses());
+
+If addresses is LAZY loaded and transaction is closed:
+
+org.hibernate.LazyInitializationException
+3. TransactionRequiredException
+
+Occurs when update/delete queries execute without a transaction.
+
+@Query("update Employee e set e.salary=?1 where e.id=?2")
+void updateSalary(double salary, Long id);
+
+Without @Transactional:
+
+javax.persistence.TransactionRequiredException
+4. CannotCreateTransactionException
+
+Occurs when Spring cannot obtain a database connection.
+
+Reasons:
+
+Database down
+Wrong URL
+Connection pool exhausted
+CannotCreateTransactionException
+5. DataIntegrityViolationException
+
+Occurs when database constraints are violated.
+
+Examples:
+
+Duplicate unique key
+Foreign key violation
+NOT NULL violation
+DataIntegrityViolationException
+6. DeadlockLoserDataAccessException
+
+Occurs when two transactions lock resources in different order.
+
+Transaction A:
+
+update Account1
+update Account2
+
+Transaction B:
+
+update Account2
+update Account1
+
+Result:
+
+DeadlockLoserDataAccessException
+7. PessimisticLockException
+
+Occurs when using pessimistic locking and another transaction already holds the lock.
+
+@Lock(LockModeType.PESSIMISTIC_WRITE)
+
+Exception:
+
+PessimisticLockException
+8. OptimisticLockException
+
+Occurs when using versioning.
+
+@Version
+private Long version;
+
+Two users update the same record simultaneously.
+
+OptimisticLockException
+9. Rollback Not Happening
+
+A very common real-world issue.
+
+@Transactional
+public void save() {
+    throw new IOException();
+}
+
+By default Spring rolls back only for:
+
+RuntimeException
+Error
+
+Not for checked exceptions like:
+
+IOException
+SQLException
+Exception
+
+Solution:
+
+@Transactional(rollbackFor = Exception.class)
+10. Self Invocation Problem
+@Service
+public class EmployeeService {
+
+    public void method1() {
+        method2();
+    }
+
+    @Transactional
+    public void method2() {
+        // transaction not applied
+    }
+}
+
+Because Spring AOP proxy is bypassed.
+
+Interview Answer (5+ Years)
+
+While working with @Transactional, I have encountered issues such as UnexpectedRollbackException, LazyInitializationException, TransactionRequiredException, connection-related CannotCreateTransactionException, constraint violations (DataIntegrityViolationException), deadlocks, optimistic locking conflicts, and rollback issues with checked exceptions. I also faced the self-invocation problem where @Transactional did not work because the method was called within the same class, bypassing the Spring proxy mechanism.

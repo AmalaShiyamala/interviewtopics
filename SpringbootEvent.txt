@@ -1,0 +1,44 @@
+Spring boot Application Event:
+-----------------------------
+
+
+										  ApplicationStartingEvent
+													  |
+													  |
+													  |  Triggered before any operation begins when calling SpringApplication.run()
+	      Fired after creating the environment object |
+													  |
+										  ApplicationEnvironmentPreparedEvent
+													  |
+													  |
+													  |  but before loading external configurations.
+													  |
+	Occurs after identifying and instantiating the IoC container
+													  | 
+										  ApplicationPreparedEvent
+													  |
+													  |
+													  | , but before instantiating bean definitions.
+													  |
+	Published after the IoC container finishes instantiating all bean definitions.												  
+	                                                  |		  
+										  ApplicationStartedEvent			  
+													  |
+													  |
+	Triggered after executing CommandLineRunners 	  |  
+			and ApplicationRunners					  |
+													  |		  
+										  ApplicationReadyEvent
+													  |
+													  |
+													  | but before returning the IoC container   reference.
+													  |
+													  |	
+										  ApplicationFailedEvent
+													  |
+													  |
+													  |Published if any failures occur during startup, leading to application termination.
+													  |
+													  |         
+															   
+											  

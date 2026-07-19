@@ -1,0 +1,222 @@
+what is the difference between spring and spring boot
+Fast answer
+
+Spring and Spring Boot are related, but they serve different purposes.
+
+1. Spring Framework
+
+Spring Framework
+
+Spring is a Java framework used to build enterprise applications.
+
+It provides features such as:
+
+Dependency Injection (DI)
+Aspect-Oriented Programming (AOP)
+Transaction management
+MVC web framework
+Database integration
+Security support
+
+With Spring, developers need to:
+
+Configure many things manually
+Manage dependencies explicitly
+Set up web servers separately (like Tomcat)
+Example in Spring
+
+You often configure:
+
+XML files or Java configuration classes
+DispatcherServlet
+View resolvers
+Database beans
+
+So, development can involve a lot of boilerplate setup.
+
+2. Spring Boot
+
+Spring Boot
+
+Spring Boot is built on top of Spring Framework.
+
+Its goal is to:
+
+Simplify Spring application development
+Reduce configuration
+Enable rapid development
+
+Spring Boot provides:
+
+Auto-configuration
+Embedded servers (Tomcat, Jetty)
+Starter dependencies
+Production-ready features (metrics, health checks)
+Example in Spring Boot
+
+You can create a REST API with very little configuration:
+
+@SpringBootApplication
+public class MyApp {
+    public static void main(String[] args) {
+        SpringApplication.run(MyApp.class, args);
+    }
+}
+
+No need to:
+
+Configure Tomcat manually
+Write large XML configs
+Manage many dependencies individually
+Key Differences
+Feature	Spring	Spring Boot
+Purpose	Full framework	Simplifies Spring
+Configuration	Manual	Auto-configuration
+Server setup	External server needed	Embedded server
+Setup time	More	Less
+XML configuration	Common	Minimal
+Dependency management	Manual	Starter dependencies
+Development speed	Slower	Faster
+Best for	Complex custom setups	Rapid application development
+Simple Analogy
+Spring Framework = Building a car from parts
+Spring Boot = Getting a ready-to-drive car with defaults already configured
+When to Use Which
+Use Spring Framework when:
+You need full control over configuration
+Working on legacy enterprise systems
+Highly customized architecture
+Use Spring Boot when:
+Building microservices
+Creating REST APIs
+Developing cloud-native apps
+You want faster development
+
+Today, most new Spring projects use Spring Boot because it makes development much easier while still using the power of the Spring Framework underneath.
+
+what is auto configuration
+Auto Configuration in Spring Boot
+
+Spring Boot Auto Configuration Documentation
+
+Auto-configuration is a feature in Spring Boot that automatically configures your application based on:
+
+Dependencies present in the project
+Configuration properties
+Existing beans
+
+It reduces manual configuration work.
+
+Simple Definition
+
+Spring Boot says:
+
+“Based on the libraries you added, I will automatically create and configure required beans for you.”
+
+Example
+
+Suppose you add this dependency:
+
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-web</artifactId>
+</dependency>
+
+Spring Boot automatically:
+
+Configures DispatcherServlet
+Starts embedded Tomcat
+Sets up Spring MVC
+Configures JSON converter (Jackson)
+
+You do not manually configure these.
+
+Without Auto Configuration (Traditional Spring)
+
+You must manually configure:
+
+Tomcat server
+Servlet mappings
+MVC configuration
+Beans
+
+Example:
+
+@Configuration
+@EnableWebMvc
+public class WebConfig {
+}
+
+And many more configurations.
+
+With Auto Configuration (Spring Boot)
+
+Just add dependency and write controller:
+
+@RestController
+public class HelloController {
+
+    @GetMapping("/hello")
+    public String hello() {
+        return "Hello";
+    }
+}
+
+Spring Boot configures the rest automatically.
+
+How It Works Internally
+
+Main annotation:
+
+@SpringBootApplication
+
+This internally contains:
+
+@EnableAutoConfiguration
+
+@EnableAutoConfiguration tells Spring Boot:
+
+Check classpath
+Detect dependencies
+Configure beans automatically
+Real Example
+
+If MySQL dependency exists:
+
+mysql-connector-j
+
+Spring Boot automatically configures:
+
+DataSource
+JDBC connection
+Transaction manager
+
+Using properties from:
+
+spring.datasource.url=
+spring.datasource.username=
+spring.datasource.password=
+Advantages
+Benefit	Description
+Less boilerplate	Fewer configuration files
+Faster development	Quick setup
+Easy microservices	Minimal setup needed
+Convention over configuration	Smart defaults
+Can We Override Auto Configuration?
+
+Yes.
+
+You can customize or replace default beans.
+
+Example:
+
+@Bean
+public ObjectMapper objectMapper() {
+    return new ObjectMapper();
+}
+
+Your custom bean overrides default configuration.
+
+Interview One-Line Answer
+
+Auto-configuration in Spring Boot automatically configures application components based on project dependencies and classpath settings, reducing manual configuration.

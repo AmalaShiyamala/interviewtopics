@@ -1,0 +1,121 @@
+1. Convert Stream → Collection:
+===============================
+✅ toList():
+-----------
+👉 Collect elements into a List
+list.stream().collect(Collectors.toList());
+
+✅ toSet():
+----------
+👉 Removes duplicates, stores in Set
+list.stream().collect(Collectors.toSet());
+
+✅ toMap():
+----------
+👉 Convert to key-value map
+list.stream().collect(Collectors.toMap(    e -> e.getId(),    e -> e.getName()));
+
+🔹 2. Convert Stream → String:
+==============================
+✅ joining():
+------------
+👉 Combine elements into a single string
+stream.collect(Collectors.joining(","));
+Variants:
+
+
+joining() → no separator
+
+
+joining(",") → delimiter
+
+
+joining(",", "{", "}") → prefix + suffix
+
+
+
+🔹 3. Grouping & Partitioning:
+==============================
+✅ groupingBy():
+----------------
+👉 Group elements based on a key
+Map<String, List<Employee>> map =    list.stream().collect(Collectors.groupingBy(Employee::getDept));
+
+✅ partitioningBy():
+--------------------
+👉 Split into 2 groups (true/false)
+Map<Boolean, List<Integer>> map =    list.stream().collect(Collectors.partitioningBy(x -> x % 2 == 0));
+
+🔹 4. Counting & Aggregation:
+============================
+✅ counting():
+-------------
+👉 Count elements
+long count = stream.collect(Collectors.counting());
+
+✅ summingInt(), summingDouble():
+--------------------------------
+👉 Sum values
+int sum = list.stream().collect(Collectors.summingInt(x -> x));
+
+✅ averagingInt():
+-----------------
+👉 Average
+double avg = list.stream().collect(Collectors.averagingInt(x -> x));
+
+✅ maxBy() / minBy():
+---------------------
+👉 Find max/min
+Optional<Integer> max =    list.stream().collect(Collectors.maxBy(Integer::compare));
+
+✅ summarizingInt():
+--------------------
+👉 Gives all stats together (count, sum, avg, min, max)
+IntSummaryStatistics stats =    list.stream().collect(Collectors.summarizingInt(x -> x));
+
+🔹 5. Transformation:
+=====================
+✅ mapping():
+-------------
+👉 Transform before collecting
+list.stream().collect(    Collectors.mapping(Employee::getName, Collectors.toList()));
+
+✅ collectingAndThen():
+-----------------------
+
+👉 Apply extra logic after collection
+list.stream().collect(    Collectors.collectingAndThen(Collectors.toList(), l -> l.size()));
+
+🔹 6. Advanced (Less commonly used):
+===================================
+🔸 reducing():
+-------------
+👉 Custom reduction logic
+(similar to reduce() but used inside collect)
+
+🔸 flatMapping() (Java 9+):
+---------------------------
+👉 Flatten nested structure during collect
+
+🔸 filtering() (Java 9+):
+------------------------
+👉 Filter inside collector
+
+🧠 Big Picture (Very Important)
+Think like this:
+CategoryPurposetoList/set/mapConvert to collectionjoiningConvert to StringgroupingByGroup datapartitioningBySplit into 2 groupscountingCount elementssumming/avgDo math operationsmappingTransform data
+
+🎯 Interview Ready Answer
+👉 “Collectors provides many methods (40+), mainly used for converting streams to collections, grouping, partitioning, aggregation (count/sum/avg), string joining, and transformations.”
+
+If you want next level clarity, I can give:
+
+
+🔥 Real-time employee examples (very common in interviews)
+
+
+🧪 Differences: map vs collect vs reduce
+
+
+⚡ When NOT to use Collectors (important mistake)
+

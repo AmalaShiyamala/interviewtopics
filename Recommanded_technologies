@@ -1,0 +1,12 @@
+| Component         | Technology            |
+| ----------------- | --------------------- |
+| Backend           | Java + Spring Boot    |
+| Database          | MySQL/PostgreSQL      |
+| Messaging         | Kafka/RabbitMQ        |
+| Service Discovery | Eureka                |
+| API Gateway       | Spring Cloud Gateway  |
+| Containerization  | Docker                |
+| Monitoring        | Prometheus + Grafana  |
+| Security          | JWT + Spring Security |
+
+

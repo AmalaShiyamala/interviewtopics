@@ -1,0 +1,81 @@
+In Java, implicitly means:
+
+Automatically by the compiler or JVM, without you writing the code explicitly.
+
+Example 1: Implicit Type Conversion
+int a = 10;
+double b = a;   // implicit conversion
+
+Here Java automatically converts int to double.
+
+Equivalent to:
+
+double b = (double) a;
+
+But you didn't write the cast, so it's implicit.
+
+Example 2: Calling Parent Constructor Implicitly
+class Parent {
+    Parent() {
+        System.out.println("Parent Constructor");
+    }
+}
+
+class Child extends Parent {
+    Child() {
+        System.out.println("Child Constructor");
+    }
+}
+
+When you create:
+
+new Child();
+
+Java automatically inserts:
+
+super();
+
+inside the child constructor.
+
+Child() {
+    super(); // added implicitly
+    System.out.println("Child Constructor");
+}
+
+Output:
+
+Parent Constructor
+Child Constructor
+Example 3: Default Constructor
+class Employee {
+}
+
+Even though you didn't write a constructor, Java creates one implicitly:
+
+class Employee {
+    Employee() {
+    }
+}
+Interview Definition
+
+Implicitly means an action performed automatically by Java (compiler or JVM) without the programmer explicitly writing the code.
+
+Implicit vs Explicit
+
+Implicit	Explicit
+Done automatically	Done by programmer
+No extra code needed	Requires code
+double d = 10;	double d = (double)10;
+super() added automatically	super() written manually
+
+This term often comes up in topics like:
+
+Type casting
+Constructors
+Object creation
+Interface methods
+Autoboxing/Unboxing
+
+For example, autoboxing is another implicit conversion:
+
+Integer num = 10;  // int → Integer implicitly

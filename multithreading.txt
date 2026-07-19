@@ -1,0 +1,768 @@
+What is Multithreading?
+=======================
+Multithreading means executing multiple threads (tasks) concurrently within a single process.
+
+👉 A thread = smallest unit of execution
+
+eg:
+==
+Watching video + Downloading file + Listening music
+
+👉 All happen at the same time → multithreading
+
+Why Multithreading?
+===================
+✔ Improves performance
+✔ Better CPU utilization
+✔ Faster execution
+✔ Handles multiple users (web apps)
+
+Process vs Thread:
+==================
+
+| Process         | Thread        |
+| --------------- | ------------- |
+| Heavyweight     | Lightweight   |
+| Separate memory | Shared memory |
+| Slow            | Fast          |
+| Independent     | Dependent     |
+
+What is a Process?
+===================
+A process is a program in execution.
+
+👉 When you run a program → it becomes a process
+
+A process is an independent program in execution with its own memory space. It is managed by the operating system and can contain multiple threads that share resources within the process.
+
+Example:
+---------
+Chrome browser running → Process  
+Notepad running → Process  
+Java application → Process
+
+👉 Each of these is a separate process
+
+Process Structure
+=================
+A process has its own memory space:
+
+Process Memory:
+---------------
+Code (Program)
+Data
+Heap
+Stack
+Registers
+
+Important:
+==========
+1. Each process has independent memory
+2. One process cannot directly access another process memory
+
+
+Process Lifecycle:
+==================
+NEW → READY → RUNNING → WAITING → TERMINATED
+
+
+Example Flow:
+=============
+You open a Java program
+        ↓
+OS creates a process
+        ↓
+JVM runs inside process
+        ↓
+Threads execute inside process
+
+
+Simple Analogy:
+===============
+👉 Process = House 🏠
+👉 Thread = People inside house 👨‍👩‍👧‍👦
+
+Each house has its own space
+
+People share the same house resources
+
+
+Ways to Create Thread:
+======================
+1. Extending Thread class:
+--------------------------
+class MyThread extends Thread {
+    public void run() {
+        System.out.println("Thread running");
+    }
+}
+
+MyThread t = new MyThread();
+t.start();
+
+2️.Implementing Runnable (BEST):
+===============================
+class MyTask implements Runnable {
+    public void run() {
+        System.out.println("Running...");
+    }
+}
+
+Thread t = new Thread(new MyTask());
+t.start();
+
+
+3️.Using Lambda (Java 8):
+========================
+new Thread(() -> System.out.println("Thread")).start();
+
+Thread Life Cycle:
+=================
+NEW → RUNNABLE → RUNNING → WAITING → TERMINATED
+
+1. NEW (Thread Created):
+========================
+👉 Thread object is created but not started yet
+
+Thread t = new Thread();
+Thread is in memory
+Not eligible for CPU execution
+
+2️.RUNNABLE (Ready State)
+========================
+👉 After calling start()
+t.start();
+   1. Thread is ready to run
+   2. Waiting for CPU scheduling
+   3. Managed by Thread Scheduler
+   
+3. RUNNING (Executing):
+======================
+👉 When CPU gives chance to thread
+
+run() method is executing
+Only one thread runs at a time per core
+
+💡 Note: Java does NOT explicitly separate RUNNABLE & RUNNING internally, but conceptually we explain like this.   
+
+
+4️. WAITING / BLOCKED / TIMED_WAITING:
+=====================================
+👉 Thread is alive but not running
+
+🔹 WAITING
+
+Waiting indefinitely
+
+obj.wait();
+t.join();
+
+TIMED_WAITING:
+=============
+Waiting for specific time
+
+Thread.sleep(1000);
+
+BLOCKED
+========
+Waiting for lock (synchronization)
+
+synchronized(obj) {
+    // if another thread holds lock → BLOCKED
+}
+
+You cannot directly replace sleep() with wait() anywhere. -> if you are trying use then will get IllegalMonitorStateException error.
+========================================================
+Because wait() has rules.
+==========================
+⚠️ Rule of wait()
+=================
+👉 wait() must be used:
+
+Inside a synchronized block
+On an object (lock)
+It releases the lock and waits
+
+
+class Test {
+    public static void main(String[] args) {
+
+        Object lock = new Object(); // shared object
+
+        Thread t = new Thread(() -> {
+            synchronized (lock) {
+                try {
+                    System.out.println("Thread going to WAIT");
+                    lock.wait(); // WAITING state
+                    System.out.println("Thread resumed");
+                } catch (Exception e) {}
+            }
+        });
+
+        System.out.println(t.getState()); // NEW
+
+        t.start();
+
+        try { Thread.sleep(1000); } catch (Exception e) {}
+
+        synchronized (lock) {
+            System.out.println("Main thread notifying...");
+            lock.notify(); // wakes up thread
+        }
+    }
+}
+
+TERMINATED (Dead State):
+=======================
+👉 Thread execution completed
+
+run() method finished
+Cannot restart thread ❌
+t.start(); // ❌ cannot restart after termination
+
+
+Flow Diagram:
+=============
+NEW
+  ↓ start()
+RUNNABLE
+  ↓ CPU
+RUNNING
+  ↓
+WAITING / BLOCKED / TIMED_WAITING
+  ↓ (notify / lock release / time over)
+RUNNABLE
+  ↓
+TERMINATED
+
+Real-Time Example:
+==================
+class Test {
+    public static void main(String[] args) {
+
+        Thread t = new Thread(() -> {
+            System.out.println("Running...");
+            try {
+                Thread.sleep(2000); // TIMED_WAITING
+            } catch (Exception e) {}
+            System.out.println("Finished");
+        });
+
+        System.out.println(t.getState()); // NEW
+
+        t.start(); // RUNNABLE
+
+        System.out.println(t.getState()); // RUNNABLE/RUNNING
+    }
+}
+
+
+Important Methods:
+==================
+
+| Method  | Use                   |
+| ------- | --------------------- |
+| start() | Start thread          |
+| run()   | Thread logic          |
+| sleep() | Pause                 |
+| join()  | Wait for thread       |
+| yield() | Give chance to others |
+
+
+Synchronization (Very Important):
+=================================
+👉 When multiple threads access shared data → issues occur
+
+Synchronization is a mechanism to control access to shared resources so that only one thread can access it at a time.
+
+One resource (object/critical section) can be accessed by only ONE thread at a time.
+
+❌ Not: “one thread can access one resource”
+✔ Correct: “one resource allows only one thread at a time”
+
+How Synchronization Works:
+=========================
+👉 Every object in Java has a lock (monitor)
+
+When a thread enters a synchronized block:
+It acquires the lock
+Other threads:
+Must wait (BLOCKED)
+
+Types of Synchronization:
+=========================
+
+1. Method Level Synchronization:
+================================
+
+synchronized void increment() {
+    count++;
+}
+
+Locks the current object (this)
+
+
+2️. Block Level Synchronization:
+===============================
+void increment() {
+    synchronized (this) {
+        count++;
+    }
+}
+
+👉 More flexible (locks only part of code)
+
+3️ .Static Synchronization:
+==========================
+static synchronized void display() {
+    // lock on class object
+}
+👉 Locks Class level, not object
+
+real time example:
+==================
+
+class Counter {
+    int count = 0;
+
+    synchronized void increment() {
+        count++;
+    }
+}
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+
+        Counter c = new Counter();
+
+        Thread t1 = new Thread(() -> {
+            for (int i = 0; i < 1000; i++) c.increment();
+        });
+
+        Thread t2 = new Thread(() -> {
+            for (int i = 0; i < 1000; i++) c.increment();
+        });
+
+        t1.start();
+        t2.start();
+
+        t1.join();
+        t2.join();
+
+        System.out.println(c.count);
+    }
+}   // output 2000
+
+🔁 Thread States with Synchronization
+====================================
+When one thread holds lock: ->  Other thread → BLOCKED
+
+Problems with Synchronization:
+=============================
+❌ 1. Deadlock
+================
+Two threads waiting for each other forever
+
+❌ 2. Performance Issue
+=======================
+Too much locking → slow execution
+
+Best Practices:
+==============
+✔ Use synchronized block instead of method
+✔ Keep critical section small
+✔ Avoid unnecessary locks
+
+
+Inter-thread Communication:
+===========================
+Methods:
+========
+wait()
+notify()
+notifyAll()
+
+
+synchronized(obj) {
+    obj.wait();
+    obj.notify();
+}
+
+
+Executor Framework (Modern Way):
+===============================
+
+👉 Executor Framework is a high-level API to manage and control threads efficiently.
+
+
+
+Instead of creating threads manually:
+=====================================
+
+Instead of:
+
+new Thread(...).start();
+
+We use:
+=======
+ExecutorService executor = Executors.newFixedThreadPool(2);
+executor.submit(task);
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+ExecutorService executor = Executors.newFixedThreadPool(5);
+
+executor.submit(() -> {
+    System.out.println("Task running");
+});
+
+executor.shutdown();
+
+
+Problem with Traditional Threads:
+=================================
+new Thread(task).start();
+
+Issues:
+======
+Creates too many threads ❌
+No reuse ❌
+Hard to manage ❌
+Performance issues ❌
+
+Solution: Executor Framework:
+=============================
+👉 Introduced in Java 5 (java.util.concurrent)
+----------------------------------------------
+✔ Thread pooling
+✔ Better performance
+✔ Easy management
+✔ Scalable
+
+Core Components:
+================
+1️. Executor (Interface):
+========================
+void execute(Runnable command);
+
+👉 Basic interface to run tasks
+
+2️. ExecutorService (Main Interface):
+====================================
+ExecutorService executor = Executors.newFixedThreadPool(2);
+
+👉 Provides:
+
+submit()
+shutdown()
+invokeAll()
+
+3️. Executors (Utility Class):
+============================
+
+👉 Factory methods to create thread pools
+
+
+Types of Thread Pools:
+===========================
+
+1️. Fixed Thread Pool:
+======================
+ExecutorService executor = Executors.newFixedThreadPool(2);
+
+👉 Fixed number of threads
+👉 Reuses threads
+
+2️. Cached Thread Pool:
+======================
+ExecutorService executor = Executors.newCachedThreadPool();
+
+👉 Creates threads as needed
+👉 Reuses idle threads
+
+3️ .Single Thread Executor:
+==========================
+ExecutorService executor = Executors.newSingleThreadExecutor();
+
+👉 Only one thread
+👉 Executes tasks sequentially
+
+4️. Scheduled Thread Pool:
+==========================
+ScheduledExecutorService executor = Executors.newScheduledThreadPool(2);
+
+👉 Run tasks after delay or periodically
+
+basic eg:
+=========
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+
+        ExecutorService executor = Executors.newFixedThreadPool(2);
+
+        Runnable task = () -> {
+            System.out.println(Thread.currentThread().getName());
+        };
+
+        executor.submit(task);
+        executor.submit(task);
+        executor.submit(task);
+
+        executor.shutdown();
+    }
+}
+
+🔁 What happens internally?
+=============================
+Task submitted → Thread pool picks → Executes → Reuses thread
+
+Runnable vs Callable
+=====================
+Runnable (No return)
+No exception
+Runnable task = () -> System.out.println("Task");
+
+Callable (Returns value)"
+========================
+Callable<Integer> task = () -> 10;
+Can throw exception
+
+Future (Get result):
+====================
+Future<Integer> result = executor.submit(task);
+System.out.println(result.get());
+
+
+
+Example with Callable:
+======================
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+
+        ExecutorService executor = Executors.newFixedThreadPool(2);
+
+        Callable<Integer> task = () -> {
+            return 100;
+        };
+
+        Future<Integer> future = executor.submit(task);
+
+        System.out.println(future.get());
+
+        executor.shutdown();
+    }
+}
+
+
+
+Important Methods:
+==================
+
+| Method        | Description              |
+| ------------- | ------------------------ |
+| submit()      | Submit task              |
+| execute()     | Run task (no return)     |
+| shutdown()    | Stop accepting new tasks |
+| shutdownNow() | Stop immediately         |
+| get()         | Get result (blocks)      |
+
+
+Thread Pool (Important):
+=======================
+👉 Reuse threads instead of creating new ones
+
+✔ Improves performance
+✔ Controls number of threads
+
+
+
+Differnce between the virtual thread vs traditional thread:
+===========================================================
+
+
+| Feature           | Traditional Thread (Platform Thread) | Virtual Thread            |
+| ----------------- | ------------------------------------ | ------------------------- |
+| Introduced        | Since Java 1.0                       | Java 21 (final)           |
+| Managed By        | Operating System                     | JVM                       |
+| Memory Usage      | High                                 | Very Low                  |
+| Creation Cost     | Expensive                            | Cheap                     |
+| Number of Threads | Thousands can be difficult           | Millions are possible     |
+| Blocking I/O      | Blocks OS thread                     | JVM can unmount and reuse |
+| Best For          | CPU-intensive tasks                  | I/O-intensive tasks       |
+| Scalability       | Limited                              | Very High                 |
+
+
+Traditional Thread:
+------------------
+When you create:
+----------------
+Thread t = new Thread(() -> {
+    System.out.println("Hello");
+});
+
+t.start();
+
+Java creates an OS thread.
+
+Problem
+
+Each thread requires:
+----------------------
+Memory
+Stack Space
+OS Scheduling
+Context Switching
+
+Suppose:
+---------
+10,000 Users
+
+Then:
+----
+10,000 Threads
+
+This consumes a lot of memory and CPU.
+
+Real Example
+--------------
+Imagine an Employee API:
+
+@GetMapping("/employee")
+public Employee getEmployee() {
+    callDatabase();
+}
+
+Request Flow:
+-------------
+User 1 → Thread 1
+User 2 → Thread 2
+User 3 → Thread 3
+...
+
+If 10,000 users hit the API simultaneously:
+10,000 OS Threads
+The server may struggle.
+
+Virtual Thread:
+--------------
+Java 21 introduced:
+-------------------
+
+Thread.startVirtualThread(() -> {
+    System.out.println("Hello");
+});
+
+Virtual threads are:
+--------------------
+
+Lightweight Threads
+Managed by JVM
+Not tied 1:1 to OS threads
+How It Works
+
+Suppose a thread waits for a database response.
+
+Traditional Thread:
+-------------------
+
+Thread ---> Waiting
+(OS Thread Blocked)
+
+Memory is wasted while waiting.
+
+Virtual Thread:
+---------------
+Virtual Thread ---> Waiting
+        ↓
+JVM parks it
+
+Carrier Thread reused for another task
+
+The OS thread becomes available for other work.
+
+Example:
+--------
+Traditional:
+-------------
+ExecutorService executor =
+        Executors.newFixedThreadPool(100);
+
+Only:
+
+100 threads
+
+can work simultaneously.
+
+Virtual:
+---------
+ExecutorService executor =
+    Executors.newVirtualThreadPerTaskExecutor();
+
+Now:
+
+100,000+
+tasks
+
+can be handled efficiently.
+
+Banking Example
+
+Imagine:
+
+10000 customers
+
+checking account balances.
+
+Each request:
+
+API
+ ↓
+Database
+ ↓
+Response
+
+Most time is spent waiting for the database.
+
+Virtual threads are perfect because:
+
+Waiting Time = High
+CPU Usage = Low
+
+
+When to Use Traditional Threads
+-------------------------------
+Good for:
+
+Image Processing
+Video Encoding
+Mathematical Calculations
+Machine Learning
+
+CPU-intensive work.
+
+When to Use Virtual Threads
+---------------------------
+Good for:
+
+REST APIs
+Microservices
+Database Calls
+Network Calls
+File Operations
+
+I/O-intensive work.
+
+Interview Answer (Short)
+
+Traditional threads are OS-managed threads with higher memory and creation costs. Virtual threads, introduced in Java 21, are JVM-managed lightweight threads that allow applications to handle a very large number of concurrent tasks efficiently, especially for I/O-bound workloads such as REST APIs and database operations.
+
+Easy Way to Remember
+
+Think of it like this:
+
+Traditional Thread = One dedicated employee for each customer.
+Virtual Thread = A smart token system where a few employees can efficiently serve thousands of customers by switching when one customer is waiting.

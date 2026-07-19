@@ -1,0 +1,146 @@
+What is Pagination?
+===================
+Pagination is the process of dividing a large number of records into smaller pages instead of returning all records at once.
+
+Example
+-------
+Suppose your employee table has 10,000 records.
+
+❌ Without Pagination:
+---------------------
+GET /employees
+
+Returns all 10,000 records, which:
+
+Increases response time
+Consumes more memory
+Increases network traffic
+
+✅ With Pagination:
+
+GET /employees?page=0&size=10
+
+Returns only the first 10 records.
+
+GET /employees?page=1&size=10
+
+Returns the next 10 records.
+
+Spring Boot Pagination:
+-----------------------
+Repository:
+-----------
+public interface EmployeeRepository
+        extends JpaRepository<Employee, Long> {
+}
+
+JpaRepository already provides pagination support.
+
+Service:
+--------
+Page<Employee> employees =
+        employeeRepository.findAll(
+            PageRequest.of(0, 5)
+        );
+0 → Page number (first page)
+5 → Number of records per page
+
+Controller:
+-----------
+@GetMapping("/employees")
+public Page<Employee> getEmployees(
+        @RequestParam int page,
+        @RequestParam int size) {
+
+    return employeeRepository.findAll(
+            PageRequest.of(page, size));
+}
+API Call:
+---------
+GET /employees?page=0&size=5
+
+Pagination with Sorting:
+------------------------
+PageRequest pageRequest =
+        PageRequest.of(
+            0,
+            5,
+            Sort.by("name").ascending()
+        );
+
+Page<Employee> page = employeeRepository.findAll(pageRequest);
+
+Return Type: Page
+Page<Employee> page =
+        employeeRepository.findAll(
+                PageRequest.of(0, 5));
+
+Useful methods:
+-----------------
+page.getContent();
+page.getTotalPages();
+page.getTotalElements();
+page.getNumber();
+page.getSize();
+
+Sample Response:
+----------------
+{
+  "content": [
+    {
+      "id": 1,
+      "name": "Amala"
+    }
+  ],
+  "totalPages": 20,
+  "totalElements": 100,
+  "size": 5,
+  "number": 0
+}
+SQL Behind the Scenes
+
+For:
+
+PageRequest.of(0, 10)
+
+Hibernate generates something similar to:
+
+SELECT *
+FROM employee
+LIMIT 10 OFFSET 0;
+
+For page 2:
+
+SELECT *
+FROM employee
+LIMIT 10 OFFSET 10;
+
+Interview Question:
+--------------------
+Why do we use Pagination?
+-------------------------
+Answer:
+-------
+Improves performance
+Reduces memory consumption
+Reduces network traffic
+Improves user experience when displaying large datasets
+
+Difference between Page and Slice
+
+Page
+-----
+Provides total record count
+Provides total pages
+Executes an additional count query
+
+Slice
+-----
+Only knows whether the next page exists
+Better performance when total count is not required
+Slice<Employee> employees =
+        repository.findAll(
+            PageRequest.of(0, 10));
+Real-Time Example
+
+In a banking or employee management application, if there are 1 million records, returning all records in a single API call can cause performance issues. Pagination allows the client to fetch data page by page, such as 20 or 50 records at a time. This is a common expectation in Spring Boot interviews for developers with 5+ years of experience.

@@ -1,0 +1,492 @@
+What is the difference between JDK, JRE, and JVM?
+
+What are the main features of Java?
+
+Difference between ArrayList and Vector.
+
+What is method overloading vs method overriding?
+
+Difference between == and equals().
+
+What is the difference between String, StringBuilder, and StringBuffer?
+
+What is exception handling in Java?
+
+Difference between checked and unchecked exceptions.
+
+What is multithreading?
+
+Difference between wait() and sleep().
+
+
+
+1️⃣ Difference between JDK, JRE, and JVM
+JVM (Java Virtual Machine)
+
+JVM is the engine that runs Java programs.
+
+It converts bytecode (.class file) into machine code.
+
+Provides platform independence.
+
+Handles memory management and garbage collection.
+
+Example flow:
+
+Java Program (.java)
+        ↓
+Compiler
+        ↓
+Bytecode (.class)
+        ↓
+JVM executes
+JRE (Java Runtime Environment)
+
+JRE provides the environment to run Java programs.
+
+It contains:
+
+JVM
+
+Core class libraries
+
+Runtime files
+
+So JRE = JVM + Libraries
+
+JDK (Java Development Kit)
+
+JDK is used to develop Java applications.
+
+It contains:
+
+JRE
+
+Development tools like:
+
+javac (compiler)
+
+javadoc
+
+jar
+
+So:
+
+JDK = JRE + Development Tools
+JRE = JVM + Libraries
+2️⃣ Main Features of Java
+1️⃣ Platform Independent
+
+Java code can run on any system using JVM.
+
+Write Once Run Anywhere (WORA).
+
+2️⃣ Object Oriented
+
+Java follows OOP concepts:
+
+Encapsulation
+
+Inheritance
+
+Polymorphism
+
+Abstraction
+
+3️⃣ Secure
+
+Java avoids direct memory access and uses:
+
+bytecode verification
+
+security manager
+
+4️⃣ Robust
+
+Strong memory management
+
+Exception handling
+
+Garbage collection
+
+5️⃣ Multithreaded
+
+Java supports multiple threads running simultaneously.
+
+Example:
+
+Downloading
+
+Playing video
+
+Chatting
+
+6️⃣ Portable
+
+Java programs can run on different systems without modification.
+
+3️⃣ Difference between ArrayList and Vector
+Feature	ArrayList	Vector
+Synchronization	Not synchronized	Synchronized
+Performance	Faster	Slower
+Thread Safety	Not thread safe	Thread safe
+Introduced	Java 1.2	Java 1.0
+
+Example:
+
+ArrayList<String> list = new ArrayList<>();
+list.add("Java");
+
+Vector example:
+
+Vector<String> v = new Vector<>();
+v.add("Java");
+
+✔ ArrayList is preferred in modern applications.
+
+4️⃣ Method Overloading vs Method Overriding
+Method Overloading
+
+Same method name but different parameters in the same class.
+
+Example:
+
+class Calculator {
+
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    int add(int a, int b, int c) {
+        return a + b + c;
+    }
+}
+
+✔ Compile-time polymorphism.
+
+Method Overriding
+
+A child class redefines a parent class method.
+
+Example:
+
+class Animal {
+    void sound() {
+        System.out.println("Animal makes sound");
+    }
+}
+
+class Dog extends Animal {
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+✔ Runtime polymorphism.
+
+5️⃣ Difference between == and equals()
+==
+
+Compares memory addresses
+
+Checks if two references point to same object
+
+Example:
+
+String a = new String("Java");
+String b = new String("Java");
+
+System.out.println(a == b); // false
+equals()
+
+Compares actual content (values).
+
+Example:
+
+System.out.println(a.equals(b)); // true
+
+✔ == → reference comparison
+✔ equals() → value comparison
+
+6️⃣ Difference between String, StringBuilder, and StringBuffer
+Feature	String	StringBuilder	StringBuffer
+Mutable	No	Yes	Yes
+Thread Safe	Yes	No	Yes
+Performance	Slow	Fast	Medium
+String
+
+Immutable (cannot change).
+
+Example:
+
+String s = "Java";
+s.concat("Programming");
+
+Original string does not change.
+
+StringBuilder
+
+Mutable and faster.
+
+Example:
+
+StringBuilder sb = new StringBuilder("Java");
+sb.append(" Programming");
+StringBuffer
+
+Mutable but thread-safe.
+
+Example:
+
+StringBuffer sb = new StringBuffer("Java");
+sb.append(" Programming");
+
+✔ Modern apps mostly use StringBuilder.
+
+7️⃣ Exception Handling in Java
+
+Exception handling is used to handle runtime errors and prevent program crash.
+
+Keywords used:
+
+try
+
+catch
+
+finally
+
+throw
+
+throws
+
+Example:
+
+try {
+    int a = 10/0;
+} 
+catch(Exception e) {
+    System.out.println("Error occurred");
+}
+finally {
+    System.out.println("Execution completed");
+}
+8️⃣ Checked vs Unchecked Exceptions:
+==================================
+Checked Exception:
+=================
+
+Checked at compile time.
+
+Example:
+
+IOException
+
+SQLException
+
+Example:
+
+FileReader file = new FileReader("test.txt");
+
+Must handle with try-catch.
+
+
+Unchecked Exception:
+====================
+
+Occurs at runtime.
+
+Example:
+
+NullPointerException
+
+ArithmeticException
+
+ArrayIndexOutOfBoundsException
+
+Example:
+
+int a = 10/0;
+9️⃣ Multithreading
+=================
+Multithreading means running multiple threads simultaneously to improve performance.
+
+Example:
+
+Music playing
+
+File downloading
+
+Chatting
+
+Creating thread:
+
+class MyThread extends Thread {
+    public void run() {
+        System.out.println("Thread running");
+    }
+}
+🔟 Difference between wait() and sleep():
+=========================================
+Feature	wait()	sleep()
+Class	Object	Thread
+Lock	Releases lock	Does not release lock
+Usage	Thread communication	Pause execution
+sleep()
+Thread.sleep(2000);
+
+Pauses thread for 2 seconds.
+
+wait()
+wait();
+
+Thread waits until another thread notifies it.
+
+
+
+Difference between wait() and sleep() in Java
+
+Both wait() and sleep() are used to pause the execution of a thread, but they work very differently.
+
+1️⃣ sleep() Method
+Definition
+
+sleep() pauses the current thread for a specified time.
+
+It belongs to the Thread class.
+
+Thread.sleep(2000);
+
+This pauses the thread for 2 seconds.
+
+Important Points
+
+1️⃣ It does NOT release the lock.
+
+If a thread holds a synchronized lock, it keeps the lock even while sleeping.
+
+2️⃣ It is used for time delay.
+
+3️⃣ It throws InterruptedException.
+
+Example
+class Test {
+    public static void main(String[] args) throws Exception {
+
+        System.out.println("Start");
+
+        Thread.sleep(3000);
+
+        System.out.println("End");
+    }
+}
+
+Output:
+
+Start
+(wait 3 seconds)
+End
+
+The thread pauses for 3 seconds and then continues.
+
+2️⃣ wait() Method
+Definition
+
+wait() causes the current thread to release the lock and go into waiting state until another thread notifies it.
+
+It belongs to the Object class.
+
+wait();
+Important Points
+
+1️⃣ It releases the lock.
+
+2️⃣ It must be used inside synchronized block.
+
+3️⃣ It works with:
+
+notify()
+
+notifyAll()
+
+These methods wake up the waiting thread.
+
+Example
+class Test {
+
+    synchronized void display() throws Exception {
+
+        System.out.println("Waiting...");
+
+        wait();
+
+        System.out.println("Resumed");
+    }
+}
+
+Another thread must call:
+
+notify();
+
+to wake it up.
+
+3️⃣ Thread States Flow
+Using sleep()
+Running
+   ↓
+Sleep
+   ↓
+Running again
+
+Thread automatically resumes after time ends.
+
+Using wait()
+Running
+   ↓
+Waiting
+   ↓
+notify() / notifyAll()
+   ↓
+Running again
+
+Thread resumes only when another thread notifies it.
+
+4️⃣ Key Differences
+Feature	wait()	sleep()
+Class	Object class	Thread class
+Lock	Releases lock	Does NOT release lock
+Usage	Thread communication	Time delay
+Requires synchronized	Yes	No
+Wake up	notify() / notifyAll()	Automatically after time
+5️⃣ Real Life Example
+
+Imagine two people using a printer.
+
+sleep()
+
+Person A is using the printer and says:
+
+"I will pause for 5 minutes but I will keep the printer."
+
+Other people cannot use it.
+
+wait()
+
+Person A says:
+
+"I will wait until someone calls me."
+
+He releases the printer, so others can use it.
+
+When someone calls him (notify()), he continues.
+
+6️⃣ Interview Trick Question
+===========================
+Interviewers sometimes ask:
+
+Can we call wait() outside synchronized block?
+
+❌ No.
+
+It will throw:
+
+IllegalMonitorStateException

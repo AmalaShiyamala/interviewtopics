@@ -1,0 +1,315 @@
+1. Service-to-Service Communication Failure
+=================
+Scenario:
+-----------
+Order Service calls Payment Service using REST. Payment Service is down.
+
+Question:
+How will you handle this?
+
+Answer:
+
+Use circuit breaker (Resilience4j)
+Configure retries for transient failures
+Use fallback methods
+Log failures and monitor metrics
+Return a meaningful error to the client
+
+2. Duplicate Order Creation
+===========================
+Scenario:
+A user clicks the "Place Order" button multiple times, creating duplicate orders.
+
+Question:
+How do you prevent duplicates?
+
+Answer:
+
+Use idempotency keys
+Store request identifiers
+Reject repeated requests with the same key
+
+3. Database Performance Issue
+==============================
+Scenario:
+An API takes 10 seconds to return data.
+
+Question:
+How do you troubleshoot?
+
+Answer:
+
+Check SQL execution plans
+Add indexes
+Avoid N+1 queries
+Use pagination: 
+----------------
+	instead of using SELECT * FROM employee;  // it will return laks and lakhs records 
+
+	use for:
+	Page<Employee> page =
+	repository.findAll(PageRequest.of(0,100));// it will return 100 records only.less memory,better response,scalability
+
+
+Enable query logging:
+
+  In spring boot properties 
+  spring.jpa.show-sql=true
+  logging.level.org.hibernate.SQL=DEBUG
+  
+  Check: Number of queries,Slow queries,Repeated queries
+  You may discover: Same query executed 500 times,Unnecessary joins
+
+
+Cache frequently accessed data:
+-------------------------------
+	@Cacheable("countries")
+	public List<Country> getCountries() {
+	return repository.findAll();
+	}
+
+
+4. Distributed Transaction
+==========================
+Scenario:
+Order Service creates an order, Payment Service deducts money, Inventory Service reserves stock. Inventory fails after payment succeeds.
+
+Question:
+How do you maintain consistency?
+
+Answer:
+
+Use Saga Pattern
+Trigger compensating transactions
+Refund payment
+Cancel order
+
+5. High Traffic API
+===================
+Scenario:
+---------
+An API receives 50,000 requests per minute.
+
+Question:
+What improvements would you make?
+
+Answer:
+
+Load balancing:
+       I would place a load balancer in front of the application instances to distribute incoming traffic across multiple servers.
+	               Load Balancer
+                  |
+      -------------------------
+      |           |           |
+   Server1     Server2     Server3
+   
+Horizontal scaling:
+    I would scale the application horizontally by adding more instances behind the load balancer.
+Caching (Redis)
+Database optimization
+
+Rate limiting:
+
+		Example:100 requests/minute/user
+
+		After limit:
+
+		HTTP 429
+		Too Many Requests
+
+		Tools:
+
+		API Gateway
+		Redis
+		Bucket4j
+		
+	Spring Boot Example:
+------------------------
+Bucket bucket =
+Bucket.builder()
+      .addLimit(Bandwidth.simple(100,
+                Duration.ofMinutes(1)))
+      .build();	
+		
+Async processing
+
+one line interview answer:
+--------------------------
+
+If an API receives around 50,000 requests per minute, I would first place a load balancer to distribute traffic across multiple application instances. Then I would horizontally scale the application by adding more servers or Kubernetes pods. To reduce database load, I would introduce Redis caching for frequently accessed data. I would optimize database performance by creating proper indexes, tuning queries, using pagination, and adding read replicas for heavy read operations. To protect the system from abuse, I would implement rate limiting at the API gateway level. For time-consuming operations such as email notifications, report generation, or third-party integrations, I would use asynchronous processing with Kafka or RabbitMQ. Additionally, I would monitor the application using tools like Prometheus and Grafana and tune connection pools to ensure optimal resource utilization.
+
+
+6. Exception Handling
+=====================
+Scenario:
+All APIs return different error formats.
+
+Question:
+How do you standardize them?
+
+Answer:
+Use:
+
+@ControllerAdvice
+
+and
+
+@ExceptionHandler
+
+to return a common error response structure.
+
+7. Memory Leak
+==============
+Scenario:
+Application memory keeps increasing and eventually crashes.
+
+Question:
+How do you investigate?
+
+Answer:
+
+Analyze heap dumps
+Use VisualVM/JProfiler
+Check static collections
+Verify object references are released
+Review cache configurations
+
+8. Slow Startup
+===============
+Scenario:
+Spring Boot application takes 3 minutes to start.
+
+Question:
+What will you check?
+
+Answer:
+
+Unnecessary bean creation
+Large component scans
+Database connection delays
+External service initialization
+Heavy startup logic
+
+one line interview:
+===================
+
+If a Spring Boot application takes 3 minutes to start, I first analyze the startup logs to identify where time is spent. I check database connectivity, Hibernate initialization, and external service calls executed during startup. I review component scanning configuration to ensure unnecessary packages are not scanned. I verify whether large datasets are being loaded into cache during application startup. I also check thread dumps for blocked threads, analyze startup metrics using Spring Boot startup analysis (spring.main.log-startup-info=true) by declaring in peoperties file, and monitor JVM memory and GC activity. Based on the findings, I optimize the slowest component causing the delay.
+
+
+How do you check blocked threads?"
+=================================
+Say:
+
+"I take a thread dump using jstack. Then I search for java.lang.Thread.State: BLOCKED. If many threads are blocked on the same lock or synchronized method, I investigate that code section for lock contention or deadlocks."
+
+9. Concurrent Updates
+
+Scenario:
+Two users update the same employee record simultaneously.
+
+Question:
+How do you avoid data corruption?
+
+Answer:
+Use optimistic locking:
+
+@Version
+private Long version;
+
+or pessimistic locking depending on the use case.
+
+10. API Versioning
+
+Scenario:
+Mobile apps use v1 APIs, while new clients require v2.
+
+Question:
+How do you support both?
+
+Answer:
+
+/api/v1/employees
+/api/v2/employees
+
+Maintain backward compatibility.
+
+11. Kafka Message Processing
+
+Scenario:
+A Kafka consumer crashes after processing a message but before committing the offset.
+
+Question:
+What happens?
+
+Answer:
+
+Message may be reprocessed
+Design consumers to be idempotent
+Handle duplicate processing safely
+
+12. Security Scenario:
+======================
+Scenario:
+Only admins should delete employees.
+
+Question:
+How would you implement this?
+
+Answer:
+
+@PreAuthorize("hasRole('ADMIN')")
+
+with JWT-based authentication.
+
+13. Caching Scenario
+===========
+Scenario:
+Product data rarely changes but is requested thousands of times.
+
+Question:
+What would you do?
+
+Answer:
+
+@Cacheable("products")
+
+using Redis or another cache.
+
+14. Production Issue
+====================
+Scenario:
+CPU usage suddenly reaches 100%.
+
+Question:
+How would you investigate?
+
+Answer:
+
+Check thread dumps
+Analyze logs
+Look for infinite loops
+Identify slow queries
+Review recent deployments
+
+
+15. Spring Boot Project Explanation
+
+A very common question:
+
+"Explain one project you've worked on."
+
+Structure your answer:
+
+Business requirement
+Architecture
+Technologies used
+Your responsibilities
+Challenges faced
+How you solved them
+Production support experience
+
+Example:
+
+I worked on a payment reconciliation system built using Spring Boot microservices. We had services for transaction processing, reporting, and notifications. We used REST APIs, Oracle DB, Kafka, and Redis. I developed APIs, optimized SQL queries, implemented exception handling, and participated in production deployments and issue resolution.
+
+These are the types of scenario-based questions most frequently asked in TCS, Infosys, Cognizant, Accenture, HCL, Wipro, Capgemini, and product-company interviews for experienced Java/Spring Boot developers.
